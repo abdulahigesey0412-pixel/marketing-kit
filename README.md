@@ -27,10 +27,12 @@ This kit holds everything Claude needs to do that: a checked marketing knowledge
 4. It puts every number in one file, each marked found, derived, chosen or unknown. A chosen number with nothing found behind it is marked an allowance, to be measured in your first deliveries.
 5. It writes the plan: the offer on one screen, the sums for one sale, the first thirty days, and what was left out on purpose.
 6. It writes the tests, each with the count that means go and the count that means stop.
-7. It writes the words a customer sees, how one sale is delivered, and the questions for a lawyer and an accountant.
+7. It writes the words a customer sees, how one sale is delivered and by which date, how the pictures are taken, and the questions for a lawyer and an accountant.
 8. Where it can, it builds a page for your phone and a private repository with one issue for each test.
 9. It writes the scale plan: what the business does after a test passes, each move with its own gate.
 10. It hands back: the sentence; the verdict in three lines; the price and what one sale leaves; the three things to do this week; the scale plan’s first gate; what was not found; what needs a lawyer or an accountant.
+
+If the business is already running, Claude audits it first: what it shows the world, then its marketing.
 
 Then you run the tests, tell Claude the counts, and it reads them without softening.
 
@@ -44,7 +46,7 @@ Then you run the tests, tell Claude the counts, and it reads them without soften
 | [`templates/`](templates/) | The decision sheet, the plan, the variables, the tests, the scale plan, the documents, the page |
 | [`tools/`](tools/) | Calculators for go and stop counts, for what one sale leaves, and for the ledger of counts |
 | [`examples/closet-concierge/`](examples/closet-concierge/) | A worked example: the first plan the pipeline produced |
-| [`.claude/skills/`](.claude/skills/) | Thirteen skills Claude can be asked for by name |
+| [`.claude/skills/`](.claude/skills/) | Fourteen skills Claude can be asked for by name |
 | [`docs/CLAUDE_PLAYBOOK.md`](docs/CLAUDE_PLAYBOOK.md) | How each capability of Claude is used |
 
 ## What to know before you rely on it

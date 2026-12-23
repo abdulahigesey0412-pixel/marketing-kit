@@ -42,6 +42,7 @@ Written [date]. Every number below comes from `data/variables.json`, where each 
 > **[The sentence.]**
 > [What happens, in two or three short lines, with the size and the time.]
 > **[Price]**, the whole price. [The price of anything extra.]
+> [The date it arrives or happens, if not at once.]
 > [What holds the place, and that it is returned in full.]
 > [The one promise that answers the customer’s largest worry.]
 > **[One verb: book, order, start, sign.]**
@@ -112,6 +113,22 @@ What follows:
 
 **What the day 30 decision rests on:** tests 1, 2 and 5, and what is known of test 3 by then. It does not wait for the rest. The 45 day proposals are still open on day 30, which is why they go out in week one. The 300 strangers of test 4 usually take longer than a month, and test 4 starts only if test 3 passes. A test still running is written “not yet”, never as a pass or a fail.
 
+**Optional: a launch ritual.** *For a thing made in runs. Delete this if the limit is not true. It starts only after test 3 says go.*
+
+| Part | Fill |
+|---|---|
+| The run | {N} units, numbered 1 to {N}. **Why no more:** [the true reason: material, hours, one pair of hands]. It equals or is below `delivery_promise.cap` |
+| The date | Opens [date], delivered by [date]. The days left are named in [one to three] posts, never as a clock beside the price |
+| The name for the people who buy | [Name], used in the thank you, never to press anyone |
+| What happens when it is sold out | [Nothing more is sold from this run.] A second run is not promised, and is never called the last one if it may not be |
+
+*The ritual is practice, from one brand audit (grade E: one case). The evidence is thin, and part of it is against:*
+
+* *A true limit: the direction is supported, but 384 of 416 effects were hypothetical (`knowledge/MYTHS.md`, 15.3); one vendor’s tests gave 2.9 percent more revenue a visitor without recording whether the limits were true (41 T3, B). Manufactured scarcity is ruled out (`knowledge/KNOWLEDGE.md`, section 4, angles 5 and 6).*
+* *A countdown: the evidence goes against this part of the ritual. A timer did nothing in one large test, 14.3 against 14.8 percent, p = 0.78 (11 T8, A), and countdowns are on the knowledge base’s list of what does not work at a launch (angles 5 and 6). Name the date because it is useful, and expect no lift.*
+* *One day and a short window: film projects with longer campaigns did worse, an association only (06_05 T2, A).*
+* *A name for buyers: untested here; membership of a brand community alone brought no gain in two randomised tests (41 T8, B).*
+
 > **Example, replace:** This week: take the first six questions to a lawyer, buy the kit, and catalogue the owners’ own two wardrobes, timed. Done when the answers are written down and the minutes a piece are known.
 
 ## 7. The tests and their lines
@@ -164,12 +181,12 @@ These are decision rules chosen by the study behind the kit, worked with `tools/
 
 1. No [larger product: an app, a shop, a second line] until test 6 passes.
 2. No paid advertising and no paid creators until one route converts.
-3. No discounts, no countdowns, no invented scarcity. A real limit may be stated because it is true.
+3. No discounts, no countdown clocks, no invented scarcity. A real limit may be stated because it is true, and a true opening date may be named (part 6, the launch ritual).
 4. No second area until [the first] works.
 5. No hire before [the count that pays for it].
 6. No customer’s name, address, phone or picture in the repository, ever. Counts only.
 7. No customer’s private material sent to any outside service until the lawyer has answered.
-8. No logo or name project before the first ten customers.
+8. No logo or name project before the first ten customers. The one page system in the `identity-brief` skill (two typefaces, one palette, one picture setup) is a set of choices, not a project.
 9. [What this business in particular is tempted to do first.]
 
 > **Example, replace:** No app: an album on her phone is the product until test 6 passes. No stylist yet: the lookbook is the second purchase. No hire before ten paid visits.

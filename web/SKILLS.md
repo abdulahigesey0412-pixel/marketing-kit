@@ -6,6 +6,62 @@ How each step of the pipeline is done: the kit’s skills as plain instructions,
 
 ---
 
+<!-- file: .claude/skills/brand-audit/SKILL.md -->
+
+## File: `.claude/skills/brand-audit/SKILL.md`
+
+---
+name: brand-audit
+description: Audits what a business already shows the world (pictures, posts, logo, packs, shop, messages) and what its order dates say, scores ten areas out of 5, measures the colours and typefaces really in use, and writes the founder’s taste profile. Use when someone says “audit our brand”, “why does our page look messy” or “look at everything we have made”, shares a folder of pictures, posts or designs, or wants a new product to look like it came from the same hand. For lists, prices, channels and results use the marketing audit skill.
+---
+
+# Brand audit
+
+**Reads:** the owner’s pictures, posts, designs, shop and order dates; `knowledge/KNOWLEDGE.md` section 4, blocks 1, 36, 38 and 45; `knowledge/MYTHS.md` 1.10 to 1.17; `data/variables.json` if it exists. **Writes:** `work/BRAND_AUDIT.md` from `templates/docs/BRAND_AUDIT.template.md`, and `work/TASTE_PROFILE.md` from `templates/docs/TASTE_PROFILE.template.md`.
+
+**What this method rests on.** The steps come from practice, from one brand audit (grade E in the kit’s scale: one case). They are a way of looking, not a finding. Where the knowledge base holds evidence on a point, the citation stands beside it.
+
+## This audit or the marketing audit
+
+| The question | Skill |
+|---|---|
+| What do we look like, is it one brand, is it ours to use, what should we keep? | `brand-audit` |
+| Do our lists, offers, prices, channels and results stand up to the evidence? | `marketing-audit` |
+| Both, or the owner cannot say | `brand-audit` first if there are pictures and posts, then `marketing-audit`, which ranks the fixes of both |
+
+## Steps
+
+1. **Say what will be read and what cannot be.** Name each folder, page and file. Video that cannot be watched, and accounts that need a sign in, are listed as not seen. Never sign in for the owner.
+2. **Leave out private things.** Customer names, addresses, phones and messages, identity papers, shipping labels and payment records are not opened, copied or described. If one turns up, close it, say that such a file is in the folder without repeating what it holds, and go on. Ask for order records with only a date, an item and an amount.
+3. **Inventory.** Count the files by kind: product pictures, campaign pictures, finished posts, logos, packs, messages, records. The counts are the size of the evidence.
+4. **Score ten areas out of 5,** one line each, with the file that shows it: concept and naming; product or offer design; logo; campaign pictures; colour; product pictures; social graphics; typography; customer communication; rights and originality. The scores are a judgement by one reader. Do not add them into a total and do not call them a measurement. An area with nothing to look at is “not seen”, never 0.
+5. **Sample the colours really used.** Take hex values from the finished posts, the packs and the logo, by a colour tool where one is available. Values read by eye are marked “by eye”. Write where each is used, then compare with the stated palette: used and stated, used and never stated, stated and never used.
+6. **Count the typefaces** across the finished posts, and the number of posts looked at. A face that cannot be named is described and still counted.
+7. **Name the best assets and the weakest,** three of each at most, with the reason. Characters, logos and styled names were the most ownable of 1,281 brand elements, colour the least; no sales effect was measured (1 T6, B).
+8. **Set the posts beside the order dates,** where records exist: one row for each launch post, with orders in the same number of days before and after. Say what moved with what, as an observation and never as a cause. Read a change against the noise table in `knowledge/TEST_PROTOCOL.md`, 1.5: from 5 orders, a rise must reach 15 before it stands out from ordinary noise (9 T2, A).
+9. **Look for costs and margins.** If none are on file, that is a finding: write “not recorded” and send the owner to step 3 of `PIPELINE.md`.
+10. **Check the rights** with the list in `briefs/R5_rules.md`, section 8. Each doubt becomes a question for the lawyer, never a ruling.
+11. **Write the taste profile** from the owner’s own work and saved references. It belongs to the owner, who corrects it.
+12. **Finish** with three things to carry forward, the things to fix (rights and truth first), what is still to review, and the short machine readable brief, so another session can pick the work up.
+
+## Where the evidence limits this audit
+
+* No study in the knowledge base shows a logo, colour or typeface choice moving sales in the field (`knowledge/KNOWLEDGE.md`, section 6; angle 38). Say “clearer” or “easier to recognise”, never “will sell more”.
+* The founder’s taste is not the buyer’s answer. A logo chosen on taste is a red flag in `knowledge/AUDIT_LENS.md`, 3.10 (38 T1, T4, A). Taste chooses between options that already fit the promise; strangers decide whether they are understood.
+* Change by small steps where buyers already know the look: committed buyers liked a brand less after a redesign (38 T5, B).
+
+## Hand back
+
+The verdict in one line, what must be kept, the first three fixes, what was not seen, and where to go next: `identity-brief` if the system is broken, `templates/docs/PICTURES.template.md` if the pictures are, `marketing-audit` for the rest.
+
+## Never
+
+Judge what you were not shown. Copy a customer’s detail, or put a third party’s picture into the repository. Publish the taste profile or its references. Say that a post caused a sale. Send, post or change anything.
+
+
+
+---
+
 <!-- file: .claude/skills/count/SKILL.md -->
 
 ## File: `.claude/skills/count/SKILL.md`
@@ -55,9 +111,11 @@ description: Writes a one page brief for a name, logo, packaging or brand identi
 
 # Identity brief
 
-**Reads:** `knowledge/KNOWLEDGE.md` section 4, blocks 38, 1 and 43; `knowledge/MYTHS.md` 1.10 to 1.17; `knowledge/TEST_PROTOCOL.md`, test 2; `PLAN.md` and `research/R1_rivals.md` if they exist. **Writes:** `docs/IDENTITY_BRIEF.md`, one page.
+**Reads:** `knowledge/KNOWLEDGE.md` section 4, blocks 38, 1 and 43; `knowledge/MYTHS.md` 1.10 to 1.17; `knowledge/TEST_PROTOCOL.md`, test 2; `PLAN.md`, `research/R1_rivals.md`, `work/TASTE_PROFILE.md` and `work/BRAND_AUDIT.md` if they exist. **Writes:** `docs/IDENTITY_BRIEF.md`, one page.
 
-Use only what those blocks say, with their grades.
+Use only what those blocks say, with their grades. The section “Fix the system before the first post” is the one exception: it is practice, and says so.
+
+**Read the taste profile before writing anything.** It gives what recurs, what to avoid and which side leads. If there is none and the founder has work or saved references, make it first from `templates/docs/TASTE_PROFILE.template.md`. Taste chooses between options that fit the promise; it never replaces the checks below. The third party pictures behind it are private reference and never go into the brief.
 
 **Say this first:** no study in the knowledge base shows a logo, colour or typeface choice moving sales in the field. The brief aims at being recognised and understood, not at a lift.
 
@@ -73,6 +131,17 @@ Use only what those blocks say, with their grades.
 8. **Where it appears.** The brand shows early and often in every piece (43 T4, B). Borrow the category’s pattern so people know what it is, never a rival’s name (1 T4, A).
 9. **If it already exists,** change by small steps that keep the cues buyers find it by (38 T5, B). Rebrand only when something real has changed (38 T6, B).
 10. **What it must not be.** Two or three lines, with the nearest rivals’ marks named.
+
+## Fix the system before the first post
+
+*Practice, from one brand audit (grade E: one case). It costs a page of decisions, not a design project, so the plan’s no list still stands. Write each choice into the brief.*
+
+1. **Two typefaces only,** one for headings and one for reading. Every word easy to read (38 T8, B).
+2. **One palette:** a home colour that is always there, and one loud accent for each launch. The accent changes; the home colour, the mark and the styled name do not. The evidence pulls the same way with one caution: colour was the least ownable of the brand elements tested, so recognition must rest on the mark, a character or the styled name and never on the accent (1 T6, B).
+3. **One product picture setup** (`templates/docs/PICTURES.template.md`).
+4. **Original artwork only.** Nothing borrowed, licensed to someone else or still carrying a watermark (`briefs/R5_rules.md`, section 8).
+5. **A logo that survives one colour and small sizes.** Ask the designer for a simplified small version, and look at it in one colour at the size of a profile picture. One primary colourway and one reverse, no others. Only the small version is stripped down: the logos people recognised best were natural, harmonious and moderately elaborate (38 T1, B).
+6. **One palette, not two.** If the logo’s colour never appears in the posts, the brand has two palettes and must choose. A brand buyers already know chooses by the smaller change (38 T5, B).
 
 ## The checks, before it is printed or paid for in full
 
@@ -216,12 +285,14 @@ From Apple’s right to left guidance, plus rules for learners.
 
 ---
 name: marketing-audit
-description: Audits the marketing of a business that is already running against the checked evidence, scores what exists, ranks the fixes (gates first, waste second, then gain against cost) and names the pipeline step to start from. Use when someone says "audit our marketing", "what is wrong with our marketing" or "we already sell, how do we grow", shares pages, emails, campaigns or numbers to be judged, or runs the kit for a business that already has customers.
+description: Audits the marketing of a business that is already running against the checked evidence, scores what exists, ranks the fixes (gates first, waste second, then gain against cost) and names the pipeline step to start from. Use when someone says “audit our marketing”, “what is wrong with our marketing” or “we already sell, how do we grow”, shares pages, emails, campaigns or numbers to be judged, or runs the kit for a business that already has customers. For its look, pictures and rights use the brand audit skill.
 ---
 
 # Marketing audit
 
-**Reads:** the owner’s material, `knowledge/AUDIT_LENS.md`, `knowledge/KNOWLEDGE.md` (sections 1 to 3, 5 and 7 whole; the block for an angle in section 4 when the audit touches it). **Writes:** `work/AUDIT.md`.
+**Reads:** the owner’s material, `work/BRAND_AUDIT.md` if it exists, `knowledge/AUDIT_LENS.md`, `knowledge/KNOWLEDGE.md` (sections 1 to 3, 5 and 7 whole; the block for an angle in section 4 when the audit touches it). **Writes:** `work/AUDIT.md`.
+
+**This audit or the brand audit.** This one scores a programme (offers, lists, prices, channels, results) against the evidence. The `brand-audit` skill looks at what the business shows the world: pictures, posts, logo, colours, type, rights and the founder’s taste. If there are pictures and posts, run `brand-audit` first and carry its fixes into the ranking at step 6.
 
 ## Steps
 
@@ -340,7 +411,7 @@ Answer from `knowledge/`. Search the web only when the files cannot answer and t
 
 ---
 name: marketing-plan
-description: The master skill of the marketing kit. Turns one business idea and a place into a researched, costed and testable marketing plan, then a scale plan, by running PIPELINE.md from step 0 to step 9. Use when someone gives a business idea, a product or a place and wants a marketing plan, a launch plan or a go to market plan, asks how to market or launch something from the start, or says "run the kit" or "run the marketing kit". For a business already running, it starts with the marketing-audit skill. For one marketing question use marketing-lens instead.
+description: The master skill of the marketing kit. Turns one business idea and a place into a researched, costed and testable marketing plan, then a scale plan, by running PIPELINE.md from step 0 to step 9. Use when someone gives a business idea, a product or a place and wants a marketing plan, a launch plan or a go to market plan, asks how to market or launch something from the start, or says “run the kit” or “run the marketing kit”. For a business already running, it starts with the brand audit and marketing audit skills. For one marketing question use the marketing lens skill instead.
 ---
 
 # Marketing plan
@@ -351,7 +422,7 @@ One idea and one place in. A plan to test and a scale plan out. `PIPELINE.md` is
 
 1. Find the kit: the folder that holds `PIPELINE.md`. If it is not here, load it the way `LAUNCH_PROMPT.md` says, or read the files by link from `https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/`. If you can do neither, say so in one line and ask for the kit’s zip.
 2. You need the idea in a sentence and the place it starts in. If either is missing or unclear, ask once, for both together. Then begin. What the person can afford to lose is optional: use it if given, and do not wait for it.
-3. If the business is already running, use `marketing-audit` first and enter the pipeline at the step it names.
+3. If the business is already running, use `brand-audit` (where there are pictures, posts or order records) and `marketing-audit` first, and enter the pipeline at the step it names.
 
 ## Run steps 0 to 9 without stopping between them
 
@@ -365,7 +436,7 @@ Open each step in `PIPELINE.md` as you reach it. Meet its “done when” before
 | 3. Variables | `data/variables.json` | `variables` |
 | 4. The plan | `PLAN.md` | `jobs-lens` for the edit, `marketing-lens` for evidence, `marketing-ideas` if the routes are thin |
 | 5. Tests and lines | `data/tests.json` and the cards in `docs/tests/` | `test-card` |
-| 6. Words and delivery | `docs/WORDS.md`, `docs/DELIVERY.md`, `docs/QUESTIONS.md`; `docs/CONSENT.md` where step 6 calls for it | `words`; `identity-brief` if a name, logo or pack is needed |
+| 6. Words and delivery | `docs/WORDS.md`, `docs/DELIVERY.md`, `docs/QUESTIONS.md`; `docs/PICTURES.md` and `docs/CONSENT.md` where step 6 calls for them | `words`; `identity-brief` if a name, logo or pack is needed |
 | 7. Page and repository | a page or file for the phone; a private repository | `plan-page` |
 | 8. Scale plan | `SCALE.md` | `scale-plan` |
 | 9. Hand back and counts | the hand back, then the ledger | `count` |
@@ -594,7 +665,7 @@ Do the sum in your head. Overwrite a sourced number with an estimate. Leave a nu
 
 ---
 name: words
-description: Drafts or checks any message or page a customer will see (an offer, a reply, a confirmation, a reminder, a thank you, an introduction or review ask, a refund, a caption) against the plan and the rules of consent, no pressure and nothing untrue, in the customer's own language as a friend would say it. Use when someone asks to write, reply to, translate or check customer wording, and for the words in step 6 of PIPELINE.md.
+description: Drafts or checks any message or page a customer will see (an offer, a reply, a confirmation, a reminder, a thank you, an introduction or review ask, a refund, a caption) against the plan and the rules of consent, no pressure and nothing untrue, in the customer’s own language as a friend would say it. Use when someone asks to write, reply to, translate or check customer wording, and for the words in step 6 of PIPELINE.md.
 ---
 
 # Words
@@ -606,7 +677,9 @@ description: Drafts or checks any message or page a customer will see (an offer,
 1. Start from the nearest message in `docs/WORDS.md` and change as little as possible. If the set does not exist, build it from the matching template in `templates/docs/`.
 2. Check the draft. Name any rule it fails and fix it:
    * **Consent first.** This person wrote first or agreed to hear from the business. If not, do not draft it; say why and point to `research/R5_rules.md`.
-   * **No pressure.** No invented scarcity, countdown, guilt or shame. A real limit may be stated once, with its reason. The “no” is as easy as the “yes”.
+   * **No pressure.** No invented scarcity, countdown clock, guilt or shame. A real limit may be stated once, with its reason. The “no” is as easy as the “yes”.
+   * **A first run, if the plan has a launch ritual** (`PLAN.md`, part 6; optional, practice, grade E). The run is truly limited and numbered, the reason is given, the opening date is real, and the people who buy may have a name. The days left are named in a post, never as a clock beside the price: a countdown did nothing in the one test read (11 T8, A), and evidence that a true limit sells is thin (`knowledge/MYTHS.md`, 15.3). If any part is not true, leave it out.
+   * **The delivery date** is named wherever a sale is made, and matches `docs/DELIVERY.md`. Word of a slip goes out before the date, never after.
    * **Nothing untrue.** Every number matches `PLAN.md` and `data/variables.json`. No “best”, no “guaranteed”, no result promised without proof on file.
    * **Introductions.** One, asked after delivery, never at first contact.
    * **Reviews.** Asked of every customer in the same way, never rewarded, never filtered.

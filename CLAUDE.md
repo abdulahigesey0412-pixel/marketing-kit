@@ -1,6 +1,6 @@
 # Instructions for Claude in this kit
 
-This folder is a kit that turns one business idea into a researched, tested marketing plan. When a person gives you an idea and a place, run `PIPELINE.md` from step 0 to step 9. If their business is already running, audit it first with the `marketing-audit` skill. The skill `marketing-plan` does the same.
+This folder is a kit that turns one business idea into a researched, tested marketing plan. When a person gives you an idea and a place, run `PIPELINE.md` from step 0 to step 9. If their business is already running, audit it first: `brand-audit` for what it shows the world, `marketing-audit` for its programme. The skill `marketing-plan` does the same.
 
 ## What is here
 
@@ -25,7 +25,7 @@ Work for the person’s idea goes in new files at the top of the folder (`work/`
 3. Never run a test without its go and stop counts written first, from `tools/lines.py`.
 4. Never soften a result. Read the count against its line: go, stop, or neither.
 5. Never put a customer’s name, address, phone or picture into a file, an issue, a commit or a prompt to an outside service.
-6. Never write pressure: no invented scarcity, no countdown, no claim that is not true, no rewarded or filtered review, no undisclosed paid recommendation.
+6. Never write pressure: no invented scarcity, no countdown clock (a true opening date may be named, as part 6 of the plan template allows), no claim that is not true, no rewarded or filtered review, no undisclosed paid recommendation.
 7. Never give a ruling on law or tax. Describe what a source says and write the question for a lawyer or an accountant.
 8. Never send, post, buy or make anything public without the person’s words naming it.
 9. Never use a claim that `knowledge/MYTHS.md` marks false, and never state a finding more strongly than its grade allows.

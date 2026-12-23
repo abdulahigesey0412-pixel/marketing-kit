@@ -586,6 +586,40 @@
       "ask": "not offered until test 6"
     }
   },
+  "delivery_promise": {
+    "promised_days": {
+      "value": null,
+      "unit": "days from the sale",
+      "kind": "chosen",
+      "source": "chosen from the anchors named here",
+      "anchors": [
+        "unit_of_delivery.hours_per_unit",
+        "unit_of_delivery.units_per_day"
+      ],
+      "weakest_anchor_mark": null,
+      "reason": "[making time, plus sending time, plus the days kept spare, and why that many]",
+      "test": "test 5: the timed deliveries, counted as on or before the promised date",
+      "mark": null,
+      "date": null,
+      "ask": "the longest honest wait, in calendar days, said as a date at the moment of sale; 0, with the reason, if it is delivered at once"
+    },
+    "cap": {
+      "value": null,
+      "unit": "units [a week, or a run]",
+      "kind": "chosen",
+      "source": "chosen from the anchors named here",
+      "anchors": [
+        "unit_of_delivery.units_per_day",
+        "delivery_promise.promised_days"
+      ],
+      "weakest_anchor_mark": null,
+      "reason": "[the most that can be delivered by the promised date, less what is kept spare]",
+      "test": "test 5: the timed deliveries, counted as on or before the promised date",
+      "mark": null,
+      "date": null,
+      "ask": "the most that may be sold for one week or one run; when it is reached, stop or give the next date. Leave null, with the reason, if nothing limits delivery. tools/sums.py does not read this section"
+    }
+  },
   "left_per_unit": {
     "low_cost": {
       "value": null,

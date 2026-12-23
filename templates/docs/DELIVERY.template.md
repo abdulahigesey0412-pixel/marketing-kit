@@ -10,6 +10,27 @@
 > **Example, a repair day of eight bikes, replace:** (480 − 60) ÷ 8 = 52.5 minutes a bike.
 > **Example, closet concierge, replace:** one visit fills the day, so (480 − 20) ÷ 1 = 460 minutes a visit; with 100 pieces, 460 ÷ 100 = 4.6 minutes a piece.
 
+## The delivery promise
+
+*The four rules are practice, from one brand audit (grade E: one case). The knowledge base holds no study of delivery dates; what it holds on failures and repairs is cited below.*
+
+**Promised:** {DAYS} days from the sale, `delivery_promise.promised_days` in `data/variables.json`. **The cap:** {N} units {A WEEK / A RUN}, `delivery_promise.cap`. Both are *chosen* until the timed deliveries have checked them.
+
+1. **Say the date at the moment of sale.** A day in the calendar, in the offer and in the confirmation (`docs/WORDS.md`, messages 1 and 3), not “soon” and not “two to three weeks”.
+2. **Sell only what can be delivered by that date.** When the cap is reached, stop taking orders or give the next date. The cap is a true limit, so it may be said, with its reason.
+3. **Send word before the date if it will slip, never after.** The message gives the new date and lets the customer choose: wait, or have the money back (`docs/WORDS.md`, message 4).
+4. **Record what each late delivery cost to repair.** Refunds, apology vouchers, sending again, and the minutes.
+
+| Late delivery | Days late | Told before the date? | Refund | Voucher or gift | Sent or made again | Minutes | Cost in all |
+|---|---|---|---|---|---|---|---|
+| {NUMBER, NEVER A NAME} | | {YES / NO} | | | | | |
+
+**Late:** {X} of {N} deliveries. **Repairs in all:** {SUM}. **For each unit sold:** {SUM} ÷ {N} = {EACH}. *If this is more than nothing, it is a cost of the unit: show it beside what one sale leaves.*
+
+**What the evidence says about repair.** A fair fix, an apology and a fast process are what a complaint needs, and paying far beyond the loss adds little (36 T1, B and A). Letting the customer choose the remedy helps (36 T9, A). Repair does not erase the failure, and the idea that a well mended failure makes a more loyal customer is false beyond satisfaction (`knowledge/MYTHS.md`, 12.6; B). At one ride firm, repeated apologies after repeated failures did worse (20 T5, B). So an apology voucher is not a plan: prevent the second late delivery, above all for a new customer (36 T2, B).
+
+## How each step is marked
+
 Every step carries one mark:
 
 * **Found:** the step is in a source, named beside it (file and section).
@@ -37,6 +58,7 @@ A step with no source is chosen. Do not mark it found because it seems usual.
 |---|---|---|---|
 | 1.1 | The customer writes or orders first | {MIN} | {FOUND or CHOSEN, SOURCE} |
 | 1.2 | Reply with the one screen offer (`docs/WORDS.md`, message 2) | {MIN} | {MARK} |
+| 1.2a | Check the cap, then name the delivery date before any money is taken | {MIN} | {MARK} |
 | 1.3 | Take {THE DEPOSIT OR PAYMENT} by {METHOD} | {MIN} | {MARK} |
 | 1.4 | Send the confirmation and, where it applies, the consent page (message 3; `docs/CONSENT.md`) | {MIN} | {MARK} |
 | 1.5 | Agree the size of the job before the day, and what happens if it is larger | {MIN} | {MARK} |
@@ -149,6 +171,8 @@ One copy for each delivery. Times and counts only, no name.
 | Units done that day, and fixed minutes spent once that day | |
 | At or under {THE MOST A WORKING DAY ALLOWS}? | yes / no |
 | Accepted with no rework? | yes / no |
+| Delivered on or before the promised date? | yes / no |
+| If late: told before the date, and what the repair cost | |
 | Materials used that were not on the list | |
 | The step that went wrong | |
 

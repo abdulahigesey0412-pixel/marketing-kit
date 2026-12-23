@@ -9,11 +9,11 @@ You need none of these in particular. The kit uses what your Claude has and says
 | Capability | What it does in the kit | Say | It must never touch |
 |---|---|---|---|
 | 1. Claude Code or Cowork in the folder | Runs the whole pipeline, writes the files, runs the calculators | “Run the marketing kit. My idea: … My place: …” | Customer details; anything public |
-| 2. The thirteen skills | Fixed routines, called by name | “Use the count skill: test 3, shown 25, acted 3.” | A line after its result is known |
+| 2. The fourteen skills | Fixed routines, called by name | “Use the count skill: test 3, shown 25, acted 3.” | A line after its result is known |
 | 3. Helpers (subagents) | Six studies at once; checks by someone who did not write the work | “Run the six studies in parallel, then have each one checked.” | Sending, posting, merging |
 | 4. Web search and reading | Every market fact, with its address and date | “Search in the language of my place as well as English.” | Logins, forms, purchases |
 | 5. Vision | Reads a photograph of the product or a rival’s page | “What would a stranger say this is, in five seconds?” | A customer’s private picture |
-| 6. Artifacts | The plan as one page for a phone | “Use the plan-page skill.” | Sharing without your word |
+| 6. Artifacts | The plan as one page for a phone | “Use the `plan-page` skill.” | Sharing without your word |
 | 7. Projects on claude.ai | The kit as lasting knowledge, on the phone too | “Answer from the project files only.” | Customer details in a chat |
 | 8. Claude in Chrome | Reads rivals’ public pages that need a real browser | “Read this price page and tell me what changed since R1.” | Messaging, posting, booking, signing in |
 | 9. Scheduled tasks | The weekly count; the monthly refresh | “Every Monday, read the counts and draft one decision.” | Sending; changing a line |
@@ -33,7 +33,7 @@ You need none of these in particular. The kit uses what your Claude has and says
 
 **Never.** A customer’s name, phone, address or picture in any file. Your own work written into `templates/`, `knowledge/` or `examples/`.
 
-## 2. The thirteen skills
+## 2. The fourteen skills
 
 **What they do.** A skill is a short written routine in `.claude/skills/`. Claude loads it when you name it or when your request matches its description.
 
@@ -47,13 +47,14 @@ You need none of these in particular. The kit uses what your Claude has and says
 | `words` | Anything a customer will read |
 | `plan-page` | The plan as a page for a phone |
 | `scale-plan` | What happens after a test passes |
-| `marketing-audit` | A business that is already running |
+| `brand-audit` | What a running business shows the world: pictures, posts, colours, type, rights, taste |
+| `marketing-audit` | The marketing of a running business, scored against the evidence |
 | `marketing-ideas` | New ideas, screened and graded |
 | `identity-brief` | A brief for a name, logo or packaging |
 | `marketing-lens` | Any marketing question, with its evidence |
 | `jobs-lens` | The edit: one person, one sentence, one screen |
 
-**Say:** “Use the test-card skill for the message check.” “Use the marketing-audit skill. Here is what we do now.”
+**Say:** “Use the `test-card` skill for the message check.” “Use the `marketing-audit` skill. Here is what we do now.” “Use the `brand-audit` skill on this folder of posts.”
 
 In a chat with no folder, skills can be added from the skills page of your Claude settings where your plan offers it. `START_HERE.md` names the file to upload.
 
@@ -100,7 +101,7 @@ Claude’s first look does not replace the message check with real people. It ca
 
 **What it does.** Where your Claude can make one, an artifact is a page that opens from a link. The `plan-page` skill turns the plan into one page a phone can read. Without artifacts, the same page is a file you open yourself.
 
-**Say:** “Use the plan-page skill. Keep every number as it is in PLAN.md.”
+**Say:** “Use the `plan-page` skill. Keep every number as it is in PLAN.md.”
 
 **Never.** A customer’s details, or anything you would not want seen if the link travelled. You decide who sees it.
 

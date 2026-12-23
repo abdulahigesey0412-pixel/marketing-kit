@@ -572,6 +572,17 @@ What the sources say about collecting business money into a personal account, ca
 
 Registering a business name and a trademark: the office, the fee, the time, whether first use or registration counts. The public register, searched for the proposed name if a public search opens without signing up. Showing other firms’ names or logos, using customers’ pictures, and what the sources say about images made with artificial intelligence.
 
+**The rights check.** *Practice, from one brand audit (grade E: one case).* Go through what the business already shows, or means to show, and record what is seen. A doubt becomes a question; it is never settled here.
+
+| Look for | Record |
+|---|---|
+| Licensed characters, team or film names, another firm’s pattern or mark, on a product, a pack or a post | where it appears, and whether a written licence is on file |
+| Stock patterns, pictures, music or typefaces, above all any still carrying a watermark | the source, and whether the licence bought covers this use |
+| The name: the business name, the web address and handles, and the trade mark register | what was searched, where, on which day, and what was found. **This comes before any design work on a name** |
+| Every person in a picture, children above all | whether a written consent is on file, and for which uses |
+| Pictures made by an image model that show a product which does not exist | where they are shown, and whether they are labelled as concept |
+| Internal jokes, working titles and file names showing in anything public | where; the owner takes them out, and no lawyer is needed |
+
 ### 9. Anything special to the trade or the place
 
 The licence, inspection, qualification or standard that belongs to **this** trade: food, health, childcare, teaching, beauty, transport, building, travel, finance, legal work, alcohol, goods for children, electrical goods, imports, events. Local rules on street trading, signs, noise, premises. Religious or customary rules with legal force. Platform rules, if the idea depends on an app store or a marketplace.
@@ -582,7 +593,7 @@ This list is the real output. Each question names the rule it comes from, asks o
 
 | When | What belongs here |
 |---|---|
-| **A. Before the first customer** | anything that could make even a free or trial delivery a problem: licences, consent, data, damage; liability and insurance, wherever the work can hurt someone or damage property; and, before the price is shown to anyone, whether sales tax applies and must be inside it |
+| **A. Before the first customer** | anything that could make even a free or trial delivery a problem: licences, consent, data, damage; the name, before any design work on it; any borrowed character, pattern or picture, and consent for every person shown, before anything is public; liability and insurance, wherever the work can hurt someone or damage property; and, before the price is shown to anyone, whether sales tax applies and must be inside it |
 | **B. Before the first paid sale** | the legal form, tax registration, receipts, terms, refunds, taking payment |
 | **C. Before the first hire** | employee or freelancer, contributions, contracts, checks, liability for what a worker does |
 | **D. Before growing** | thresholds that change the tax, trademark, wider insurance, data officer or licences, other cities or countries, licensing the method |
@@ -763,7 +774,7 @@ A researcher in a hurry rounds up, drops a condition, or reads a headline as a f
 
 A claim is load bearing if the plan would change were it false. Read the whole file, then choose in this order:
 
-1. numbers that will enter `data/variables.json`: prices, wages, times, counts of buyers, thresholds, fees;
+1. numbers that will enter `data/variables.json`: prices, wages, times, counts of buyers, thresholds, fees, and any time or daily capacity that the promised days and the cap rest on;
 2. claims that something **does not exist** (“no one here sells this”, “none is published”);
 3. claims that set the order of the routes, the choice of rival or the choice of tool;
 4. rules that shape the offer, and dates by which something must be done;
@@ -780,6 +791,7 @@ For each claim, open the address given and find the exact place that supports it
 | The number | rounded, copied wrongly, or a “from” price written as the price |
 | The unit | an hour for a visit, a month for a year, accounts for people, before tax for after tax |
 | The date | an old figure written as current |
+| The delivery time | a “from”, usual or best case time written as a date that can be promised; working days read as calendar days; making time given without the sending |
 | The place | a national or foreign figure written as local |
 | Who said it | a vendor’s claim written as a finding |
 | The strength | “may”, “about” or “one of” dropped; one case written as a pattern; a thing seen together with another written as its cause |
@@ -823,7 +835,7 @@ Add this section to the end of the study, after its final report, under the head
 
 3. The count: “Of 10 claims: X confirmed, X overstated, X wrong, X not checkable.”
 4. **What changed**, as a list: the old words, the new words, and every place they were changed.
-5. What this means for the plan: any number that must also change in `data/variables.json`, `PLAN.md` or the tests, if those already exist. Name them; do not edit them.
+5. What this means for the plan: any number that must also change in `data/variables.json`, `PLAN.md` or the tests, if those already exist. Name them; do not edit them. If a time or a capacity changed, say whether `delivery_promise.promised_days` and `delivery_promise.cap` still hold.
 6. What was not checked.
 
 *Example, replace:* claim, “the service costs 150”; source, “from 150, for up to three hours”; mark, OVERSTATED; changed to “from 150 for up to three hours” in the short answer table, section 1 and the table of prices.

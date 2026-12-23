@@ -5,9 +5,11 @@ description: Writes a one page brief for a name, logo, packaging or brand identi
 
 # Identity brief
 
-**Reads:** `knowledge/KNOWLEDGE.md` section 4, blocks 38, 1 and 43; `knowledge/MYTHS.md` 1.10 to 1.17; `knowledge/TEST_PROTOCOL.md`, test 2; `PLAN.md` and `research/R1_rivals.md` if they exist. **Writes:** `docs/IDENTITY_BRIEF.md`, one page.
+**Reads:** `knowledge/KNOWLEDGE.md` section 4, blocks 38, 1 and 43; `knowledge/MYTHS.md` 1.10 to 1.17; `knowledge/TEST_PROTOCOL.md`, test 2; `PLAN.md`, `research/R1_rivals.md`, `work/TASTE_PROFILE.md` and `work/BRAND_AUDIT.md` if they exist. **Writes:** `docs/IDENTITY_BRIEF.md`, one page.
 
-Use only what those blocks say, with their grades.
+Use only what those blocks say, with their grades. The section “Fix the system before the first post” is the one exception: it is practice, and says so.
+
+**Read the taste profile before writing anything.** It gives what recurs, what to avoid and which side leads. If there is none and the founder has work or saved references, make it first from `templates/docs/TASTE_PROFILE.template.md`. Taste chooses between options that fit the promise; it never replaces the checks below. The third party pictures behind it are private reference and never go into the brief.
 
 **Say this first:** no study in the knowledge base shows a logo, colour or typeface choice moving sales in the field. The brief aims at being recognised and understood, not at a lift.
 
@@ -23,6 +25,17 @@ Use only what those blocks say, with their grades.
 8. **Where it appears.** The brand shows early and often in every piece (43 T4, B). Borrow the category’s pattern so people know what it is, never a rival’s name (1 T4, A).
 9. **If it already exists,** change by small steps that keep the cues buyers find it by (38 T5, B). Rebrand only when something real has changed (38 T6, B).
 10. **What it must not be.** Two or three lines, with the nearest rivals’ marks named.
+
+## Fix the system before the first post
+
+*Practice, from one brand audit (grade E: one case). It costs a page of decisions, not a design project, so the plan’s no list still stands. Write each choice into the brief.*
+
+1. **Two typefaces only,** one for headings and one for reading. Every word easy to read (38 T8, B).
+2. **One palette:** a home colour that is always there, and one loud accent for each launch. The accent changes; the home colour, the mark and the styled name do not. The evidence pulls the same way with one caution: colour was the least ownable of the brand elements tested, so recognition must rest on the mark, a character or the styled name and never on the accent (1 T6, B).
+3. **One product picture setup** (`templates/docs/PICTURES.template.md`).
+4. **Original artwork only.** Nothing borrowed, licensed to someone else or still carrying a watermark (`briefs/R5_rules.md`, section 8).
+5. **A logo that survives one colour and small sizes.** Ask the designer for a simplified small version, and look at it in one colour at the size of a profile picture. One primary colourway and one reverse, no others. Only the small version is stripped down: the logos people recognised best were natural, harmonious and moderately elaborate (38 T1, B).
+6. **One palette, not two.** If the logo’s colour never appears in the posts, the brand has two palettes and must choose. A brand buyers already know chooses by the smaller change (38 T5, B).
 
 ## The checks, before it is printed or paid for in full
 

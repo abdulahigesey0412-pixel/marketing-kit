@@ -32,7 +32,8 @@ write(P("web", "BRIEFS.md"), bundle("The research briefs, in one file",
       "The rules of evidence, the six briefs and the check brief of the marketing kit, joined for a Claude that reads the kit by link. Each section is one file of `briefs/`.", briefs))
 templates = ["templates/01_decision_sheet.template.md", "templates/PLAN.template.md", "templates/variables.template.json", "templates/tests.template.json", "templates/SCALE.template.md",
              "templates/docs/WORDS.template.md", "templates/docs/DELIVERY.template.md", "templates/docs/QUESTIONS.template.md",
-             "templates/docs/CONSENT.template.md", "templates/page/PAGE_GUIDE.md"]
+             "templates/docs/CONSENT.template.md", "templates/docs/PICTURES.template.md",
+             "templates/docs/BRAND_AUDIT.template.md", "templates/docs/TASTE_PROFILE.template.md", "templates/page/PAGE_GUIDE.md"]
 write(P("web", "TEMPLATES.md"), bundle("The templates, in one file",
       "The decision sheet, the plan, the variables, the tests, the scale plan, the documents and the page guide of the marketing kit, joined for a Claude that reads the kit by link.", templates))
 example = ["examples/closet-concierge/README.md", "examples/closet-concierge/PLAN.md", "examples/closet-concierge/data/variables.json",

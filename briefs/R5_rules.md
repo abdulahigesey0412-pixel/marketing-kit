@@ -66,6 +66,17 @@ What the sources say about collecting business money into a personal account, ca
 
 Registering a business name and a trademark: the office, the fee, the time, whether first use or registration counts. The public register, searched for the proposed name if a public search opens without signing up. Showing other firms’ names or logos, using customers’ pictures, and what the sources say about images made with artificial intelligence.
 
+**The rights check.** *Practice, from one brand audit (grade E: one case).* Go through what the business already shows, or means to show, and record what is seen. A doubt becomes a question; it is never settled here.
+
+| Look for | Record |
+|---|---|
+| Licensed characters, team or film names, another firm’s pattern or mark, on a product, a pack or a post | where it appears, and whether a written licence is on file |
+| Stock patterns, pictures, music or typefaces, above all any still carrying a watermark | the source, and whether the licence bought covers this use |
+| The name: the business name, the web address and handles, and the trade mark register | what was searched, where, on which day, and what was found. **This comes before any design work on a name** |
+| Every person in a picture, children above all | whether a written consent is on file, and for which uses |
+| Pictures made by an image model that show a product which does not exist | where they are shown, and whether they are labelled as concept |
+| Internal jokes, working titles and file names showing in anything public | where; the owner takes them out, and no lawyer is needed |
+
 ### 9. Anything special to the trade or the place
 
 The licence, inspection, qualification or standard that belongs to **this** trade: food, health, childcare, teaching, beauty, transport, building, travel, finance, legal work, alcohol, goods for children, electrical goods, imports, events. Local rules on street trading, signs, noise, premises. Religious or customary rules with legal force. Platform rules, if the idea depends on an app store or a marketplace.
@@ -76,7 +87,7 @@ This list is the real output. Each question names the rule it comes from, asks o
 
 | When | What belongs here |
 |---|---|
-| **A. Before the first customer** | anything that could make even a free or trial delivery a problem: licences, consent, data, damage; liability and insurance, wherever the work can hurt someone or damage property; and, before the price is shown to anyone, whether sales tax applies and must be inside it |
+| **A. Before the first customer** | anything that could make even a free or trial delivery a problem: licences, consent, data, damage; the name, before any design work on it; any borrowed character, pattern or picture, and consent for every person shown, before anything is public; liability and insurance, wherever the work can hurt someone or damage property; and, before the price is shown to anyone, whether sales tax applies and must be inside it |
 | **B. Before the first paid sale** | the legal form, tax registration, receipts, terms, refunds, taking payment |
 | **C. Before the first hire** | employee or freelancer, contributions, contracts, checks, liability for what a worker does |
 | **D. Before growing** | thresholds that change the tax, trademark, wider insurance, data officer or licences, other cities or countries, licensing the method |

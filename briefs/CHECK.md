@@ -24,7 +24,7 @@ A researcher in a hurry rounds up, drops a condition, or reads a headline as a f
 
 A claim is load bearing if the plan would change were it false. Read the whole file, then choose in this order:
 
-1. numbers that will enter `data/variables.json`: prices, wages, times, counts of buyers, thresholds, fees;
+1. numbers that will enter `data/variables.json`: prices, wages, times, counts of buyers, thresholds, fees, and any time or daily capacity that the promised days and the cap rest on;
 2. claims that something **does not exist** (“no one here sells this”, “none is published”);
 3. claims that set the order of the routes, the choice of rival or the choice of tool;
 4. rules that shape the offer, and dates by which something must be done;
@@ -41,6 +41,7 @@ For each claim, open the address given and find the exact place that supports it
 | The number | rounded, copied wrongly, or a “from” price written as the price |
 | The unit | an hour for a visit, a month for a year, accounts for people, before tax for after tax |
 | The date | an old figure written as current |
+| The delivery time | a “from”, usual or best case time written as a date that can be promised; working days read as calendar days; making time given without the sending |
 | The place | a national or foreign figure written as local |
 | Who said it | a vendor’s claim written as a finding |
 | The strength | “may”, “about” or “one of” dropped; one case written as a pattern; a thing seen together with another written as its cause |
@@ -84,7 +85,7 @@ Add this section to the end of the study, after its final report, under the head
 
 3. The count: “Of 10 claims: X confirmed, X overstated, X wrong, X not checkable.”
 4. **What changed**, as a list: the old words, the new words, and every place they were changed.
-5. What this means for the plan: any number that must also change in `data/variables.json`, `PLAN.md` or the tests, if those already exist. Name them; do not edit them.
+5. What this means for the plan: any number that must also change in `data/variables.json`, `PLAN.md` or the tests, if those already exist. Name them; do not edit them. If a time or a capacity changed, say whether `delivery_promise.promised_days` and `delivery_promise.cap` still hold.
 6. What was not checked.
 
 *Example, replace:* claim, “the service costs 150”; source, “from 150, for up to three hours”; mark, OVERSTATED; changed to “from 150 for up to three hours” in the short answer table, section 1 and the table of prices.

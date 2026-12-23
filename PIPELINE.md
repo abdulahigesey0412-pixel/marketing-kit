@@ -11,7 +11,7 @@ The person gives you two things: **the idea** in a sentence, and **the place** i
 1. **Counts, not opinions.** A stated yes is not demand (in one panel 15.3 percent said they would buy and 5.7 percent did). Only an action that costs the person something counts: a deposit, a dated booking, an introduction, a signed proposal.
 2. **Every number has a source you opened.** Mark each one *found* (read in a source, with its address and date), *derived* (arithmetic on found numbers, shown), *chosen* (a decision, to be tested) or *unknown* (searched and not found, or not searched yet). A chosen number either names the found anchors it came from or is marked an *allowance*: a figure with no found anchor, such as the minutes lost between two jobs, to be measured in the first deliveries. An allowance is never called found. Never fill a gap with a guess, and never borrow a figure from another country without saying so.
 3. **Lines before results.** Every test has its go count and its stop count written, with the arithmetic from `tools/lines.py`, before anyone is asked anything.
-4. **No pressure and no private data.** No invented scarcity, countdowns, rewarded reviews or undisclosed paid recommendations. No customer’s name, address, phone or picture in the repository, in an issue or in a prompt.
+4. **No pressure and no private data.** No invented scarcity, countdown clocks, rewarded reviews or undisclosed paid recommendations. No customer’s name, address, phone or picture in the repository, in an issue or in a prompt.
 5. **Describe the law, never rule on it.** Say what a source says and write the question for a lawyer or an accountant.
 
 ## Step 0. Load the kit and see what you can do
@@ -58,7 +58,7 @@ When a search summary and the opened page disagree, the page wins and the summar
 
 ## Step 3. One file of variables
 
-Put every number the plan will use into `data/variables.json` (copy `templates/variables.template.json`): currency, what one unit of the product or service takes to deliver, wages or material costs, travel or shipping, tools, payment fees, the prices found nearby (the anchors), the buyers counted, and the rules that carry a number. Each with value, unit, kind, source and mark. Then the chosen numbers: the price, any deposit, the size of the first offer, each with its reason from the anchors, or marked an allowance (rule 2).
+Put every number the plan will use into `data/variables.json` (copy `templates/variables.template.json`): currency, what one unit of the product or service takes to deliver, wages or material costs, travel or shipping, tools, payment fees, the prices found nearby (the anchors), the buyers counted, and the rules that carry a number. Each with value, unit, kind, source and mark. Then the chosen numbers: the price, any deposit, the size of the first offer, the days promised for delivery and the cap on what is sold for each week or run, each with its reason from the anchors, or marked an allowance (rule 2).
 
 **Sales tax is never left out in silence.** What one sale leaves must show sales tax (VAT or its local name) as its own line, or say beside the result in capitals: SALES TAX NOT COUNTED. When the tax is already inside a consumer price, its share of that price is rate ÷ (100 + rate), not the rate itself. Whether this business must charge it is a question for the accountant, and it comes before the price is shown to anyone.
 
@@ -96,9 +96,9 @@ Now reset the X and Y of the three beliefs on the decision sheet from the sums, 
 
 ## Step 6. The words and the delivery
 
-Write the words a customer sees (`docs/WORDS.md`): the one screen offer, the reply to someone who writes first, the confirmation, the thank you with one introduction asked (after delivery, never at first contact), the honest review ask, the refund. In the customer’s own language where that is not English; the owner reads and settles it. Write how one unit is delivered, step by step and timed (`docs/DELIVERY.md`), and the questions for the lawyer and the accountant in the order they must be answered (`docs/QUESTIONS.md`). For work that can hurt someone or damage property (brakes, food, electrics, children, a home), liability and insurance are among the questions that come before the first customer, paid or not. Where the business handles anything of the customer’s (property, data, pictures, a visit to a home), write the one page she or he agrees to (`docs/CONSENT.md`), headed as a draft for the lawyer.
+Write the words a customer sees (`docs/WORDS.md`): the one screen offer, the reply to someone who writes first, the confirmation, the thank you with one introduction asked (after delivery, never at first contact), the honest review ask, the refund. In the customer’s own language where that is not English; the owner reads and settles it. Write how one unit is delivered, step by step and timed (`docs/DELIVERY.md`), with **the delivery promise**: the date said at the moment of sale, no more sold than can be delivered by it, word sent before the date if it will slip, and what each late delivery cost to repair. Where the business shows pictures, or its product is a picture, write the picture protocol (`docs/PICTURES.md`): one fixed setup, one shot list, and the count of pictures true to the object where pictures are what is sold. Write the questions for the lawyer and the accountant in the order they must be answered (`docs/QUESTIONS.md`); the rights questions, a name checked before any design work on it above all, come before anything is public. For work that can hurt someone or damage property (brakes, food, electrics, children, a home), liability and insurance are among the questions that come before the first customer, paid or not. Where the business handles anything of the customer’s (property, data, pictures, a visit to a home), write the one page she or he agrees to (`docs/CONSENT.md`), headed as a draft for the lawyer.
 
-**Done when** nothing in the words breaks rule 4 and every question names the rule it comes from.
+**Done when** nothing in the words breaks rule 4, the promised days and the cap in `docs/DELIVERY.md` match `data/variables.json`, and every question names the rule it comes from.
 
 ## Step 7. The page and the repository
 
@@ -140,7 +140,14 @@ If a gatekeeper must say yes first, asking them is one of the three things to do
 
 ## If the business is already running
 
-Start with an audit instead of step 1: score what exists against `knowledge/AUDIT_LENS.md` (the `marketing-audit` skill), rank the fixes by gates first, waste second, then gain against cost, and enter the pipeline at the step the audit shows is weakest.
+Start with an audit instead of step 1. There are two, and they answer different questions:
+
+| Audit | It asks | Output |
+|---|---|---|
+| `brand-audit` | What does the business show the world, is it one brand, is it the owner’s to use, and what should be kept? For a business with pictures, posts, a shop or order records | `work/BRAND_AUDIT.md` and `work/TASTE_PROFILE.md` |
+| `marketing-audit` | Do its offers, prices, channels and results stand up to `knowledge/AUDIT_LENS.md`? | `work/AUDIT.md` |
+
+Run `brand-audit` first where there is something to look at, then `marketing-audit`. Put the fixes of both in one list, rank the fixes by gates first, waste second, then gain against cost, and enter the pipeline at the step the audit shows is weakest.
 
 ## How long it takes
 

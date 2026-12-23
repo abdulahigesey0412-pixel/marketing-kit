@@ -1,6 +1,6 @@
 ---
 name: marketing-plan
-description: The master skill of the marketing kit. Turns one business idea and a place into a researched, costed and testable marketing plan, then a scale plan, by running PIPELINE.md from step 0 to step 9. Use when someone gives a business idea, a product or a place and wants a marketing plan, a launch plan or a go to market plan, asks how to market or launch something from the start, or says "run the kit" or "run the marketing kit". For a business already running, it starts with the marketing-audit skill. For one marketing question use marketing-lens instead.
+description: The master skill of the marketing kit. Turns one business idea and a place into a researched, costed and testable marketing plan, then a scale plan, by running PIPELINE.md from step 0 to step 9. Use when someone gives a business idea, a product or a place and wants a marketing plan, a launch plan or a go to market plan, asks how to market or launch something from the start, or says “run the kit” or “run the marketing kit”. For a business already running, it starts with the brand audit and marketing audit skills. For one marketing question use the marketing lens skill instead.
 ---
 
 # Marketing plan
@@ -11,7 +11,7 @@ One idea and one place in. A plan to test and a scale plan out. `PIPELINE.md` is
 
 1. Find the kit: the folder that holds `PIPELINE.md`. If it is not here, load it the way `LAUNCH_PROMPT.md` says, or read the files by link from `https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/`. If you can do neither, say so in one line and ask for the kit’s zip.
 2. You need the idea in a sentence and the place it starts in. If either is missing or unclear, ask once, for both together. Then begin. What the person can afford to lose is optional: use it if given, and do not wait for it.
-3. If the business is already running, use `marketing-audit` first and enter the pipeline at the step it names.
+3. If the business is already running, use `brand-audit` (where there are pictures, posts or order records) and `marketing-audit` first, and enter the pipeline at the step it names.
 
 ## Run steps 0 to 9 without stopping between them
 
@@ -25,7 +25,7 @@ Open each step in `PIPELINE.md` as you reach it. Meet its “done when” before
 | 3. Variables | `data/variables.json` | `variables` |
 | 4. The plan | `PLAN.md` | `jobs-lens` for the edit, `marketing-lens` for evidence, `marketing-ideas` if the routes are thin |
 | 5. Tests and lines | `data/tests.json` and the cards in `docs/tests/` | `test-card` |
-| 6. Words and delivery | `docs/WORDS.md`, `docs/DELIVERY.md`, `docs/QUESTIONS.md`; `docs/CONSENT.md` where step 6 calls for it | `words`; `identity-brief` if a name, logo or pack is needed |
+| 6. Words and delivery | `docs/WORDS.md`, `docs/DELIVERY.md`, `docs/QUESTIONS.md`; `docs/PICTURES.md` and `docs/CONSENT.md` where step 6 calls for them | `words`; `identity-brief` if a name, logo or pack is needed |
 | 7. Page and repository | a page or file for the phone; a private repository | `plan-page` |
 | 8. Scale plan | `SCALE.md` | `scale-plan` |
 | 9. Hand back and counts | the hand back, then the ledger | `count` |

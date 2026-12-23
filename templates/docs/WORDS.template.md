@@ -21,7 +21,7 @@ Settled by: {OWNER OR READER}, on {DATE}.
 ## Rules for every message
 
 1. **Only to someone who wrote first or agreed to hear from us.** What the local law asks is in `research/R5_rules.md`; whether a reply counts as marketing is a question for the lawyer (`docs/QUESTIONS.md`).
-2. **No invented scarcity and no countdown.** A real limit may be stated, with its reason. A countdown did nothing in the trial the study read (14.3 against 14.8 percent, p = 0.78) (`knowledge/KNOWLEDGE.md`, 11 T8, A).
+2. **No invented scarcity and no countdown clock.** A real limit may be stated, with its reason. The days left to a true opening date may be named in a post about a first run (`PLAN.md`, part 6, the launch ritual), never beside the price or the button. A countdown did nothing in the trial the study read (14.3 against 14.8 percent, p = 0.78) (`knowledge/KNOWLEDGE.md`, 11 T8, A).
 3. **No claim that is not true, and none we cannot show today.** The proof is on file before the words go out (11 T3, A).
 4. **No guilt or shame, and a “no” as short and easy as a “yes”** (11 T1, A; `knowledge/KNOWLEDGE.md`, section 7).
 5. **No customer detail copied anywhere** outside the conversation with that customer.
@@ -43,7 +43,7 @@ Evidence marks read as in the knowledge base: (21 T5, A) is technique 5 of angle
 **The evidence behind the shape:** the full price is shown first, because extra costs were the reason most often given for leaving a checkout (40 percent of those who left and were not just browsing) (15 T5, C); one easy act that is ready now (26 T1, B).
 
 > **{THE SENTENCE FROM PLAN.md, UNDER FIFTEEN WORDS}**
-> {WHAT HAPPENS, IN ORDER, WITH THE TIME IT TAKES AND THE MOST IT COVERS}. {WHAT THE CUSTOMER HAS TO DO}.
+> {WHAT HAPPENS, IN ORDER, WITH THE TIME IT TAKES AND THE MOST IT COVERS}. {THE DATE IT ARRIVES OR HAPPENS, OR DELETE IF IT IS AT ONCE}. {WHAT THE CUSTOMER HAS TO DO}.
 > **{PRICE}**, the whole price. {THE PRICE OF ANYTHING EXTRA, OR DELETE}.
 > {DEPOSIT, AND WHEN IT COMES BACK, OR DELETE}.
 > {THE ONE PROMISE THAT ANSWERS THE CUSTOMER’S LARGEST FEAR, IF IT IS TRUE}.
@@ -81,6 +81,8 @@ Evidence marks read as in the knowledge base: (21 T5, A) is technique 5 of angle
 > A note for tomorrow, {TIME}. Please have {THE ONE OR TWO THINGS} ready. {WHO WILL COME, OR WHERE TO COLLECT, OR WHAT WILL HAPPEN}. If anything has changed, just tell me: {WHAT HAPPENS TO THE BOOKING AND THE MONEY}.
 
 For a subscription: “Your {TRIAL OR PLAN} renews on {DATE} at {PRICE}. To stop it, {ONE STEP}. Nothing else is needed.”
+
+If the date will slip, before the date and never after: “Your {THING} was promised for {DATE}. It will not be ready. The new date is {DATE}. Would you like to wait, or have your {AMOUNT} back today? Either is fine. I am sorry.” Say why only if the reason is true and short (`docs/DELIVERY.md`, the delivery promise).
 
 **Must never contain:** pressure to keep the booking, a new price, or a way of stopping that is harder than starting was (11 T9).
 

@@ -79,6 +79,20 @@ Where R5 found nothing, write “NOT FOUND” as the rule and still ask. An empt
 
 > **Example, closet concierge (its question 32).** *The rule:* under Law 6 of 2025 the turnover tax rates rise at EGP 500,000, 2 million, 3 million and 10 million, and one excess above 20 million of up to 20 percent in five years is tolerated (LAW TEXT). *Ask:* what changes for us at each band?
 
+## Part 5. Rights, before anything is public
+
+*Added after the four parts so that no number moves, but asked early: 29 before any design work on a name, the rest before the first picture or post. They come from the rights check in `briefs/R5_rules.md`, section 8. Question 23 asks about registering; 29 asks whether the name is free at all.*
+
+| No. | Ask | The rule, as R5 describes it | Mark | What waits | For |
+|---|---|---|---|---|---|
+| 27 | Does any product, pack or post carry a licensed character, a team or film name, or another firm’s pattern, and what would we need in writing to use it? | {RULE} | {MARK} | Making or showing that item | Lawyer |
+| 28 | Do the licences for our stock pictures, patterns, music and typefaces cover this use, and what about anything still carrying a watermark? | {RULE} | {MARK} | Publishing the piece | Lawyer |
+| 29 | Is the name free to use here: the business register, the web address and the trade mark register? | {RULE} | {MARK} | Any design work on the name | Lawyer |
+| 30 | What written consent does each person in a picture give, for which uses and how long, and who signs for a child? | {RULE} | {MARK} | Using the picture | Lawyer |
+| 31 | May a picture made by an image model, showing a product that does not exist, ever be shown in public, and what must it say? | {RULE} | {MARK} | Showing it to a buyer | Lawyer |
+
+One check needs no lawyer: internal jokes, working titles and private file names are kept out of anything public. The owner reads every public piece once for this alone.
+
 ---
 
 ## The answers

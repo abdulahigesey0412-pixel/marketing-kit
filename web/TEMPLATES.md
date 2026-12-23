@@ -133,6 +133,7 @@ Written [date]. Every number below comes from `data/variables.json`, where each 
 > **[The sentence.]**
 > [What happens, in two or three short lines, with the size and the time.]
 > **[Price]**, the whole price. [The price of anything extra.]
+> [The date it arrives or happens, if not at once.]
 > [What holds the place, and that it is returned in full.]
 > [The one promise that answers the customer’s largest worry.]
 > **[One verb: book, order, start, sign.]**
@@ -203,6 +204,22 @@ What follows:
 
 **What the day 30 decision rests on:** tests 1, 2 and 5, and what is known of test 3 by then. It does not wait for the rest. The 45 day proposals are still open on day 30, which is why they go out in week one. The 300 strangers of test 4 usually take longer than a month, and test 4 starts only if test 3 passes. A test still running is written “not yet”, never as a pass or a fail.
 
+**Optional: a launch ritual.** *For a thing made in runs. Delete this if the limit is not true. It starts only after test 3 says go.*
+
+| Part | Fill |
+|---|---|
+| The run | {N} units, numbered 1 to {N}. **Why no more:** [the true reason: material, hours, one pair of hands]. It equals or is below `delivery_promise.cap` |
+| The date | Opens [date], delivered by [date]. The days left are named in [one to three] posts, never as a clock beside the price |
+| The name for the people who buy | [Name], used in the thank you, never to press anyone |
+| What happens when it is sold out | [Nothing more is sold from this run.] A second run is not promised, and is never called the last one if it may not be |
+
+*The ritual is practice, from one brand audit (grade E: one case). The evidence is thin, and part of it is against:*
+
+* *A true limit: the direction is supported, but 384 of 416 effects were hypothetical (`knowledge/MYTHS.md`, 15.3); one vendor’s tests gave 2.9 percent more revenue a visitor without recording whether the limits were true (41 T3, B). Manufactured scarcity is ruled out (`knowledge/KNOWLEDGE.md`, section 4, angles 5 and 6).*
+* *A countdown: the evidence goes against this part of the ritual. A timer did nothing in one large test, 14.3 against 14.8 percent, p = 0.78 (11 T8, A), and countdowns are on the knowledge base’s list of what does not work at a launch (angles 5 and 6). Name the date because it is useful, and expect no lift.*
+* *One day and a short window: film projects with longer campaigns did worse, an association only (06_05 T2, A).*
+* *A name for buyers: untested here; membership of a brand community alone brought no gain in two randomised tests (41 T8, B).*
+
 > **Example, replace:** This week: take the first six questions to a lawyer, buy the kit, and catalogue the owners’ own two wardrobes, timed. Done when the answers are written down and the minutes a piece are known.
 
 ## 7. The tests and their lines
@@ -255,12 +272,12 @@ These are decision rules chosen by the study behind the kit, worked with `tools/
 
 1. No [larger product: an app, a shop, a second line] until test 6 passes.
 2. No paid advertising and no paid creators until one route converts.
-3. No discounts, no countdowns, no invented scarcity. A real limit may be stated because it is true.
+3. No discounts, no countdown clocks, no invented scarcity. A real limit may be stated because it is true, and a true opening date may be named (part 6, the launch ritual).
 4. No second area until [the first] works.
 5. No hire before [the count that pays for it].
 6. No customer’s name, address, phone or picture in the repository, ever. Counts only.
 7. No customer’s private material sent to any outside service until the lawyer has answered.
-8. No logo or name project before the first ten customers.
+8. No logo or name project before the first ten customers. The one page system in the `identity-brief` skill (two typefaces, one palette, one picture setup) is a set of choices, not a project.
 9. [What this business in particular is tempted to do first.]
 
 > **Example, replace:** No app: an album on her phone is the product until test 6 passes. No stylist yet: the lookbook is the second purchase. No hire before ten paid visits.
@@ -882,6 +899,40 @@ These are decision rules chosen by the study behind the kit, worked with `tools/
       "mark": null,
       "date": null,
       "ask": "not offered until test 6"
+    }
+  },
+  "delivery_promise": {
+    "promised_days": {
+      "value": null,
+      "unit": "days from the sale",
+      "kind": "chosen",
+      "source": "chosen from the anchors named here",
+      "anchors": [
+        "unit_of_delivery.hours_per_unit",
+        "unit_of_delivery.units_per_day"
+      ],
+      "weakest_anchor_mark": null,
+      "reason": "[making time, plus sending time, plus the days kept spare, and why that many]",
+      "test": "test 5: the timed deliveries, counted as on or before the promised date",
+      "mark": null,
+      "date": null,
+      "ask": "the longest honest wait, in calendar days, said as a date at the moment of sale; 0, with the reason, if it is delivered at once"
+    },
+    "cap": {
+      "value": null,
+      "unit": "units [a week, or a run]",
+      "kind": "chosen",
+      "source": "chosen from the anchors named here",
+      "anchors": [
+        "unit_of_delivery.units_per_day",
+        "delivery_promise.promised_days"
+      ],
+      "weakest_anchor_mark": null,
+      "reason": "[the most that can be delivered by the promised date, less what is kept spare]",
+      "test": "test 5: the timed deliveries, counted as on or before the promised date",
+      "mark": null,
+      "date": null,
+      "ask": "the most that may be sold for one week or one run; when it is reached, stop or give the next date. Leave null, with the reason, if nothing limits delivery. tools/sums.py does not read this section"
     }
   },
   "left_per_unit": {
@@ -1583,7 +1634,7 @@ Settled by: {OWNER OR READER}, on {DATE}.
 ## Rules for every message
 
 1. **Only to someone who wrote first or agreed to hear from us.** What the local law asks is in `research/R5_rules.md`; whether a reply counts as marketing is a question for the lawyer (`docs/QUESTIONS.md`).
-2. **No invented scarcity and no countdown.** A real limit may be stated, with its reason. A countdown did nothing in the trial the study read (14.3 against 14.8 percent, p = 0.78) (`knowledge/KNOWLEDGE.md`, 11 T8, A).
+2. **No invented scarcity and no countdown clock.** A real limit may be stated, with its reason. The days left to a true opening date may be named in a post about a first run (`PLAN.md`, part 6, the launch ritual), never beside the price or the button. A countdown did nothing in the trial the study read (14.3 against 14.8 percent, p = 0.78) (`knowledge/KNOWLEDGE.md`, 11 T8, A).
 3. **No claim that is not true, and none we cannot show today.** The proof is on file before the words go out (11 T3, A).
 4. **No guilt or shame, and a “no” as short and easy as a “yes”** (11 T1, A; `knowledge/KNOWLEDGE.md`, section 7).
 5. **No customer detail copied anywhere** outside the conversation with that customer.
@@ -1605,7 +1656,7 @@ Evidence marks read as in the knowledge base: (21 T5, A) is technique 5 of angle
 **The evidence behind the shape:** the full price is shown first, because extra costs were the reason most often given for leaving a checkout (40 percent of those who left and were not just browsing) (15 T5, C); one easy act that is ready now (26 T1, B).
 
 > **{THE SENTENCE FROM PLAN.md, UNDER FIFTEEN WORDS}**
-> {WHAT HAPPENS, IN ORDER, WITH THE TIME IT TAKES AND THE MOST IT COVERS}. {WHAT THE CUSTOMER HAS TO DO}.
+> {WHAT HAPPENS, IN ORDER, WITH THE TIME IT TAKES AND THE MOST IT COVERS}. {THE DATE IT ARRIVES OR HAPPENS, OR DELETE IF IT IS AT ONCE}. {WHAT THE CUSTOMER HAS TO DO}.
 > **{PRICE}**, the whole price. {THE PRICE OF ANYTHING EXTRA, OR DELETE}.
 > {DEPOSIT, AND WHEN IT COMES BACK, OR DELETE}.
 > {THE ONE PROMISE THAT ANSWERS THE CUSTOMER’S LARGEST FEAR, IF IT IS TRUE}.
@@ -1643,6 +1694,8 @@ Evidence marks read as in the knowledge base: (21 T5, A) is technique 5 of angle
 > A note for tomorrow, {TIME}. Please have {THE ONE OR TWO THINGS} ready. {WHO WILL COME, OR WHERE TO COLLECT, OR WHAT WILL HAPPEN}. If anything has changed, just tell me: {WHAT HAPPENS TO THE BOOKING AND THE MONEY}.
 
 For a subscription: “Your {TRIAL OR PLAN} renews on {DATE} at {PRICE}. To stop it, {ONE STEP}. Nothing else is needed.”
+
+If the date will slip, before the date and never after: “Your {THING} was promised for {DATE}. It will not be ready. The new date is {DATE}. Would you like to wait, or have your {AMOUNT} back today? Either is fine. I am sorry.” Say why only if the reason is true and short (`docs/DELIVERY.md`, the delivery promise).
 
 **Must never contain:** pressure to keep the booking, a new price, or a way of stopping that is harder than starting was (11 T9).
 
@@ -1715,6 +1768,27 @@ Any “no” stops the message.
 > **Example, a repair day of eight bikes, replace:** (480 − 60) ÷ 8 = 52.5 minutes a bike.
 > **Example, closet concierge, replace:** one visit fills the day, so (480 − 20) ÷ 1 = 460 minutes a visit; with 100 pieces, 460 ÷ 100 = 4.6 minutes a piece.
 
+## The delivery promise
+
+*The four rules are practice, from one brand audit (grade E: one case). The knowledge base holds no study of delivery dates; what it holds on failures and repairs is cited below.*
+
+**Promised:** {DAYS} days from the sale, `delivery_promise.promised_days` in `data/variables.json`. **The cap:** {N} units {A WEEK / A RUN}, `delivery_promise.cap`. Both are *chosen* until the timed deliveries have checked them.
+
+1. **Say the date at the moment of sale.** A day in the calendar, in the offer and in the confirmation (`docs/WORDS.md`, messages 1 and 3), not “soon” and not “two to three weeks”.
+2. **Sell only what can be delivered by that date.** When the cap is reached, stop taking orders or give the next date. The cap is a true limit, so it may be said, with its reason.
+3. **Send word before the date if it will slip, never after.** The message gives the new date and lets the customer choose: wait, or have the money back (`docs/WORDS.md`, message 4).
+4. **Record what each late delivery cost to repair.** Refunds, apology vouchers, sending again, and the minutes.
+
+| Late delivery | Days late | Told before the date? | Refund | Voucher or gift | Sent or made again | Minutes | Cost in all |
+|---|---|---|---|---|---|---|---|
+| {NUMBER, NEVER A NAME} | | {YES / NO} | | | | | |
+
+**Late:** {X} of {N} deliveries. **Repairs in all:** {SUM}. **For each unit sold:** {SUM} ÷ {N} = {EACH}. *If this is more than nothing, it is a cost of the unit: show it beside what one sale leaves.*
+
+**What the evidence says about repair.** A fair fix, an apology and a fast process are what a complaint needs, and paying far beyond the loss adds little (36 T1, B and A). Letting the customer choose the remedy helps (36 T9, A). Repair does not erase the failure, and the idea that a well mended failure makes a more loyal customer is false beyond satisfaction (`knowledge/MYTHS.md`, 12.6; B). At one ride firm, repeated apologies after repeated failures did worse (20 T5, B). So an apology voucher is not a plan: prevent the second late delivery, above all for a new customer (36 T2, B).
+
+## How each step is marked
+
 Every step carries one mark:
 
 * **Found:** the step is in a source, named beside it (file and section).
@@ -1742,6 +1816,7 @@ A step with no source is chosen. Do not mark it found because it seems usual.
 |---|---|---|---|
 | 1.1 | The customer writes or orders first | {MIN} | {FOUND or CHOSEN, SOURCE} |
 | 1.2 | Reply with the one screen offer (`docs/WORDS.md`, message 2) | {MIN} | {MARK} |
+| 1.2a | Check the cap, then name the delivery date before any money is taken | {MIN} | {MARK} |
 | 1.3 | Take {THE DEPOSIT OR PAYMENT} by {METHOD} | {MIN} | {MARK} |
 | 1.4 | Send the confirmation and, where it applies, the consent page (message 3; `docs/CONSENT.md`) | {MIN} | {MARK} |
 | 1.5 | Agree the size of the job before the day, and what happens if it is larger | {MIN} | {MARK} |
@@ -1854,6 +1929,8 @@ One copy for each delivery. Times and counts only, no name.
 | Units done that day, and fixed minutes spent once that day | |
 | At or under {THE MOST A WORKING DAY ALLOWS}? | yes / no |
 | Accepted with no rework? | yes / no |
+| Delivered on or before the promised date? | yes / no |
+| If late: told before the date, and what the repair cost | |
 | Materials used that were not on the list | |
 | The step that went wrong | |
 
@@ -1947,6 +2024,20 @@ Where R5 found nothing, write “NOT FOUND” as the rule and still ask. An empt
 | 26 | What changes at each turnover band, and which date matters most? | {RULE} | {MARK} | {STEP} | Accountant |
 
 > **Example, closet concierge (its question 32).** *The rule:* under Law 6 of 2025 the turnover tax rates rise at EGP 500,000, 2 million, 3 million and 10 million, and one excess above 20 million of up to 20 percent in five years is tolerated (LAW TEXT). *Ask:* what changes for us at each band?
+
+## Part 5. Rights, before anything is public
+
+*Added after the four parts so that no number moves, but asked early: 29 before any design work on a name, the rest before the first picture or post. They come from the rights check in `briefs/R5_rules.md`, section 8. Question 23 asks about registering; 29 asks whether the name is free at all.*
+
+| No. | Ask | The rule, as R5 describes it | Mark | What waits | For |
+|---|---|---|---|---|---|
+| 27 | Does any product, pack or post carry a licensed character, a team or film name, or another firm’s pattern, and what would we need in writing to use it? | {RULE} | {MARK} | Making or showing that item | Lawyer |
+| 28 | Do the licences for our stock pictures, patterns, music and typefaces cover this use, and what about anything still carrying a watermark? | {RULE} | {MARK} | Publishing the piece | Lawyer |
+| 29 | Is the name free to use here: the business register, the web address and the trade mark register? | {RULE} | {MARK} | Any design work on the name | Lawyer |
+| 30 | What written consent does each person in a picture give, for which uses and how long, and who signs for a child? | {RULE} | {MARK} | Using the picture | Lawyer |
+| 31 | May a picture made by an image model, showing a product that does not exist, ever be shown in public, and what must it say? | {RULE} | {MARK} | Showing it to a buyer | Lawyer |
+
+One check needs no lawyer: internal jokes, working titles and private file names are kept out of anything public. The owner reads every public piece once for this alone.
 
 ---
 
@@ -2045,6 +2136,268 @@ Each side keeps a copy.
 | Has the lawyer filled every blank, and is the date written? | |
 | Is question 8 separate from the rest, with both boxes empty when the customer first sees it? | |
 | Would a tired person understand it in two minutes? | |
+
+
+
+---
+
+<!-- file: templates/docs/PICTURES.template.md -->
+
+## File: `templates/docs/PICTURES.template.md`
+
+# The picture protocol
+
+*Copy to `docs/PICTURES.md`. Fill the slots before the first picture is taken. The method comes from practice, from one brand audit (grade E: one case), except where a citation stands beside it.*
+
+**What the evidence says.** On one platform, listings with verified professional photographs had 8.98 percent higher occupancy (7,423 listings over 16 months; an association on one platform) (37 T7, B). That is about rooms to rent, so it is a reason to take pictures seriously, not a forecast for {PRODUCT}. The knowledge base holds no test of a shot list, a backdrop or a grey card.
+
+## 1. Product pictures: one fixed setup
+
+| Fixed thing | The choice | Never changed without a date written here |
+|---|---|---|
+| Backdrop | {THE REAL COLOUR IT WILL BE SHOWN ON}, so that no cut out is needed | |
+| Light | {DAYLIGHT BALANCED LAMP, OR ONE WINDOW AT ONE HOUR}, from {SIDE} | |
+| Camera or phone | {WHICH}, at {HEIGHT} and {DISTANCE}, marked on the floor | |
+| First frame of every session | A grey card, so the colour can be corrected the same way each time | |
+
+**The shot list, the same for every item.** *Adapt the six to the product; keep the order and the number once chosen.*
+
+| No. | Shot | For something worn or carried | For food, a tool, a service or an app |
+|---|---|---|---|
+| 1 | In use, from the front | On a person, front | Served, held or working; the first real screen |
+| 2 | In use, from the side | On a person, side | The same moment from a second angle |
+| 3 | Flat | Laid flat, whole | The whole thing by itself |
+| 4 | Inside or lining | The lining, the seam | Cut open, unpacked, or the back |
+| 5 | A detail | Stitch, clasp, texture | The part a buyer asks about |
+| 6 | In the hand, for scale | Held | Held, or beside a common object |
+
+Compare every picture with the item itself before it is shown: colour, size and number of parts. A buyer who receives something other than the picture has a complaint, not a surprise.
+
+## 2. Campaign pictures: plan the shots, then stop
+
+*Eight to ten named shots, written before the day. When the list is done, the shoot is over.*
+
+| No. | The shot, in a few words | Where it will be used | Taken |
+|---|---|---|---|
+| 1 | {SHOT} | {POST, PAGE, PACK} | |
+
+* Clothes and props contrast with both the skin and the product, so that the product is what the eye finds.
+* For faces in daylight, use a reflector or open shade.
+* Every person in a picture has signed a consent before the picture is used (`docs/CONSENT.md`; `docs/QUESTIONS.md`, question 30).
+* No borrowed character, pattern or artwork in the frame.
+
+## 3. Pictures made by an image model
+
+A generated picture of a product that does not exist is **concept art, not advertising.** It may help the maker decide. It is labelled “concept” wherever it is kept and is not shown to a buyer as the thing on sale. Whether and how one may ever be shown in public is a question for the lawyer (`docs/QUESTIONS.md`, question 31). Generated images that looked generated also drew fewer clicks, 0.62 against 0.79 percent (12 T1, A, observational).
+
+## 4. When the product is itself a picture
+
+*For photography, listings, a catalogue service or anything where the customer pays for pictures. Otherwise delete this part.*
+
+Count how many delivered pictures are **true to the object** in both colour and detail. Write the line before the count.
+
+1. **What true means:** laid beside the object in daylight, {A PERSON WHO DID NOT TAKE THE PICTURE} finds no wrong colour and no added, missing or changed detail. Yes or no for each picture; “nearly” is no.
+2. **The floor:** the share that must be true for the work to pay, from the minutes one redo costs: {FLOOR} percent, *chosen*.
+3. **The line,** from the kit’s tool: `python3 tools/lines.py go {N} {FLOOR}` and `python3 tools/lines.py stop {N} {FLOOR}`. Paste both, then fill the card (`test-card` skill).
+4. **The count:** {X} of {N} true. Read it with `python3 tools/lines.py read {X} {N} --go {GO} --stop {STOP}`.
+
+> **Example, with a chosen floor of 75 percent and 40 pictures:** go at 36 of 40 (38 ÷ 44 = 0.864; half width 0.101; 76.2 to 96.5 percent). Stop at 24 or fewer (26 ÷ 44 = 0.591; half width 0.145; 44.6 to 73.6 percent). From 25 to 35, change one thing in the setup and count 40 fresh pictures.
+
+The line is a decision rule, not a finding. It judges the method, not the customer’s order: **every picture that is not true is redone before delivery, whatever the count.** The convention is in `knowledge/TEST_PROTOCOL.md`, 1.3.
+
+
+
+---
+
+<!-- file: templates/docs/BRAND_AUDIT.template.md -->
+
+## File: `templates/docs/BRAND_AUDIT.template.md`
+
+# Brand audit: {BUSINESS}
+
+*Copy to `work/BRAND_AUDIT.md`. Fill the slots, delete the notes in italics and the examples. The `brand-audit` skill says how each part is done. The method comes from practice, from one brand audit (grade E: one case); the scores are one reader’s judgement.*
+
+**Date:** {DATE}. **Read by:** {WHO}. **Verdict in one line:** {VERDICT}.
+
+## 1. What was read, and what was not
+
+| Read | Count | From |
+|---|---|---|
+| Product pictures | {N} | {FOLDER OR PAGE} |
+| Campaign pictures | {N} | |
+| Finished posts | {N} | |
+| Logos and packs | {N} | |
+| Customer messages, as templates only | {N} | |
+| Order records, with dates, items and amounts only | {N} | |
+
+**Not seen, and why:** {VIDEO / AN ACCOUNT THAT NEEDS A SIGN IN / A FILE THAT WOULD NOT OPEN}.
+**Left out on purpose:** customer details, identity papers, shipping labels, payment records. {IF ANY WERE FOUND IN THE FOLDER: SAY SO, AND NOTHING OF WHAT THEY HOLD}.
+
+## 2. Ten areas, each out of 5
+
+*5: keep as it is. 3: works, with a named fault. 1: works against the brand. An area with nothing to look at is “not seen”, never 0. Do not add the scores.*
+
+| Area | Score | One line, with the file that shows it |
+|---|---|---|
+| 1. Concept and naming | {0 TO 5} | {LINE} |
+| 2. Product or offer design | | |
+| 3. Logo | | |
+| 4. Campaign pictures | | |
+| 5. Colour | | |
+| 6. Product pictures | | |
+| 7. Social graphics | | |
+| 8. Typography | | |
+| 9. Customer communication | | |
+| 10. Rights and originality | | |
+
+## 3. The colours really used
+
+| Hex | Read by tool or by eye | Where it is used | In how many of the {N} posts | In the stated palette? |
+|---|---|---|---|---|
+| {#RRGGBB} | {TOOL / BY EYE} | {LOGO, PACK, BACKGROUND, TYPE} | | {YES / NO / NO PALETTE STATED} |
+
+**Stated and never used:** {COLOURS, OR “none”}. **Does the logo’s colour appear in the posts?** {YES / NO}. *If it does not, the brand has two palettes and must choose one (`identity-brief`, the system).*
+
+## 4. The typefaces really used
+
+{N} typefaces across {N} finished posts: {NAMES OR DESCRIPTIONS, WITH THE COUNT OF POSTS FOR EACH}. *The kit’s working limit is two.*
+
+## 5. The best and the weakest
+
+| Best, to keep | Why |
+|---|---|
+| {ASSET} | {REASON} |
+
+| Weakest | Why |
+|---|---|
+| {ASSET} | {REASON} |
+
+*Characters, logos and styled names were the most ownable of 1,281 brand elements, colour the least; no sales effect was measured (1 T6, B).*
+
+## 6. Posts beside orders
+
+*Only where order records exist. Use the same number of days before and after each post. An order near a post is an observation, never proof that the post caused it. The noise table is in `knowledge/TEST_PROTOCOL.md`, 1.5 (9 T2, A).*
+
+| Post or launch | Date | Orders in the {N} days before | Orders in the {N} days after | What else happened (a holiday, a price, a delivery) |
+|---|---|---|---|---|
+| {POST} | | | | |
+
+**What moved with what:** {OBSERVATION, IN WORDS THAT CLAIM NO CAUSE, OR “no order records”}.
+
+## 7. Costs and margins
+
+{WHERE THEY ARE RECORDED, OR “None on file. This is a finding: nobody can say what one sale leaves. Go to step 3 of PIPELINE.md.”}
+
+## 8. Rights and originality
+
+*From the rights check in `briefs/R5_rules.md`, section 8. Describe what was seen. The question goes to the lawyer (`docs/QUESTIONS.md`).*
+
+| Seen | Where | The question it raises |
+|---|---|---|
+| {A LICENSED CHARACTER / A WATERMARK / A PERSON WITH NO CONSENT ON FILE / A PRIVATE JOKE IN PUBLIC / A NAME NOT CHECKED} | | |
+
+## 9. Three things to carry forward
+
+1. {THING, AND HOW IT CARRIES}
+2.
+3.
+
+## 10. Things to fix, in order
+
+*Rights and truth first, then what confuses a buyer, then what only looks untidy.*
+
+| Fix | Cost in money and hours | Done when |
+|---|---|---|
+| {FIX} | | |
+
+## 11. Still to review
+
+{WHAT WAS NOT SEEN AND WHO CAN SHOW IT}.
+
+## 12. The brief for the next session
+
+*Plain KEY: value lines, one each, no customer detail. “unknown” is an answer.*
+
+```
+BUSINESS:
+SELLS:
+FOR:
+STAGE: selling / paused / not yet selling
+NAME_CHECKED: yes / no / unknown
+HOME_COLOUR:
+ACCENT_NOW:
+TYPEFACES:
+LOGO_WORKS_SMALL: yes / no
+LOGO_WORKS_ONE_COLOUR: yes / no
+PICTURE_SETUP: fixed / mixed
+KEEP:
+FIX_FIRST:
+RIGHTS_QUESTIONS:
+COSTS_ON_FILE: yes / no
+ORDER_DATES_ON_FILE: yes / no
+NOT_SEEN:
+TASTE_PROFILE: work/TASTE_PROFILE.md
+NEXT_SKILL:
+```
+
+
+
+---
+
+<!-- file: templates/docs/TASTE_PROFILE.template.md -->
+
+## File: `templates/docs/TASTE_PROFILE.template.md`
+
+# Taste profile: {FOUNDER OR BUSINESS}
+
+*Copy to `work/TASTE_PROFILE.md`. Written by the `brand-audit` skill from the founder’s own work and saved references, corrected by the founder, and read by `identity-brief` before it writes anything. The method comes from practice, from one brand audit (grade E: one case).*
+
+**Private.** Third party pictures named here are reference only. They are never published, printed, posted, traced, or put into the repository or a brief to a printer. Write where a picture is kept and what it shows; do not paste it in.
+
+**What this page can decide, and what it cannot.** It chooses between options that already fit the promise. It does not show what buyers understand or pay for: a logo chosen on taste alone is a red flag in the audit lens (38 T1, T4, A; `knowledge/AUDIT_LENS.md`, 3.10). The message check and the five second read decide that.
+
+**Looked at:** {N} pieces of the founder’s own work; {N} saved references. **Corrected by the founder on:** {DATE, OR “not yet”}.
+
+## 1. The constants
+
+*What recurs across the founder’s own work and the saved references. Three to six. Something seen once is not a constant.*
+
+| What recurs | Seen in own work | Seen in saved references | How it carries into the new product |
+|---|---|---|---|
+| {A SHAPE, A MATERIAL, A COLOUR FAMILY, A MOOD, A WAY OF LIGHTING, A KIND OF JOKE} | {COUNT, AND WHERE} | {COUNT, AND WHERE} | {ONE CONCRETE CHOICE} |
+
+> **Example, invented:** *One plain ground and a single object on it* | *9 of 14 posts* | *20 of 31 pictures* | *Every product picture has one ground and no props.*
+
+## 2. What the taste avoids
+
+*Things absent from the whole archive. An absence is a choice too.*
+
+| Never seen | Looked for in | What it rules out |
+|---|---|---|
+| {A COLOUR, A FINISH, A STYLE OF LETTER, A SUBJECT} | {N} pieces | {CHOICE} |
+
+## 3. The tension to manage
+
+*When the references pull two ways, do not blend them. One side leads and the other is kept as one detail.*
+
+| | Side one: {NAME} | Side two: {NAME} |
+|---|---|---|
+| Seen in | {COUNT} | {COUNT} |
+| What buyers here already pay for it (`research/R1_rivals.md`, or “unknown”) | | |
+| The rights risk it carries (borrowed characters, patterns, another firm’s look) | | |
+
+**The side that leads:** {SIDE}, because {REASON}.
+**The one detail kept from the other:** {DETAIL}, used only {WHERE}.
+
+If neither price is known, write “unknown” and let the message check choose. Never write that buyers pay more for one side without the prices beside it.
+
+## 4. The rules that follow
+
+1. Always: {RULE FROM PART 1}.
+2. Never: {RULE FROM PART 2}.
+3. Leading side: {ONE LINE FROM PART 3}.
+
+These are hypotheses about what will suit the founder, not findings about what will sell.
 
 
 

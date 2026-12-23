@@ -1,11 +1,13 @@
 ---
 name: marketing-audit
-description: Audits the marketing of a business that is already running against the checked evidence, scores what exists, ranks the fixes (gates first, waste second, then gain against cost) and names the pipeline step to start from. Use when someone says "audit our marketing", "what is wrong with our marketing" or "we already sell, how do we grow", shares pages, emails, campaigns or numbers to be judged, or runs the kit for a business that already has customers.
+description: Audits the marketing of a business that is already running against the checked evidence, scores what exists, ranks the fixes (gates first, waste second, then gain against cost) and names the pipeline step to start from. Use when someone says “audit our marketing”, “what is wrong with our marketing” or “we already sell, how do we grow”, shares pages, emails, campaigns or numbers to be judged, or runs the kit for a business that already has customers. For its look, pictures and rights use the brand audit skill.
 ---
 
 # Marketing audit
 
-**Reads:** the owner’s material, `knowledge/AUDIT_LENS.md`, `knowledge/KNOWLEDGE.md` (sections 1 to 3, 5 and 7 whole; the block for an angle in section 4 when the audit touches it). **Writes:** `work/AUDIT.md`.
+**Reads:** the owner’s material, `work/BRAND_AUDIT.md` if it exists, `knowledge/AUDIT_LENS.md`, `knowledge/KNOWLEDGE.md` (sections 1 to 3, 5 and 7 whole; the block for an angle in section 4 when the audit touches it). **Writes:** `work/AUDIT.md`.
+
+**This audit or the brand audit.** This one scores a programme (offers, lists, prices, channels, results) against the evidence. The `brand-audit` skill looks at what the business shows the world: pictures, posts, logo, colours, type, rights and the founder’s taste. If there are pictures and posts, run `brand-audit` first and carry its fixes into the ranking at step 6.
 
 ## Steps
 
