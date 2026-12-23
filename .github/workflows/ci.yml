@@ -1,0 +1,24 @@
+# Runs on every push and pull request: the unit tests for the tools, then a
+# check of the ledger (a malformed row or a note with personal data fails it).
+# Both pass in a fresh kit, before data/tests.json has been written.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+      - name: Ledger check
+        run: python3 tools/ledger.py --check

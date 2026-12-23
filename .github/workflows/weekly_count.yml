@@ -1,0 +1,40 @@
+# Every Monday at 07:00 UTC (change the cron line to suit your own morning), and
+# whenever started by hand from the Actions tab, this reads the ledger and opens
+# an issue with the running counts. It uses only the built in GITHUB_TOKEN.
+# Until data/tests.json exists there is nothing to count, so it opens nothing.
+name: Weekly count
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the ledger
+        if: hashFiles('data/tests.json') != ''
+        run: |
+          {
+            echo "Running counts from data/ledger.csv, read by tools/ledger.py."
+            echo ""
+            echo '```text'
+            python3 tools/ledger.py || echo "(the ledger has a problem: see the workflow log)"
+            echo '```'
+            echo ""
+            echo "One decision for this week: write it as a comment below. No customer detail goes into GitHub."
+          } > weekly_count.md
+      - name: Open the weekly issue
+        if: hashFiles('data/tests.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="Weekly count, week of $(date -u +%Y-%m-%d)"
+          gh issue create --title "$TITLE" --body-file weekly_count.md --label weekly \
+            || gh issue create --title "$TITLE" --body-file weekly_count.md

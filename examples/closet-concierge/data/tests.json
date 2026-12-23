@@ -1,0 +1,150 @@
+{
+  "about": "The seven tests from PLAN.md section 7, with their lines exactly as written there. Every go and stop count is a decision rule chosen by the study (adjusted Wald interval, rule of three; TEST_PROTOCOL.md), written before any result; none is a finding. A test with two parts has one line per part. In data/ledger.csv the test column holds the line id (for example 1a). floor_percent is null where the study wrote a count rather than a floor; the count is then the line. stop null means the test has no stop line.",
+  "tests": [
+    {
+      "order": 1,
+      "name": "Interviews about the last real time",
+      "who": "12 women who switched a wardrobe, moved or hired help with clothes in the last 90 days. First question: who would you let do this in your home?",
+      "between": "Change the buyer, 12 fresh",
+      "lines": [
+        {
+          "id": "1a",
+          "action": "describes a recent, costly episode",
+          "n_planned": 12,
+          "go": 6,
+          "stop": 2,
+          "floor_percent": null,
+          "arithmetic": "8 / 16 = 0.50; half width 0.245; 25.5 to 74.5 percent",
+          "stop_note": "fewer than 3 of 12 with an episode: a judgement, not proof"
+        },
+        {
+          "id": "1b",
+          "action": "takes a commitment such as a dated visit",
+          "n_planned": 12,
+          "go": 3,
+          "stop": null,
+          "floor_percent": null,
+          "arithmetic": "5 / 16 = 0.3125; half width 0.227; 8.5 to 54.0 percent",
+          "stop_note": "no stop of its own; 6 or more episodes with under 3 committing reads neither"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "name": "Message check",
+      "who": "10 strangers read the one screen",
+      "between": "Rewrite, 10 fresh",
+      "lines": [
+        {
+          "id": "2",
+          "action": "says back what it is and who it is for",
+          "n_planned": 10,
+          "go": 7,
+          "stop": 0,
+          "floor_percent": null,
+          "arithmetic": "9 / 14 = 0.643; half width 0.251; 39.2 to 89.4 percent"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "name": "Hand carried offer",
+      "who": "about 100 named contacts who fit, one link each, one to two weeks",
+      "between": "5 to 9: change one thing",
+      "lines": [
+        {
+          "id": "3",
+          "action": "replies naming a next step",
+          "n_planned": 100,
+          "go": 10,
+          "stop": 4,
+          "floor_percent": null,
+          "arithmetic": "12 / 104 = 0.115; half width 0.061; 5.4 to 17.7 percent",
+          "stop_note": "under 5: a judgement, the offer or the list is wrong"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "name": "Paid offer to strangers",
+      "who": "300 qualified visitors through one partner or route, to the real page",
+      "between": "1 to 11: change one thing, 300 fresh",
+      "lines": [
+        {
+          "id": "4",
+          "action": "pays the refundable deposit for a dated visit",
+          "n_planned": 300,
+          "go": 12,
+          "stop": 0,
+          "floor_percent": 2,
+          "arithmetic": "14 / 304 = 0.046; half width 0.024; 2.2 to 7.0 percent",
+          "stop_note": "0 of 300: upper bound 1.6 percent",
+          "floor_note": "the floor is what reaching one visitor costs / 2,882 left a visit (PLAN.md section 5); at a market it is the table fee / (women who stop x 2,882). The 2 percent line is used until a real cost is known"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "name": "Five timed visits",
+      "who": "five visits, each timed (the first two are the owners own wardrobes)",
+      "between": "No stop: fix and repeat",
+      "lines": [
+        {
+          "id": "5",
+          "action": "client accepts the album with no rework",
+          "n_planned": 5,
+          "go": 4,
+          "stop": null,
+          "floor_percent": null,
+          "arithmetic": "6 / 9 = 0.667; half width 0.308; 35.9 to 97.5 percent",
+          "also_required": "the pace is at or under 4.6 minutes a piece, so that 100 pieces fit one working day: (480 - 20) / 100 (a threshold from the sums, not an interval)"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "name": "Do they come back?",
+      "who": "the first 40 clients",
+      "between": "1 to 7: ask why, change one thing",
+      "lines": [
+        {
+          "id": "6a",
+          "action": "opens the album in week 5",
+          "n_planned": 40,
+          "go": 8,
+          "stop": 0,
+          "floor_percent": null,
+          "arithmetic": "10 / 44 = 0.227; half width 0.124; 10.3 to 35.1 percent",
+          "stop_note": "0 of 40: rule of three, under 7.5 percent"
+        },
+        {
+          "id": "6b",
+          "action": "of the first 10, buys a second paid thing within 60 days",
+          "n_planned": 10,
+          "go": 3,
+          "stop": null,
+          "floor_percent": null,
+          "arithmetic": "5 / 14 = 0.357; half width 0.251; 10.6 to 60.8 percent"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "name": "Partners",
+      "who": "ten written proposals to businesses that already serve these wardrobes (the two concierge firms in Degla and Sarayat, pick up laundries, the resale app, an organiser)",
+      "between": "1 of 10: change one thing, 10 fresh",
+      "lines": [
+        {
+          "id": "7",
+          "action": "agrees in writing within 45 days",
+          "n_planned": 10,
+          "go": 2,
+          "stop": 0,
+          "floor_percent": null,
+          "arithmetic": "4 / 14 = 0.286; half width 0.237; 4.9 to 52.2 percent",
+          "stop_note": "0 of 10: rule of three under 30 percent; exact bound 25.9"
+        }
+      ]
+    }
+  ]
+}

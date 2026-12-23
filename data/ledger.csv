@@ -1,0 +1,7 @@
+# The ledger: one row for each batch counted. Lines starting with # are comments and are skipped.
+# test = a line id from data/tests.json. arm = main, or a version name when two versions run side by side.
+# shown = how many people saw the ask in this batch; acted = how many took the action that costs something.
+# NOTE COLUMN: NEVER a customer’s name, address, phone number, email or anything that identifies a person. Write the route or the change instead. tools/ledger.py refuses a note with a phone number or an @ sign.
+date,test,arm,shown,acted,note
+# 2027-01-04,3,main,25,3,first batch by hand
+# 2027-01-11,4,main,120,2,partner newsletter route

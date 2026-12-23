@@ -1,0 +1,170 @@
+{
+  "about": "The seven tests of PLAN.md section 7, made general. Copy to data/tests.json, fill the square brackets, and set a date for each test. Every go and stop count is a decision rule chosen by the study (adjusted Wald interval, rule of three; knowledge/TEST_PROTOCOL.md), written before any result; none is a finding. If n_planned changes, work the counts and the arithmetic again with tools/lines.py. A test with two parts has one line per part. In data/ledger.csv the test column holds the line id (for example 1a). floor_percent is null where the study wrote a count rather than a floor; the count is then the line. stop null means the test has no stop line. The test numbers here are the kit's own, 1 to 7; knowledge/TEST_PROTOCOL.md numbers its tests differently, so each test names the one it comes from in protocol_test. In PLAN.md, SCALE.md and the ledger always use the kit's number.",
+  "gatekeeper": "If someone who is not the payer must say yes before the payer can even be asked (a building manager, a school, a clinic, a shop, a parent, an employer), test 7 runs FIRST: ten written proposals to such people, sent in week one, on the owner's own word. Go and stop stay the same: go at 2 of 10, stop at 0 of 10. Tests 3 and 4 wait for its go. Tests 1 and 2, and test 5 on your own things, need no gatekeeper and run meanwhile. The numbers of the tests do not change.",
+  "tests": [
+    {
+      "order": 1,
+      "name": "Interviews about the last real time",
+      "protocol_test": "Test 1, Problem interviews",
+      "who": "12 [people like the one in the plan] who [had the need and did something about it] in the last 90 days. First question: [the plan's largest unknown about trust or habit]",
+      "between": "Change the buyer, 12 fresh",
+      "lines": [
+        {
+          "id": "1a",
+          "action": "describes a recent, costly episode of [the need]",
+          "n_planned": 12,
+          "go": 6,
+          "stop": 2,
+          "floor_percent": null,
+          "arithmetic": "8 / 16 = 0.50; half width 0.245; 25.5 to 74.5 percent",
+          "stop_note": "fewer than 3 of 12 with an episode: a judgement, not proof"
+        },
+        {
+          "id": "1b",
+          "action": "takes a commitment such as [a dated booking, a deposit, an introduction]",
+          "n_planned": 12,
+          "go": 3,
+          "stop": null,
+          "floor_percent": null,
+          "arithmetic": "5 / 16 = 0.3125; half width 0.227; 8.5 to 54.0 percent",
+          "stop_note": "no stop of its own; 6 or more episodes with under 3 committing reads neither"
+        }
+      ],
+      "date": "[YYYY-MM-DD, set before the test starts]"
+    },
+    {
+      "order": 2,
+      "name": "Message check",
+      "protocol_test": "Test 2, Message check",
+      "who": "10 strangers of the kind you sell to read the one screen",
+      "between": "Rewrite, 10 fresh",
+      "lines": [
+        {
+          "id": "2",
+          "action": "says back what it is and who it is for",
+          "n_planned": 10,
+          "go": 7,
+          "stop": 0,
+          "floor_percent": null,
+          "arithmetic": "9 / 14 = 0.643; half width 0.251; 39.2 to 89.4 percent"
+        }
+      ],
+      "date": "[YYYY-MM-DD, set before the test starts]"
+    },
+    {
+      "order": 3,
+      "name": "Hand carried offer",
+      "protocol_test": "Test 5, The hand carried launch",
+      "who": "about 100 named contacts who fit [the one person], one link each, one to two weeks",
+      "when": "after test 7 says go, if there is a gatekeeper",
+      "between": "5 to 9: change one thing",
+      "lines": [
+        {
+          "id": "3",
+          "action": "replies naming a next step, such as [a date, an order, a call]",
+          "n_planned": 100,
+          "go": 10,
+          "stop": 4,
+          "floor_percent": null,
+          "arithmetic": "12 / 104 = 0.115; half width 0.061; 5.4 to 17.7 percent",
+          "stop_note": "under 5: a judgement, the offer or the list is wrong"
+        }
+      ],
+      "date": "[YYYY-MM-DD, set before the test starts]"
+    },
+    {
+      "order": 4,
+      "name": "Paid offer to strangers",
+      "protocol_test": "Test 4, Pre sale: the binding offer; run as one with Test 3, The honest smoke test, which has the same paid line",
+      "who": "300 qualified visitors through [one partner or route], to the real page. If you sell to firms and cannot reach 300: use ten written proposals at the real price, go at 2 of 10 signed within 45 days, stop at 0 of 10 (TEST_PROTOCOL.md, test 4), and rewrite this line before it runs",
+      "when": "after test 7 says go, if there is a gatekeeper; 300 strangers usually take longer than a month",
+      "between": "1 to 11: change one thing, 300 fresh",
+      "lines": [
+        {
+          "id": "4",
+          "action": "pays [the refundable deposit or the price] for [ONE UNIT, with its date]",
+          "n_planned": 300,
+          "go": 12,
+          "stop": 0,
+          "floor_percent": 2,
+          "arithmetic": "14 / 304 = 0.046; half width 0.024; 2.2 to 7.0 percent",
+          "stop_note": "0 of 300: upper bound 1.6 percent",
+          "floor_note": "The floor is what reaching one person costs divided by what one sale leaves (reach.cost_to_reach_one_person / left_per_unit.middle_cost in data/variables.json). At a stall or a market it is the table fee / (people who stop x what one sale leaves). The 2 percent line is used until a real cost is known; if your floor is higher, find the new go and stop counts with: python3 tools/lines.py go 300 [FLOOR] and python3 tools/lines.py stop 300 [FLOOR]"
+        }
+      ],
+      "date": "[YYYY-MM-DD, set before the test starts]"
+    },
+    {
+      "order": 5,
+      "name": "Five timed deliveries",
+      "protocol_test": "Test 6, Watched use: its line of 4 of 5 is borrowed; the time limit is the kit's own",
+      "who": "five deliveries of [ONE UNIT], each timed (the first two may be for yourself or a friend, and are marked so)",
+      "between": "No stop: fix and repeat",
+      "lines": [
+        {
+          "id": "5",
+          "action": "customer accepts [what was delivered] with nothing redone",
+          "n_planned": 5,
+          "go": 4,
+          "stop": null,
+          "floor_percent": null,
+          "arithmetic": "6 / 9 = 0.667; half width 0.308; 35.9 to 97.5 percent",
+          "also_required": "the time is at or under [MOST MINUTES] minutes a [unit]: ([working minutes in a day] - [fixed minutes a day]) / [units a day] (a threshold from the sums, not an interval)",
+          "time_limit_note": "Example, eight bikes a day: (480 - 60) / 8 = 52.5 minutes a bike. Example, the closet concierge, one visit a day: (480 - 20) / 1 = 460 minutes a visit; with 100 pieces, 4.6 minutes a piece. Work that can hurt someone or damage property waits for the insurance and liability answers in docs/QUESTIONS.md, except on your own things"
+        }
+      ],
+      "date": "[YYYY-MM-DD, set before the test starts]"
+    },
+    {
+      "order": 6,
+      "name": "Do they come back?",
+      "protocol_test": "6a: Test 7, The pilot and the retention checks (short pilot). 6b: no protocol test; the kit's own line",
+      "who": "the first 40 customers",
+      "when": "6a is read in week 5, or within one normal buying interval, whichever is longer (buyers_and_place.how_often_they_buy in data/variables.json). A weekly service: week 5. A yearly repair: after a year. A purchase made once in a life: count instead a paying customer sent by the first one, and rewrite 6a before it runs",
+      "between": "1 to 7: ask why, change one thing",
+      "lines": [
+        {
+          "id": "6a",
+          "action": "[uses or opens what was delivered, or orders again] in week 5, or within one normal buying interval, whichever is longer",
+          "n_planned": 40,
+          "go": 8,
+          "stop": 0,
+          "floor_percent": null,
+          "arithmetic": "10 / 44 = 0.227; half width 0.124; 10.3 to 35.1 percent",
+          "stop_note": "0 of 40: rule of three, under 7.5 percent"
+        },
+        {
+          "id": "6b",
+          "action": "of the first 10, buys a second paid thing, [THE SECOND PURCHASE], within 60 days",
+          "n_planned": 10,
+          "go": 3,
+          "stop": null,
+          "floor_percent": null,
+          "arithmetic": "5 / 14 = 0.357; half width 0.251; 10.6 to 60.8 percent"
+        }
+      ],
+      "date": "[YYYY-MM-DD, set before the test starts]"
+    },
+    {
+      "order": 7,
+      "name": "Partners",
+      "protocol_test": "Test 8, Seeding and partner tests, for its purpose; the line of 2 of 10 within 45 days is from Test 4, Pre sale: the binding offer (B2B)",
+      "who": "ten written proposals to [businesses or people that already serve this buyer, or the gatekeepers who must say yes first]",
+      "when": "first, in week one, if there is a gatekeeper; otherwise the proposals still go out in week one if the plan uses partners, because the answers may take 45 days",
+      "between": "1 of 10: change one thing, 10 fresh",
+      "lines": [
+        {
+          "id": "7",
+          "action": "agrees in writing within 45 days",
+          "n_planned": 10,
+          "go": 2,
+          "stop": 0,
+          "floor_percent": null,
+          "arithmetic": "4 / 14 = 0.286; half width 0.237; 4.9 to 52.2 percent",
+          "stop_note": "0 of 10: rule of three under 30 percent; exact bound 25.9"
+        }
+      ],
+      "date": "[YYYY-MM-DD, set before the test starts]"
+    }
+  ]
+}

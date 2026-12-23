@@ -1,0 +1,67 @@
+# Claude Code in GitHub: mention @claude in an issue, a comment or a pull
+# request review and Claude answers there.
+#
+# THE OWNER MUST ADD THE SECRET THEMSELF: Settings, Secrets and variables,
+# Actions, New repository secret, name ANTHROPIC_API_KEY. Until that secret
+# exists this workflow is skipped and does nothing. (Running `claude` and then
+# /install-github-app in a terminal sets up the app and the secret for you.)
+#
+# Checked 22 Dec 2026 against docs/usage.md in github.com/anthropics/claude-code-action:
+# the action reference anthropics/claude-code-action@v1 and the input
+# anthropic_api_key are as documented there. The permissions block and the
+# trigger list are the conservative usual set and were NOT confirmed in that
+# document. UNVERIFIED: check permissions and triggers against the action's
+# README before enabling.
+name: Claude
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  # Secrets cannot be read in a job's "if", so this small job reports whether
+  # the secret is set, and the Claude job runs only when it is.
+  key-check:
+    runs-on: ubuntu-latest
+    outputs:
+      has_key: ${{ steps.check.outputs.has_key }}
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - id: check
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            echo "ANTHROPIC_API_KEY is not set; the Claude job is skipped."
+          fi
+
+  claude:
+    needs: key-check
+    if: |
+      needs.key-check.outputs.has_key == 'true' && (
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+        (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -1,0 +1,809 @@
+{
+  "_about": {
+    "what": "Every number the plan uses, in one place. Copy this file to data/variables.json, then fill it. Change a value only with its source.",
+    "kinds": {
+      "found": "read in a source you opened: give its address or research file, the section and the date",
+      "derived": "arithmetic on found numbers: write the sum in arithmetic",
+      "chosen": "a decision: either name its anchors, the reason and the test that will check it, or carry \"allowance\": true. It is never called found",
+      "unknown": "searched and not found, or not searched yet: value stays null, never a guess"
+    },
+    "allowance": "\"allowance\": true on a chosen entry says that no anchor was found: the figure is set aside so the sum can run, and the first deliveries measure it. Say so wherever the number is shown. It is still one of the four kinds, chosen; there is no fifth.",
+    "chosen_may_be_null": "A chosen entry may stay null when the decision is to have none, with the reason written: a price paid in full has no deposit. No line of sums may point at it.",
+    "formula": "An entry may carry \"formula\": {\"op\": \"+\", \"-\", \"*\" or \"/\", \"args\": [path or number, ...]}; an arg may be another formula. When a line of sums reads the entry, tools/sums.py works it out from its inputs, so a what if moves everything that rests on them, and its value may stay null. An entry that no line of sums reads is not worked out or printed by the tool (the time limit for test 5, hours_a_year): write its value yourself from the arithmetic, and again when an input changes. The same holds for an entry with arithmetic and no formula.",
+    "marks": {
+      "FULL": "the page itself was read and the fact is on it",
+      "PART": "the page was read but the fact was partly missing or cut off",
+      "SUMMARY": "only a search engine's summary was seen",
+      "WEAK": "a vendor, an aggregator, a forum post or an anecdote",
+      "NOT FOUND": "searched for and not found; say what was searched"
+    },
+    "weakest_anchor_mark": "A chosen price carries the weakest mark among its anchors, from strongest to weakest: FULL, PART, SUMMARY, WEAK, NOT FOUND. Show it beside the price in PLAN.md, for example: chosen; weakest anchor WEAK. An anchor that is itself chosen passes on its own weakest mark.",
+    "how_to_fill": "In each entry replace value, then kind, source, mark and date (the day it was read, YYYY-MM-DD). Derived and chosen entries carry no mark of their own (null): their inputs do. The ask line says what to look for; delete it when the entry is filled. Text in square brackets is a slot. Add entries freely; delete one only if no line of sums points at it.",
+    "not_your_country": "A figure from another country must say so in its mark, for example: FULL; a US figure, to be timed here.",
+    "read_on": null
+  },
+  "currency": {
+    "local_per_usd": {
+      "value": null,
+      "unit": "[CURRENCY] per USD",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 1",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "today's rate, from the central bank if it can be read; skip, with the reason written in source, if nothing is bought abroad"
+    },
+    "movement_one_year_percent": {
+      "value": null,
+      "unit": "percent",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 1",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "how far the currency moved in a year; skip, with the reason written in source, if nothing is bought abroad"
+    },
+    "inflation_percent": {
+      "value": null,
+      "unit": "percent a year",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 1",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the latest official figure, with its month"
+    }
+  },
+  "unit_of_delivery": {
+    "what_one_unit_is": {
+      "value": "[ONE UNIT, for example: one visit, one box of twelve, one month of lessons, one paying subscriber for a month, one fixed project]",
+      "unit": "text",
+      "kind": "chosen",
+      "source": "work/01_decision_sheet.md",
+      "anchors": [],
+      "reason": "[why a customer would buy it in this size]",
+      "test": "test 2: strangers say back what it is",
+      "mark": null,
+      "date": null
+    },
+    "pieces_per_unit": {
+      "value": null,
+      "unit": "pieces",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R6_best_and_analogues.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "how many items, hours, loaves or lessons are inside one unit (1 if it is not divided)"
+    },
+    "minutes_per_piece": {
+      "value": null,
+      "unit": "minutes",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R6_best_and_analogues.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the working time each piece takes; name the country if it is not yours"
+    },
+    "fixed_minutes_per_unit": {
+      "value": null,
+      "unit": "minutes",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R6_best_and_analogues.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "time spent again with every unit: packing it, handing it over; 0 with the reason if none. Time spent once a day goes in fixed_minutes_per_day. Count each minute in one place only"
+    },
+    "units_per_day": {
+      "value": null,
+      "unit": "units a day",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R6_best_and_analogues.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "how many units one paid day holds: bikes at one office, cakes in a day's bakes (cakes a bake x bakes a day), pupils in a day's classes (pupils a class x classes a day); 1 if one unit fills the day. The result depends mostly on how full the day is, so test it with --set. If no source gives it, make it chosen with \"allowance\": true"
+    },
+    "fixed_minutes_per_day": {
+      "value": null,
+      "unit": "minutes a day",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R6_best_and_analogues.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "time spent once a day however many units are sold: driving there, setting up, heating the oven, clearing away; 0 with the reason if none. If no source gives it, make it chosen with \"allowance\": true"
+    },
+    "working_minutes_per_day": {
+      "value": null,
+      "unit": "minutes a day",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 2",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the minutes in one paid working day here, from the local working hours"
+    },
+    "hours_per_unit": {
+      "value": null,
+      "unit": "hours",
+      "kind": "derived",
+      "arithmetic": "(pieces_per_unit x minutes_per_piece + fixed_minutes_per_unit + fixed_minutes_per_day / units_per_day) / 60",
+      "formula": {
+        "op": "/",
+        "args": [
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  "unit_of_delivery.pieces_per_unit",
+                  "unit_of_delivery.minutes_per_piece"
+                ]
+              },
+              "unit_of_delivery.fixed_minutes_per_unit",
+              {
+                "op": "/",
+                "args": [
+                  "unit_of_delivery.fixed_minutes_per_day",
+                  "unit_of_delivery.units_per_day"
+                ]
+              }
+            ]
+          },
+          60
+        ]
+      },
+      "source": "research/R3_costs.md 9",
+      "mark": null,
+      "date": null
+    },
+    "most_minutes_a_unit_allowed": {
+      "value": null,
+      "unit": "minutes",
+      "kind": "derived",
+      "arithmetic": "(working_minutes_per_day - fixed_minutes_per_day) / units_per_day; the time limit for test 5",
+      "formula": {
+        "op": "/",
+        "args": [
+          {
+            "op": "-",
+            "args": [
+              "unit_of_delivery.working_minutes_per_day",
+              "unit_of_delivery.fixed_minutes_per_day"
+            ]
+          },
+          "unit_of_delivery.units_per_day"
+        ]
+      },
+      "source": "research/R3_costs.md 9",
+      "mark": null,
+      "date": null,
+      "examples": [
+        "Example, a repair day of eight bikes: (480 - 60) / 8 = 52.5 minutes a bike",
+        "Example, the closet concierge, where one visit fills the day: (480 - 20) / 1 = 460 minutes a visit; with 100 pieces, 460 / 100 = 4.6 minutes a piece"
+      ]
+    },
+    "most_minutes_a_piece_allowed": {
+      "value": null,
+      "unit": "minutes",
+      "kind": "derived",
+      "arithmetic": "(most_minutes_a_unit_allowed - fixed_minutes_per_unit) / pieces_per_unit; the same limit for one piece, when a unit is divided",
+      "formula": {
+        "op": "/",
+        "args": [
+          {
+            "op": "-",
+            "args": [
+              "unit_of_delivery.most_minutes_a_unit_allowed",
+              "unit_of_delivery.fixed_minutes_per_unit"
+            ]
+          },
+          "unit_of_delivery.pieces_per_unit"
+        ]
+      },
+      "source": "research/R3_costs.md 9",
+      "mark": null,
+      "date": null
+    }
+  },
+  "wages": {
+    "hours_a_week": {
+      "value": null,
+      "unit": "hours a week",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 2",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the usual full time working week here, from the law or an official page"
+    },
+    "salary_payments_a_year": {
+      "value": null,
+      "unit": "payments a year",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 2",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "how many monthly salaries are paid in a year here: 12 in many places, 13 or 14 in some"
+    },
+    "hours_a_year": {
+      "value": null,
+      "unit": "hours a year",
+      "kind": "derived",
+      "arithmetic": "hours_a_week x 52",
+      "formula": {
+        "op": "*",
+        "args": [
+          "wages.hours_a_week",
+          52
+        ]
+      },
+      "source": "research/R3_costs.md 2",
+      "mark": null,
+      "date": null
+    },
+    "low": {
+      "value": null,
+      "unit": "[CURRENCY] an hour",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 2",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the legal minimum or the lowest published pay, turned into an hourly figure with its sum: monthly pay x salary_payments_a_year / hours_a_year. Never copy a divisor from another country or from an example"
+    },
+    "middle": {
+      "value": null,
+      "unit": "[CURRENCY] an hour",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 2",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the middle of what is published for this work here, turned into an hour with the same sum"
+    },
+    "high": {
+      "value": null,
+      "unit": "[CURRENCY] an hour",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 2",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "what a skilled or freelance person is paid here, by the hour"
+    },
+    "employer_cost_percent": {
+      "value": null,
+      "unit": "percent of pay",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R5_rules.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "what an employer pays on top, as a source describes it; 0 for a freelancer, with the reason"
+    },
+    "one_employee_a_month": {
+      "value": null,
+      "unit": "[CURRENCY] a month",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 2",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the full cost of the first person you would hire, spread over twelve months (monthly pay x salary_payments_a_year / 12, with the employer's share); used for the hiring gate in SCALE.md"
+    }
+  },
+  "materials": {
+    "quantity_per_unit": {
+      "value": null,
+      "unit": "[kilos, packs, sheets]",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 3",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "what is used up in one unit; 0 with the reason if nothing is"
+    },
+    "price_per_quantity": {
+      "value": null,
+      "unit": "[CURRENCY] for each",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 3",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the local price, with its date"
+    },
+    "waste_percent": {
+      "value": null,
+      "unit": "percent",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 3",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "what is thrown away or remade; 0 with the reason if none"
+    }
+  },
+  "travel_or_shipping": {
+    "per_unit": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 4",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the courier, the postage or a trip made for one unit alone, with its sum; 0 with the reason if none. A trip shared by a day's units goes in travel_per_day. Count each trip in one place only"
+    },
+    "travel_per_day": {
+      "value": null,
+      "unit": "[CURRENCY] a day",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 4",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "a trip or a delivery round made once a day and shared by that day's units, with its sum; 0 with the reason if none. If it rests on a distance, add entries km_per_day and price_per_km here and give this one a formula that multiplies them"
+    },
+    "per_unit_second_area": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 4",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the same for the next area you might serve"
+    }
+  },
+  "tools_and_software": {
+    "uses_per_unit": {
+      "value": null,
+      "unit": "uses",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 6",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "how many times a paid tool or service runs for one unit; 0 with the reason if none"
+    },
+    "price_per_use": {
+      "value": null,
+      "unit": "[CURRENCY] a use",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 6",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "from the provider's public price page, converted at the rate above"
+    },
+    "equipment_total": {
+      "value": null,
+      "unit": "[CURRENCY]",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 5",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "every item needed, at local shop prices"
+    },
+    "units_equipment_lasts": {
+      "value": null,
+      "unit": "units",
+      "kind": "chosen",
+      "allowance": true,
+      "source": "a planning allowance; say why this number",
+      "anchors": [],
+      "reason": "[why the equipment should last this many units]",
+      "test": "replace with the count from the first deliveries",
+      "mark": null,
+      "date": null
+    },
+    "equipment_per_unit": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "derived",
+      "arithmetic": "equipment_total / units_equipment_lasts",
+      "formula": {
+        "op": "/",
+        "args": [
+          "tools_and_software.equipment_total",
+          "tools_and_software.units_equipment_lasts"
+        ]
+      },
+      "source": "research/R3_costs.md 5",
+      "mark": null,
+      "date": null
+    },
+    "monthly_fixed": {
+      "value": null,
+      "unit": "[CURRENCY] a month",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 6",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "rent, hosting, licences, phone: paid whether or not anything is sold; used in SCALE.md, not in sums"
+    }
+  },
+  "payment": {
+    "fee_percent": {
+      "value": null,
+      "unit": "percent of the price",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 7",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the fee for the way most customers will pay; 0 if that way is free to receive. Set the kind yourself: found if a price page gives it, chosen if you decided it. Set the same kind on its line in sums"
+    },
+    "fee_fixed": {
+      "value": null,
+      "unit": "[CURRENCY] a payment",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 7",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "any fixed part of the fee; 0 if none. Set the kind yourself: found if a price page gives it, chosen if you decided it. Set the same kind on its line in sums"
+    }
+  },
+  "cost_to_deliver": {
+    "low": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "derived",
+      "arithmetic": "total cost from tools/sums.py at wages.low",
+      "source": "research/R3_costs.md 9",
+      "mark": null,
+      "date": null
+    },
+    "middle": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "derived",
+      "arithmetic": "total cost from tools/sums.py at wages.middle",
+      "source": "research/R3_costs.md 9",
+      "mark": null,
+      "date": null
+    },
+    "high": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "derived",
+      "arithmetic": "total cost from tools/sums.py at wages.high",
+      "source": "research/R3_costs.md 9",
+      "mark": null,
+      "date": null
+    },
+    "not_included": {
+      "value": "[what the sums leave out, for example: the owner's own time, income tax, sales tax if its rate is unknown, insurance]",
+      "unit": "text",
+      "kind": "derived",
+      "source": "research/R3_costs.md 9",
+      "mark": null,
+      "date": null
+    }
+  },
+  "price_anchors": {
+    "closest_local_rival": {
+      "value": null,
+      "unit": "[CURRENCY] for [its unit]",
+      "who_pays": "[the user, an employer, a school, a building, nobody]",
+      "for_how_many_or_how_much": "[one bike, a session of ten, a month, one person]",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R1_rivals.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the published price of the nearest thing sold here"
+    },
+    "second_local_price": {
+      "value": null,
+      "unit": "[CURRENCY] for [its unit]",
+      "who_pays": "[the user, an employer, a school, a building, nobody]",
+      "for_how_many_or_how_much": "[one bike, a session of ten, a month, one person]",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R1_rivals.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "another local price a buyer would compare"
+    },
+    "same_thing_elsewhere": {
+      "value": null,
+      "unit": "[CURRENCY] for [its unit], converted",
+      "who_pays": "[the user, an employer, a school, a building, nobody]",
+      "for_how_many_or_how_much": "[one bike, a session of ten, a month, one person]",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R6_best_and_analogues.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the same thing in another country, with the country named and the rate used; if someone else pays for it there, or for a whole session, it is not the same price: say so, and do not set it beside a price for one"
+    },
+    "an_hour_of_a_comparable_person": {
+      "value": null,
+      "unit": "[CURRENCY] an hour",
+      "who_pays": "[the user, an employer, a school, a building, nobody]",
+      "for_how_many_or_how_much": "[one bike, a session of ten, a month, one person]",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R3_costs.md 8",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "what buyers here already pay for a comparable person's hour"
+    },
+    "what_doing_nothing_costs": {
+      "value": null,
+      "unit": "[hours or [CURRENCY]]",
+      "who_pays": "[the user, an employer, a school, a building, nobody]",
+      "for_how_many_or_how_much": "[one bike, a session of ten, a month, one person]",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R2_buyers.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "what the buyer spends today by not buying"
+    }
+  },
+  "price": {
+    "first_offer": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "chosen",
+      "source": "chosen from the anchors named here",
+      "anchors": [
+        "price_anchors.closest_local_rival",
+        "price_anchors.same_thing_elsewhere"
+      ],
+      "weakest_anchor_mark": null,
+      "reason": "[where it sits among the anchors, and why there]",
+      "test": "test 4: a paid commitment from strangers",
+      "mark": null,
+      "date": null,
+      "ask": "one whole price, shown plainly, with any sales tax inside it where customers expect that"
+    },
+    "extra_piece": {
+      "value": null,
+      "unit": "[CURRENCY] a piece",
+      "kind": "chosen",
+      "source": "chosen from the anchors named here",
+      "anchors": [
+        "price.first_offer",
+        "price_anchors.same_thing_elsewhere"
+      ],
+      "weakest_anchor_mark": null,
+      "reason": "[the ratio it follows]",
+      "test": "none until asked for",
+      "mark": null,
+      "date": null,
+      "ask": "only if units come in sizes; otherwise leave null, with the reason"
+    },
+    "deposit": {
+      "value": null,
+      "unit": "[CURRENCY]",
+      "kind": "chosen",
+      "source": "chosen from the anchors named here",
+      "anchors": [
+        "price.first_offer",
+        "price_anchors.an_hour_of_a_comparable_person"
+      ],
+      "weakest_anchor_mark": null,
+      "reason": "[small enough to pay on the spot, large enough to cost something; returned in full]",
+      "test": "test 4: the deposit is the action counted",
+      "mark": null,
+      "date": null,
+      "ask": "leave null, with the reason, if the whole price is paid at once"
+    },
+    "second_purchase": {
+      "value": null,
+      "unit": "[CURRENCY]",
+      "kind": "chosen",
+      "source": "chosen from the anchors named here",
+      "anchors": [
+        "price.first_offer",
+        "price_anchors.same_thing_elsewhere"
+      ],
+      "weakest_anchor_mark": null,
+      "reason": "[its ratio to the first offer, from an anchor]",
+      "test": "test 6, line 6b",
+      "mark": null,
+      "date": null,
+      "ask": "not offered until test 6"
+    }
+  },
+  "left_per_unit": {
+    "low_cost": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "derived",
+      "arithmetic": "price.first_offer - cost_to_deliver.low, from tools/sums.py",
+      "source": "tools/sums.py",
+      "mark": null,
+      "date": null
+    },
+    "middle_cost": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "derived",
+      "arithmetic": "price.first_offer - cost_to_deliver.middle, from tools/sums.py",
+      "source": "tools/sums.py",
+      "mark": null,
+      "date": null
+    },
+    "high_cost": {
+      "value": null,
+      "unit": "[CURRENCY] a unit",
+      "kind": "derived",
+      "arithmetic": "price.first_offer - cost_to_deliver.high, from tools/sums.py",
+      "source": "tools/sums.py",
+      "mark": null,
+      "date": null
+    }
+  },
+  "reach": {
+    "cost_to_reach_one_person": {
+      "value": null,
+      "unit": "[CURRENCY] a person",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R4_routes.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "what one visitor, stall passer by or named contact costs through the first route"
+    },
+    "floor_percent": {
+      "value": null,
+      "unit": "percent",
+      "kind": "derived",
+      "arithmetic": "cost_to_reach_one_person / left_per_unit.middle_cost x 100; the floor of test 4",
+      "source": "tools/sums.py and research/R4_routes.md",
+      "mark": null,
+      "date": null
+    }
+  },
+  "buyers_and_place": {
+    "people_in_the_place": {
+      "value": null,
+      "unit": "people",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R2_buyers.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the official count, with its year"
+    },
+    "buyers_who_fit": {
+      "value": null,
+      "unit": "[households, firms, people]",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R2_buyers.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "how many fit the one person in the plan; null if no source counts them"
+    },
+    "how_often_they_buy": {
+      "value": null,
+      "unit": "times a year",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R2_buyers.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "how often the need comes round. 365 divided by this is one normal buying interval in days; test 6 reads the return in week 5 or within that interval, whichever is longer. 0, with the reason, for a purchase made once in a life",
+      "examples": [
+        "Example, a weekly service: 52 times a year, so 7 days; week 5 is longer and stands",
+        "Example, a yearly repair: once a year, so 365 days; the return is read after a year, and a booking for next year is only a clue until then",
+        "Example, a purchase made once in a life: there is no return to count; the second purchase is a referral, a paying customer sent by the first one"
+      ]
+    },
+    "next_moment": {
+      "value": null,
+      "unit": "date",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R2_buyers.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the next date when the need is strongest"
+    }
+  },
+  "rules_with_a_number": {
+    "days_to_withdraw": {
+      "value": null,
+      "unit": "days",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R5_rules.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "how long a customer may cancel an order made at a distance, as a source describes it"
+    },
+    "small_business_tax_percent": {
+      "value": null,
+      "unit": "percent of turnover",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R5_rules.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "as a source describes it; an accountant confirms"
+    },
+    "sales_tax_percent": {
+      "value": null,
+      "unit": "percent added to the price before tax",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R5_rules.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the VAT or sales tax rate a source describes for this very thing; 0, with the reason, if a source says it carries none. An accountant confirms. While it is unknown, the sum runs and shows a warning"
+    },
+    "sales_tax_threshold": {
+      "value": null,
+      "unit": "[CURRENCY] a year",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R5_rules.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "the turnover at which sales tax or VAT registration is described"
+    },
+    "other": {
+      "value": null,
+      "unit": "[unit]",
+      "kind": "unknown",
+      "source": "not searched yet; look in research/R5_rules.md",
+      "mark": "NOT FOUND",
+      "date": null,
+      "ask": "any other rule that carries a number: a licence fee, an age limit, a storage time"
+    }
+  },
+  "sums": {
+    "_about": "Read by tools/sums.py. Each text path points at an entry above. The tool stops and names any value that is still null or unknown, unless its line says otherwise. A line that does not apply keeps its path and its entry is set to 0 with the reason, or the line is deleted.",
+    "_line_shapes": [
+      "\"amount\": X is a cost paid for each unit",
+      "\"amount\": X, \"per\": Y is a cost of a day or a batch divided by the units in it",
+      "\"quantity\": Q, \"rate\": R is Q x R; \"plus_percent\": S adds S percent on top",
+      "\"percent_of_price\": P is a fee worked on the price",
+      "\"percent_of_price\": P, \"inside_price\": true is a sales tax already inside the price the customer pays, so its share is P / (100 + P) of that price. If the customer pays the tax on top of the price written here, it is not your cost: delete the line, with the reason in cost_to_deliver.not_included",
+      "\"if_unknown\": \"warn\" on a line lets the sum run while that value is unknown, and shows the line as not counted. What is left is then overstated: say so wherever you show it"
+    ],
+    "_formula": "A path may point at an entry with a \"formula\"; the tool works it out first. Change its inputs, never its result.",
+    "_kinds": "A line whose kind is null is waiting for you to set it (found, derived or chosen) from the entry it reads.",
+    "_three_cases": "Middle: python3 tools/sums.py --from data/variables.json . Low and high: add --set wages.middle.value=THE_LOW_OR_HIGH_WAGE . Paid freelance: also add --set wages.employer_cost_percent.value=0 .",
+    "unit": "[ONE UNIT, in words]",
+    "currency": "[CURRENCY]",
+    "price": "price.first_offer",
+    "lines": [
+      {
+        "label": "Labour",
+        "kind": "derived",
+        "source": "research/R3_costs.md 2 and 9",
+        "quantity": "unit_of_delivery.hours_per_unit",
+        "rate": "wages.middle",
+        "plus_percent": "wages.employer_cost_percent"
+      },
+      {
+        "label": "Materials",
+        "kind": "derived",
+        "source": "research/R3_costs.md 3",
+        "quantity": "materials.quantity_per_unit",
+        "rate": "materials.price_per_quantity",
+        "plus_percent": "materials.waste_percent"
+      },
+      {
+        "label": "Travel or shipping for one unit",
+        "kind": "derived",
+        "source": "research/R3_costs.md 4",
+        "amount": "travel_or_shipping.per_unit"
+      },
+      {
+        "label": "Travel shared by the day's units",
+        "kind": "derived",
+        "source": "research/R3_costs.md 4",
+        "amount": "travel_or_shipping.travel_per_day",
+        "per": "unit_of_delivery.units_per_day"
+      },
+      {
+        "label": "Paid tools and services",
+        "kind": "derived",
+        "source": "research/R3_costs.md 6",
+        "quantity": "tools_and_software.uses_per_unit",
+        "rate": "tools_and_software.price_per_use"
+      },
+      {
+        "label": "Equipment, spread over its units",
+        "kind": "derived",
+        "source": "research/R3_costs.md 5",
+        "amount": "tools_and_software.equipment_per_unit"
+      },
+      {
+        "label": "Payment fee, percent part",
+        "kind": null,
+        "source": "research/R3_costs.md 7",
+        "percent_of_price": "payment.fee_percent"
+      },
+      {
+        "label": "Payment fee, fixed part",
+        "kind": null,
+        "source": "research/R3_costs.md 7",
+        "amount": "payment.fee_fixed"
+      },
+      {
+        "label": "Sales tax inside the price",
+        "kind": null,
+        "source": "research/R5_rules.md",
+        "percent_of_price": "rules_with_a_number.sales_tax_percent",
+        "inside_price": true,
+        "if_unknown": "warn"
+      }
+    ]
+  }
+}

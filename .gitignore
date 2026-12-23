@@ -1,0 +1,52 @@
+# Customer details and photographs never enter this repository.
+# Keep them on your own device, or in work/private/, which is ignored.
+work/private/
+customers/
+clients/
+photos/
+customers*.csv
+clients*.csv
+contacts*.csv
+*.vcf
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[hH][eE][iI][cC]
+*.[wW][eE][bB][pP]
+*.[gG][iI][fF]
+*.[mM][oO][vV]
+*.[mM][pP]4
+
+# Exceptions: drawings and page images made for the plan, never of a customer.
+!docs/assets/*.png
+!/docs/**/*.[jJ][pP][gG]
+!/docs/**/*.[jJ][pP][eE][gG]
+!/docs/**/*.[pP][nN][gG]
+!/docs/**/*.[wW][eE][bB][pP]
+!/docs/**/*.[gG][iI][fF]
+!/templates/page/**/*.[jJ][pP][gG]
+!/templates/page/**/*.[jJ][pP][eE][gG]
+!/templates/page/**/*.[pP][nN][gG]
+!/templates/page/**/*.[wW][eE][bB][pP]
+!/templates/page/**/*.[gG][iI][fF]
+
+# Keys and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+.claude/settings.local.json
+
+# Caches and clutter
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+
+# Built by assemble.py from the folders above; the zip in dist/ is the copy that ships.
+skill-package/
+__pycache__/
+*.pyc
+.DS_Store

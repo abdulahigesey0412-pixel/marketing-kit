@@ -1,0 +1,54 @@
+name: Interview note
+description: Notes from one interview about the last real time. No names.
+title: "Interview note: "
+labels: ["interview"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask about the last real time, not about what they would do. **No name, address, phone number, email or photo goes into GitHub.**
+  - type: textarea
+    id: last_time
+    attributes:
+      label: The last real time they dealt with the problem
+      description: When it was and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: What it cost them
+      description: Money, hours, work done twice, a missed chance, worry.
+    validations:
+      required: true
+  - type: textarea
+    id: instead
+    attributes:
+      label: What they did instead
+      description: The alternative they used (a friend, another product, a paid helper, nothing).
+    validations:
+      required: true
+  - type: dropdown
+    id: commitment
+    attributes:
+      label: Did they take a commitment
+      description: A dated booking, an introduction, a refundable deposit.
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: words
+    attributes:
+      label: Their own words
+      description: One or two short lines, quoted. Nothing that identifies them.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This note holds no name or other personal detail.
+          required: true

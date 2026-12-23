@@ -1,0 +1,60 @@
+name: Delivery report
+description: One report for each delivery to a customer. Counts and times only.
+title: "Delivery report: "
+labels: ["delivery"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Warning: no customer name, address, phone number, email or photo goes into GitHub. Not in the title, not in a comment, not in an attachment. The area is the district only.**
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: YYYY-MM-DD
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Area (district only)
+      description: The district or town. Never a street or a building. Write “online” if nothing was delivered in person.
+    validations:
+      required: true
+  - type: input
+    id: units
+    attributes:
+      label: Units delivered
+      description: How many of the thing you sell, counted the way data/variables.json counts one unit.
+    validations:
+      required: true
+  - type: input
+    id: minutes
+    attributes:
+      label: Minutes
+      description: Working minutes from start to finish, timed and not remembered.
+    validations:
+      required: true
+  - type: textarea
+    id: broke
+    attributes:
+      label: What broke
+      description: The step that went wrong or had to be done again, in a line or two. Write “nothing” if nothing did. No personal details.
+    validations:
+      required: true
+  - type: dropdown
+    id: accepted
+    attributes:
+      label: Customer accepted it without rework
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This report holds no customer name, address, phone number, email or photo.
+          required: true

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closet concierge, Maadi</title>
+<meta name="claude:search" content="A starting plan for a closet concierge in Maadi, Cairo: someone visits a home, photographs every garment and leaves a sorted album on the client's phone. A yellow measuring tape opening with a drawn phone album, then the offer in English and Arabic, what the research found, the sums for one visit, the first thirty days, seven tests with go and stop counts, and a brief to paste into Claude. It has a visit calculator and a count reader. A business plan, launch plan, pitch page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* World: the measuring tape. One saturated field of tape yellow opens the page and returns only where something is measured.
+   Garment colours come from the drawn wardrobe; everything else is pressed cotton and ink. */
+:root{
+  --ground:#F1F2EE; --paper:#FFFFFF; --ink:#10191C; --soft:#4D5D61; --line:#D3D9D5;
+  --tape:#F5C400; --tape-deep:#C99A00; --tape-ink:#1A1500; --board:#F7F6F1;
+  --focus:#10191C;
+  --go:#1C7548; --go-bg:#DDF0E5; --stop:#AE2A20; --stop-bg:#F6DEDB; --mid:#7A5200; --mid-bg:#F6EBCD;
+  --display:"Alexandria","Hanken Grotesk",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --arabic:"Alexandria","Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0D1417; --paper:#151E22; --ink:#ECF0ED; --soft:#A0B0B3; --line:#2A383D;
+    --tape:#F5C400; --tape-deep:#C99A00; --tape-ink:#1A1500; --board:#F7F6F1;
+    --focus:#F5C400;
+    --go:#6FD3A0; --go-bg:#143526; --stop:#F29A91; --stop-bg:#40201D; --mid:#EBC766; --mid-bg:#3A2F12;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0D1417; --paper:#151E22; --ink:#ECF0ED; --soft:#A0B0B3; --line:#2A383D;
+  --tape:#F5C400; --tape-deep:#C99A00; --tape-ink:#1A1500; --board:#F7F6F1;
+  --focus:#F5C400;
+  --go:#6FD3A0; --go-bg:#143526; --stop:#F29A91; --stop-bg:#40201D; --mid:#EBC766; --mid-bg:#3A2F12;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);font-variant-numeric:tabular-nums;accent-color:var(--tape-deep)}
+::selection{background:var(--tape);color:var(--tape-ink)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);text-wrap:balance;letter-spacing:-.03em}
+h2{font-size:clamp(1.65rem,5.4vw,2.35rem);font-weight:700;line-height:1.1;max-width:22ch}
+h3{font:700 1.08rem/1.3 var(--body)}
+p,li{text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+strong{font-weight:700}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.note{color:var(--soft);font-size:.95rem;max-width:66ch}
+main{display:flex;flex-direction:column;gap:92px;padding:40px 20px 80px}
+section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:20px}
+section>p{max-width:66ch}
+.ledger p,.day p,.test p,ol.route p,.tapekey div{max-width:62ch}
+.scroll,.tool{max-width:760px}
+
+/* ---------- the opening: one field of tape yellow */
+.hero{background:var(--tape);color:var(--tape-ink);padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:36px}
+.hero .text{display:grid;gap:22px}
+.hero h1{font-size:clamp(2.55rem,11.2vw,5.3rem);font-weight:800;line-height:.98;letter-spacing:-.04em}
+.hero h1 span{display:block;font-weight:500;letter-spacing:-.03em;margin-top:.22em}
+.hero .lede{font-size:1.14rem;line-height:1.5;max-width:54ch}
+.hero a:focus-visible{outline-color:var(--tape-ink)}
+.chip{justify-self:start;background:var(--tape-ink);color:var(--tape);border-radius:12px;padding:9px 14px;font-weight:600;font-size:.9rem;line-height:1.35}
+@media (min-width:900px){
+  .hero .wrap{grid-template-columns:1.35fr .65fr;align-items:end;column-gap:44px}
+  .hero h1{font-size:clamp(3.4rem,6.6vw,4.9rem)}
+  .hero .text{gap:26px;padding-bottom:64px}
+  .hero .phone{justify-self:end}
+}
+
+/* the phone holds the product: an album of a wardrobe, drawn */
+.phone{width:min(292px,76vw);justify-self:center;background:var(--tape-ink);border-radius:38px 38px 0 0;padding:10px 10px 0;box-shadow:0 30px 60px -28px rgba(26,21,0,.55)}
+.screen{background:var(--board);color:#10191C;border-radius:29px 29px 0 0;padding:16px 14px 20px;display:grid;gap:12px}
+.screen .bar{display:flex;justify-content:space-between;align-items:baseline;font:700 .95rem/1.2 var(--display);letter-spacing:-.01em}
+.screen .bar small{font:600 .76rem/1.2 var(--body);color:#4D5D61}
+.album{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.album span{aspect-ratio:1;background:#FFFFFF;border-radius:9px;display:grid;place-items:center;box-shadow:0 1px 0 rgba(16,25,28,.08)}
+.album svg{width:74%;height:74%;stroke:rgba(16,25,28,.3);stroke-width:1.1;stroke-linejoin:round}
+.sorted{display:flex;flex-wrap:wrap;gap:6px;font:600 .74rem/1 var(--body)}
+.sorted b{font-weight:600;background:#10191C;color:#F7F6F1;border-radius:999px;padding:6px 10px}
+.sorted i{font-style:normal;border:1px solid #C9CFCB;border-radius:999px;padding:5px 10px;color:#4D5D61}
+@media (prefers-reduced-motion:no-preference){
+  .album span{animation:lay .7s var(--ease) backwards;animation-delay:calc(var(--i)*55ms + 250ms)}
+  @keyframes lay{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(3px)}}
+}
+
+/* ---------- wayfinding */
+.toc{display:flex;flex-wrap:wrap;gap:0 20px;font-weight:600;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:-40px}
+.toc a{padding:12px 0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+/* ---------- the offer: two hang tags */
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:40px 18px;padding-top:18px}
+.hangtag{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:54px 24px 26px;display:flex;flex-direction:column;gap:13px;min-width:0;box-shadow:0 18px 36px -26px rgba(16,25,28,.45)}
+.hangtag::before{content:"";position:absolute;top:18px;inset-inline-start:50%;width:18px;height:18px;margin-inline-start:-9px;border-radius:50%;background:var(--ground);border:2px solid var(--ink)}
+.hangtag::after{content:"";position:absolute;top:-16px;inset-inline-start:50%;width:2px;height:36px;margin-inline-start:-1px;background:var(--ink)}
+.hangtag h3{font:700 1.42rem/1.18 var(--display);letter-spacing:-.02em}
+.hangtag .price{font:800 2.1rem/1 var(--display);letter-spacing:-.03em}
+.hangtag .price small{font:500 .95rem/1.3 var(--body);letter-spacing:0;color:var(--soft);margin-inline-start:8px}
+.hangtag .book{align-self:flex-start;border:1.5px dashed var(--soft);color:var(--soft);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.95rem}
+.hangtag[dir="rtl"]{font-family:var(--arabic);font-size:1.08rem;line-height:1.9}
+.hangtag[dir="rtl"] h3,.hangtag[dir="rtl"] .price{letter-spacing:0;line-height:1.5}
+.hangtag[dir="rtl"] .price small,.hangtag[dir="rtl"] .book{font-family:var(--arabic)}
+
+/* ---------- the visit, on a tape drawn to scale: 32 marks of ten minutes */
+.tape{background:var(--tape);color:var(--tape-ink);border-radius:10px;padding:12px 14px 10px;display:grid;gap:6px;box-shadow:0 14px 28px -22px rgba(16,25,28,.5)}
+.marks{display:grid;grid-template-columns:repeat(32,1fr);align-items:end;height:26px}
+.marks i{display:block;height:11px;border-inline-start:1.5px solid var(--tape-ink)}
+.marks i:nth-child(6n+1){height:26px}
+.marks i.her{background:var(--tape-deep);height:26px}
+.marks i:last-child{border-inline-end:1.5px solid var(--tape-ink)}
+.hours{display:grid;grid-template-columns:repeat(32,1fr);font:700 .78rem/1 var(--body)}
+.hours span{grid-column:span 6}
+.hours span:last-child{grid-column:span 2}
+.tapekey{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.tapekey div{border-top:2px solid var(--ink);padding-top:10px}
+.tapekey b{display:block;font:700 1.15rem/1.2 var(--display);letter-spacing:-.02em;margin-bottom:2px}
+
+/* ---------- what was found: a ledger, figure first */
+.ledger{display:grid;border-top:2px solid var(--ink)}
+.ledger>div{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:6px 22px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ledger .fig{font:700 1.2rem/1.2 var(--display);letter-spacing:-.02em}
+.ledger p+p{margin-top:6px}
+.ledger .src{color:var(--soft);font-size:.88rem}
+@media (max-width:560px){.ledger>div{grid-template-columns:1fr}}
+
+/* ---------- tables and tools */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-inline-start:0}
+th:last-child,td:last-child{padding-inline-end:0}
+th{font:700 .84rem/1.3 var(--body);color:var(--soft)}
+td.r,th.r{text-align:end;white-space:nowrap}
+tr.total td{font:700 1.12rem/1.3 var(--display);border-bottom:0;border-top:2px solid var(--ink)}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600;color:var(--soft)}
+label:has(select){grid-column:1 / -1}
+input,select{font:600 1.02rem var(--body);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
+input[aria-invalid="true"]{border-color:var(--stop)}
+.out{font-size:1.05rem}
+.out b{font-weight:700}
+.out.neg strong{color:var(--stop)}
+
+/* ---------- thirty days */
+.days{display:grid;border-top:2px solid var(--ink)}
+.day{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:8px 22px;padding:20px 0;border-bottom:1px solid var(--line)}
+.day .when{font:700 1.05rem/1.3 var(--display);letter-spacing:-.02em}
+.day .do{display:grid;gap:12px}
+.q6{margin:0;padding-inline-start:1.3em;color:var(--soft);font-size:.95rem;display:grid;gap:5px}
+@media (max-width:560px){.day{grid-template-columns:1fr}}
+
+/* ---------- seven tests: rows, not boxes */
+.tests{display:grid;border-top:2px solid var(--ink)}
+.test{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:4px 12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.test .n{font:800 1.7rem/1 var(--display);letter-spacing:-.04em;color:var(--soft)}
+.test .body{display:grid;gap:8px}
+.test .when{color:var(--soft);font-size:.9rem;font-weight:600}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:.92rem;border-radius:8px;padding:6px 10px}
+.pill b{font-weight:700}
+.pill.go{background:var(--go-bg);color:var(--go)}
+.pill.stop{background:var(--stop-bg);color:var(--stop)}
+.pill.mid{background:var(--mid-bg);color:var(--mid)}
+
+/* ---------- lists */
+ol.route{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;border-top:2px solid var(--ink)}
+ol.route li{counter-increment:r;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.route li::before{content:counter(r);font:800 1.7rem/1 var(--display);letter-spacing:-.04em;color:var(--soft)}
+.nolist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.nolist li{padding:15px 0;border-bottom:1px solid var(--line)}
+.nolist b{display:block;font:700 1.2rem/1.25 var(--display);letter-spacing:-.02em}
+.nolist span{color:var(--soft);font-size:.97rem}
+
+/* ---------- hand it on */
+.brief{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;font:400 .86rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+details summary{cursor:pointer;padding:12px 0;color:var(--soft);font-weight:600}
+button{font:700 1rem var(--body);background:var(--tape);color:var(--tape-ink);border:0;border-radius:999px;padding:13px 24px;min-height:48px;cursor:pointer;align-self:flex-start;box-shadow:0 10px 22px -14px rgba(26,21,0,.7)}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}button:hover{transform:translateY(-2px);box-shadow:0 16px 26px -14px rgba(26,21,0,.75)}button:active{transform:none}}
+footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);padding:22px 0 0;display:grid;gap:10px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="g-tee" viewBox="0 0 48 48"><path d="M16 8 8 12 4 21l6 3 3-4v20h22V20l3 4 6-3-4-9-8-4c-2 4-14 4-16 0Z"/></symbol>
+  <symbol id="g-shirt" viewBox="0 0 48 48"><path d="M17 7 7 11 3 35l6 1 4-16v21h22V20l4 16 6-1-4-24-10-4-7 7Z"/></symbol>
+  <symbol id="g-dress" viewBox="0 0 48 48"><path d="M19 6h10l2 10-4 4 11 22H10l11-22-4-4Z"/></symbol>
+  <symbol id="g-trousers" viewBox="0 0 48 48"><path d="M14 6h20l3 36H27l-3-24-3 24H11Z"/></symbol>
+  <symbol id="g-skirt" viewBox="0 0 48 48"><path d="M17 9h14v4l9 26H8l9-26Z"/></symbol>
+  <symbol id="g-coat" viewBox="0 0 48 48"><path d="M18 5 10 9 5 37l6 1 3-14v19h20V24l3 14 6-1-5-28-8-4-6 11Z"/></symbol>
+  <symbol id="g-bag" viewBox="0 0 48 48"><path d="M11 20h26l3 22H8Z"/><path d="M18 20c0-12 12-12 12 0" fill="none" stroke-width="2.4"/></symbol>
+  <symbol id="g-shoe" viewBox="0 0 48 48"><path d="M5 34c0-6 6-6 10-10l8 6c6 2 20 2 20 8v3H5Z"/></symbol>
+  <symbol id="g-scarf" viewBox="0 0 48 48"><path d="M9 11h30v9H23v21h-9V20H9Z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="text">
+      <h1>Your whole wardrobe on your phone by tonight.<span>We come to you.</span></h1>
+      <p class="lede">That is the promise a client would hear. This page is the plan to test it in Maadi, Cairo: thirty days of counting, to learn whether women in Degla and Sarayat will pay someone to do the part of a digital wardrobe that nobody finishes, the photographing.</p>
+      <p class="chip">Written 22 December 2026. Nothing here has been tested yet.</p>
+    </div>
+    <div class="phone" role="img" aria-label="A drawing of a phone showing a wardrobe album: a grid of clothes, one hundred pieces, sorted into tops, bottoms, dresses, coats, shoes and bags">
+      <div class="screen">
+        <div class="bar"><span>My wardrobe</span><small>100 pieces</small></div>
+        <div class="album">
+          <span style="--i:0"><svg fill="#3E5C8A"><use href="#g-shirt"/></svg></span>
+          <span style="--i:1"><svg fill="#F1F1EC"><use href="#g-tee"/></svg></span>
+          <span style="--i:2"><svg fill="#B23A48"><use href="#g-dress"/></svg></span>
+          <span style="--i:3"><svg fill="#C19A6B"><use href="#g-coat"/></svg></span>
+          <span style="--i:4"><svg fill="#1E1E22"><use href="#g-trousers"/></svg></span>
+          <span style="--i:5"><svg fill="#6B7F59"><use href="#g-skirt"/></svg></span>
+          <span style="--i:6"><svg fill="#D98C2B"><use href="#g-scarf"/></svg></span>
+          <span style="--i:7"><svg fill="#7A4E7A"><use href="#g-bag"/></svg></span>
+          <span style="--i:8"><svg fill="#2F6F6A"><use href="#g-dress"/></svg></span>
+          <span style="--i:9"><svg fill="#1E1E22"><use href="#g-coat"/></svg></span>
+          <span style="--i:10"><svg fill="#E8D9C4"><use href="#g-shirt"/></svg></span>
+          <span style="--i:11"><svg fill="#3E5C8A"><use href="#g-trousers"/></svg></span>
+          <span style="--i:12"><svg fill="#C19A6B"><use href="#g-shoe"/></svg></span>
+          <span style="--i:13"><svg fill="#B23A48"><use href="#g-tee"/></svg></span>
+          <span style="--i:14"><svg fill="#F1F1EC"><use href="#g-skirt"/></svg></span>
+          <span style="--i:15"><svg fill="#6B7F59"><use href="#g-coat"/></svg></span>
+          <span style="--i:16"><svg fill="#7A4E7A"><use href="#g-scarf"/></svg></span>
+          <span style="--i:17"><svg fill="#1E1E22"><use href="#g-shoe"/></svg></span>
+          <span style="--i:18"><svg fill="#D98C2B"><use href="#g-dress"/></svg></span>
+          <span style="--i:19"><svg fill="#2F6F6A"><use href="#g-bag"/></svg></span>
+        </div>
+        <div class="sorted"><b>All</b><i>Tops</i><i>Bottoms</i><i>Dresses</i><i>Coats</i><i>Shoes</i><i>Bags</i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<nav class="toc" aria-label="On this page"><a href="#s-offer">The offer</a><a href="#s-visit">The visit</a><a href="#s-sums">The sums</a><a href="#s-days">Thirty days</a><a href="#s-tests">The tests</a><a href="#s-no">The no list</a><a href="#s-take">Take it with you</a></nav>
+
+<section aria-labelledby="s-offer">
+  <h2 id="s-offer">What a client would see: the whole product on one tag.</h2>
+  <div class="tags">
+    <div class="hangtag">
+      <h3>Your whole wardrobe on your phone by tonight.</h3>
+      <p>We come to your home. In about five hours, up to 100 pieces are steamed, photographed and sorted into an album on your phone. You give us ten minutes at the start and ten at the end.</p>
+      <p class="price">EGP 4,000<small>the whole price</small></p>
+      <p>EGP 25 a piece after the first hundred. EGP 500 holds your day, returned in full if you change your mind.</p>
+      <p><strong>Your pictures stay with you. We keep nothing.</strong></p>
+      <span class="book">Book on WhatsApp · sample</span>
+    </div>
+    <div class="hangtag" dir="rtl" lang="ar">
+      <h3>دولابك كله على موبايلك النهارده.</h3>
+      <p>بنيجي لحد البيت. في حوالي خمس ساعات، لحد 100 قطعة بتتكوي بالبخار وتتصور وتترتب في ألبوم على موبايلك. محتاجين منك عشر دقايق في الأول وعشر دقايق في الآخر.</p>
+      <p class="price">4,000 جنيه<small>السعر كله</small></p>
+      <p>25 جنيه للقطعة بعد أول 100. و500 جنيه عربون بيحجز يومك، وبيرجع كامل لو غيّرتي رأيك.</p>
+      <p><strong>صورك بتفضل معاكي. إحنا مش بنحتفظ بحاجة.</strong></p>
+      <span class="book">احجزي على واتساب · نموذج</span>
+    </div>
+  </div>
+  <p class="note">The two buttons are samples; nothing is live. The price, the deposit and the rate for each extra piece are choices made from prices found in Cairo, Dubai and the US. The tests below exist to check them.</p>
+</section>
+
+<section aria-labelledby="s-visit">
+  <h2 id="s-visit">The visit takes 320 minutes and needs her for 20 of them.</h2>
+  <div class="tape" role="img" aria-label="A measuring tape of 320 minutes with a mark every ten minutes. The first ten and the last ten minutes, shaded darker, are spent with the client; the 300 minutes between are the work">
+    <div class="marks"><i class="her"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="her"></i></div>
+    <div class="hours"><span>0</span><span>1 h</span><span>2 h</span><span>3 h</span><span>4 h</span><span>5 h</span></div>
+  </div>
+  <div class="tapekey">
+    <div><b>10 minutes with her</b>What to include, and the consent signed in Arabic.</div>
+    <div><b>300 minutes of work</b>Steam, a white backdrop, one photograph, sorted. Only garments are in the frame, never a person, a face or a room.</div>
+    <div><b>10 minutes with her</b>She checks every piece is back and sees the album on her own phone.</div>
+  </div>
+  <p class="note">The tape is drawn to scale, one mark for every ten minutes; the two darker ends are her twenty. The pace, three minutes a piece, is the one the US service Indyx publishes for its own home visits. Its co founder managed 15 pieces in her first hour doing it herself, and that hour is what a client pays to skip.</p>
+</section>
+
+<section aria-labelledby="s-found">
+  <h2 id="s-found">What the research found: cheap to deliver in Cairo, with want and trust still open.</h2>
+  <div class="ledger">
+    <div><p class="fig">One rival</p><div><p>pstyled sells a home session with wardrobe photos and a digital wardrobe for EGP 7,500, and only inside a styling bundle; nowhere we looked is the album sold alone.</p><p class="src">Study R1, the business’s own page read</p></div></div>
+    <div><p class="fig">EGP 4,000 to 16,027</p><div><p>The nearest prices. A Cairo styling session with no visit costs EGP 4,000 to 4,500. The same visit costs about EGP 13,217 in Dubai and about EGP 16,027 in the US, for 100 pieces. Cairo organisers do not publish their prices.</p><p class="src">Studies R1 and R6</p></div></div>
+    <div><p class="fig">EGP 437 to 1,348</p><div><p>What 100 pieces cost to deliver in Maadi, depending on the wage. The redrawing, where an image program turns each photograph into a clean, flat picture, costs EGP 1.87 a piece. Labour sets the cost, and in Cairo it is low.</p><p class="src">Study R3, arithmetic shown</p></div></div>
+    <div><p class="fig">Friends first</p><div><p>The two Cairo home services with a documented start grew by referral, the founder checking on every early customer. Neither credits Instagram or advertising for its first clients.</p><p class="src">Study R4, both accounts read</p></div></div>
+    <div><p class="fig">The law</p><div><p>It touches the photographs: pictures inside a home, personal data sent to a service abroad, contracts in Arabic, and 14 days to withdraw from a booking. This page describes and does not judge; a lawyer’s answers come first.</p><p class="src">Study R5, law text read in translation</p></div></div>
+    <div><p class="fig">Not found</p><div><p>Whether women expect a woman to do the visit, how many affluent households Maadi has, how large their wardrobes are, and whether anyone will pay.</p><p class="src">Study R2, the gaps</p></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="s-sums">
+  <h2 id="s-sums">The sums for one visit: five a month cover one assistant.</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>100 pieces in Maadi, EGP</th><th class="r">Middle wage</th><th class="r">Freelance rate</th></tr></thead>
+    <tbody>
+      <tr><td>Price (chosen)</td><td class="r">4,000</td><td class="r">4,000</td></tr>
+      <tr><td>Labour, 5.3 hours</td><td class="r">295</td><td class="r">1,091</td></tr>
+      <tr><td>Employer’s insurance, 18.75 percent</td><td class="r">55</td><td class="r">0</td></tr>
+      <tr><td>Taxi, both ways</td><td class="r">70</td><td class="r">70</td></tr>
+      <tr><td>Redrawing, three tries a piece</td><td class="r">561</td><td class="r">561</td></tr>
+      <tr><td>Kit, over 50 visits</td><td class="r">137</td><td class="r">137</td></tr>
+      <tr class="total"><td>Left</td><td class="r">2,882</td><td class="r">2,141</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">The middle wage is a Maadi assistant’s, EGP 55.29 an hour; the freelance rate is what Cairo households pay a carer by the hour, EGP 204.55. A freelance visitor is not an employee, so no insurance share is added there. Not included: paid travel time, the time to build the album, and tax. An assistant at the middle wage costs EGP 13,656 a month with the insurance share, and 13,656 ÷ 2,882 = 4.7 visits. Redrawing waits on the lawyer’s answer; without it, EGP 3,443 is left.</p>
+
+  <div class="tool" aria-labelledby="calc-h">
+    <h3 id="calc-h">Try your own numbers</h3>
+    <div class="fields">
+      <label for="c-pieces">Pieces<input id="c-pieces" type="number" min="10" max="1000" step="1" value="100" inputmode="numeric"></label>
+      <label for="c-min">Minutes a piece<input id="c-min" type="number" min="1" max="20" step="0.5" value="3" inputmode="decimal"></label>
+      <label for="c-wage">Who does the visit, EGP an hour<select id="c-wage">
+        <option value="33.65">Minimum wage, 2026: 33.65 an hour</option>
+        <option value="40.87">Minimum wage from January 2027: 40.87</option>
+        <option value="55.29" selected>A Maadi assistant: 55.29</option>
+        <option value="204.55">A freelance carer’s rate: 204.55</option>
+      </select></label>
+      <label for="c-price">Price for the first 100, EGP<input id="c-price" type="number" min="0" step="100" value="4000" inputmode="numeric"></label>
+    </div>
+    <p class="out" id="c-out" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="s-days">
+  <h2 id="s-days">The first thirty days start with your own two wardrobes.</h2>
+  <div class="days">
+    <div class="day"><p class="when">This week, to 31 December</p><div class="do"><p><strong>Ask an Egyptian lawyer these six questions.</strong> Until they are answered, only your own home is photographed.</p>
+      <ol class="q6"><li>Is a picture of a garment, tied to a client, personal data?</li><li>Does sending it to a service abroad need the permit the law describes?</li><li>What written consent covers photographing inside a home, and who signs it?</li><li>Do we need a licence from the data protection centre from the first day?</li><li>When does a garment picture count as sensitive: a child’s clothes, prayer clothes?</li><li>May a client’s album be shown as a sample, with no name?</li></ol>
+      <p><strong>Buy the kit and catalogue your own two wardrobes, timed.</strong> These pictures, and only these, are the samples you show.</p><p><strong>Write down the seven tests below, with their counts, and date them</strong> before any result.</p></div></div>
+    <div class="day"><p class="when">1 to 14 January</p><div class="do"><p><strong>Twelve conversations about the last real time.</strong> First question: who would you let do this in your home?</p><p><strong>Ten strangers read the offer above.</strong></p></div></div>
+    <div class="day"><p class="when">15 to 31 January</p><div class="do"><p><strong>The offer goes by hand,</strong> one person at a time, to everyone you know in Degla and Sarayat who fits. One of you is at every visit.</p><p><strong>Each client is asked for one introduction,</strong> after her visit and never at first contact.</p></div></div>
+    <div class="day"><p class="when">Before Ramaḍān</p><div class="do"><p><strong>Decide with the counts:</strong> go on, change one thing, or stop.</p></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="s-tests">
+  <h2 id="s-tests">Seven counts decide it, each written before any result.</h2>
+  <div class="tests">
+    <div class="test"><span class="n">1</span><div class="body"><h3>Twelve conversations</h3><p class="when">1 to 14 January</p><p>Women who switched a wardrobe, moved, or hired help with clothes in the last 90 days.</p><div class="pills"><span class="pill go">Go: <b>6 of 12</b> describe a costly recent episode and <b>3 of 12</b> take a dated visit</span><span class="pill stop">Stop: fewer than <b>3 of 12</b></span><span class="pill mid">3 to 5: change who you ask, 12 fresh</span></div></div></div>
+    <div class="test"><span class="n">2</span><div class="body"><h3>Ten strangers read the offer</h3><p class="when">1 to 14 January</p><p>Five seconds, then in full.</p><div class="pills"><span class="pill go">Go: <b>7 of 10</b> say back what it is and who it is for</span><span class="pill stop">Stop: <b>0 of 10</b></span><span class="pill mid">1 to 6: rewrite, 10 fresh</span></div></div></div>
+    <div class="test"><span class="n">3</span><div class="body"><h3>The offer by hand</h3><p class="when">15 to 31 January</p><p>About 100 named people, one link each, two weeks.</p><div class="pills"><span class="pill go">Go: <b>10 or more</b> name a next step</span><span class="pill stop">Stop: under <b>5</b></span><span class="pill mid">5 to 9: change one thing</span></div></div></div>
+    <div class="test"><span class="n">4</span><div class="body"><h3>Strangers pay a deposit</h3><p class="when">After test 3 passes</p><p>300 women who fit (they live nearby and have the kind of wardrobe this is for) see the real page through one route.</p><div class="pills"><span class="pill go">Go: <b>12 of 300</b></span><span class="pill stop">Stop: <b>0 of 300</b></span><span class="pill mid">1 to 11: change one thing</span></div></div></div>
+    <div class="test"><span class="n">5</span><div class="body"><h3>Five timed visits</h3><p class="when">This week for your own two; 15 to 31 January for three clients</p><p>Does the album satisfy, and does a hundred fit one day?</p><div class="pills"><span class="pill go">Go: <b>4 of 5</b> accept with no rework, at <b>4.6 minutes</b> a piece or less</span><span class="pill mid">If not, fix and repeat</span></div></div></div>
+    <div class="test"><span class="n">6</span><div class="body"><h3>Do they come back?</h3><p class="when">Five weeks after each visit</p><p>The first 40 clients.</p><div class="pills"><span class="pill go">Go: <b>8 of 40</b> open the album in week 5; <b>3 of the first 10</b> buy a second paid thing in 60 days</span><span class="pill stop">Stop: <b>0 of 40</b></span><span class="pill mid">1 to 7: ask why, change one thing</span></div></div></div>
+    <div class="test"><span class="n">7</span><div class="body"><h3>Partners</h3><p class="when">After test 3 passes</p><p>Ten written proposals to businesses already serving these wardrobes.</p><div class="pills"><span class="pill go">Go: <b>2 of 10</b> agree in writing within 45 days</span><span class="pill stop">Stop: <b>0 of 10</b></span><span class="pill mid">1 of 10: change one thing</span></div></div></div>
+  </div>
+
+  <div class="tool" aria-labelledby="read-h">
+    <h3 id="read-h">Read a count</h3>
+    <div class="fields">
+      <label for="r-x">How many acted<input id="r-x" type="number" min="0" step="1" value="12" inputmode="numeric"></label>
+      <label for="r-n">How many you asked<input id="r-n" type="number" min="1" step="1" value="300" inputmode="numeric"></label>
+    </div>
+    <p class="out" id="r-out" aria-live="polite"></p>
+    <p class="note">These lines are decision rules chosen for this plan, not findings. A small count is read as a range; a zero is bounded by three divided by the number you asked.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s-route">
+  <h2 id="s-route">How clients are found, in order.</h2>
+  <ol class="route">
+    <li><p><strong>People you know, then one introduction from each client.</strong> In one trial a personal invitation converted about 10 percent a message; an automatic notice about 0.1 percent.</p></li>
+    <li><p><strong>Where Maadi’s women already gather:</strong> the Thursday market on Road 250, the school parents’ bazaar in Degla, a mothers’ group where an admin says yes. Fees and rules were not found, so ask.</p></li>
+    <li><p><strong>One Instagram page of real albums,</strong> answered on WhatsApp. Judge it by bookings, not views.</p></li>
+  </ol>
+  <p class="note">Only message people who wrote first or agreed to hear from you. The data protection law bars marketing messages without prior consent.</p>
+</section>
+
+<section aria-labelledby="s-no">
+  <h2 id="s-no">The no list: what this plan leaves out on purpose.</h2>
+  <ul class="nolist">
+    <li><b>No app</b><span>An album on her phone is the product until clients come back.</span></li>
+    <li><b>No stylist yet</b><span>Ten outfits for EGP 2,000 is the second purchase, after day one.</span></li>
+    <li><b>No advertising</b><span>Nor creators, bridal fairs or clubs, until one route converts.</span></li>
+    <li><b>No discounts or countdowns</b><span>One visit a day is a real limit and may be said.</span></li>
+    <li><b>No second district</b><span>Maadi has to work first.</span></li>
+    <li><b>No client details in GitHub</b><span>It holds counts only: never a name, an address, a phone or a picture.</span></li>
+    <li><b>No people in the frame</b><span>Only garments on a backdrop, never a face or a room.</span></li>
+    <li><b>No picture sent abroad</b><span>Not to any service, until the lawyer has answered.</span></li>
+    <li><b>No hire</b><span>The first ten paid visits come before the first assistant.</span></li>
+    <li><b>No name or logo yet</b><span>The first ten clients will describe it in their own words.</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="s-take">
+  <h2 id="s-take">Take it with you, or hand it to another Claude user.</h2>
+  <p>The whole kit is a GitHub repository: the plan, the research behind every number, the tests as dated notes, three small calculators, and the instructions that let Claude keep the counts, draft the words and check each change. The whole kit is the owner’s private repository. Or copy the brief below into Claude to start from the plan alone.</p>
+  <button type="button" id="copy">Copy the brief</button>
+  <details><summary>Read the brief first</summary><div class="brief" id="brief">You are helping me test a small service business. Read this brief, then tell me what to do this week, in at most three steps.
+
+THE IDEA: a closet concierge. A trusted person comes to a client’s home, steams and photographs every garment (garments only: no person, face or room), and leaves a sorted album on the client’s own phone. The first plan was written for Maadi, Cairo, on 22 December 2026. Nothing has been tested.
+
+THE OFFER, ON ONE SCREEN: “Your whole wardrobe on your phone by tonight. We come to you.” Up to 100 pieces in about five hours (3 minutes a piece, plus 10 minutes with the client at each end). EGP 4,000, the whole price; EGP 25 a piece after 100; EGP 500 refundable deposit. “Your pictures stay with you. We keep nothing.”
+
+THE SUMS (Maadi, 100 pieces): labour 5.333 hours at EGP 55.29 = 294.9; the employer’s social insurance at 18.75 percent = 55.3; taxi 70.0; redrawing by an image model (it turns each photo into a clean flat picture) 561.3 for three attempts a piece; kit 136.7. Left: 2,881.8. The price is a choice made from found anchors (a local styling session at 4,000 to 4,500; a Cairo bundle with wardrobe photos at 7,500; Dubai about 13,217; the US about 16,027).
+
+THE TESTS, lines written first (adjusted Wald interval, p = (x + 2) / (n + 4); rule of three for a zero):
+1. Twelve conversations about the last real time: go at 6 of 12 with a costly recent episode and 3 of 12 taking a dated visit; stop under 3.
+2. Ten strangers read the one screen: go at 7 of 10 saying back what it is; stop at 0.
+3. The offer by hand to about 100 named people: go at 10; stop under 5.
+4. 300 strangers see the real page: go at 12 deposits; stop at 0.
+5. Five timed visits: go at 4 of 5 accepting the album, at 4.6 minutes a piece or less.
+6. Return: go at 8 of the first 40 opening the album in week 5, and 3 of the first 10 buying a second thing in 60 days.
+7. Ten written proposals to partners: go at 2 of 10 within 45 days; stop at 0.
+
+THE RULES: counts, not opinions. Stated interest is not demand; only an action that costs something counts. Every number needs a source I can open; mark what is found, derived, chosen or unknown. No client’s name, address, phone or picture is ever stored or sent to an outside service. No pressure: no invented scarcity, countdowns or rewarded reviews. Message only people who wrote first or agreed. Give no ruling on law or tax: describe, and list questions for a lawyer and an accountant (first: is a picture of a garment tied to a client personal data, and may it be sent to a service abroad?).
+
+THE NO LIST: no app, no stylist yet, no advertising or creators until one route converts, no discounts, no second district, no hire before ten paid visits.
+
+IF I AM IN ANOTHER CITY: keep the method and replace the numbers. Research, from sources you can open, the local wage for the visitor, travel cost, what nearby services charge, who already does this, where the buyers gather, and the rules on photographing in homes and on personal data. Then rebuild the offer, the sums and the floor for test 4.</div></details>
+</section>
+
+<footer>
+  <p>Sources: six studies of Cairo made on 22 December 2026 from written sources in Arabic and English (R1 rivals, R2 buyers, R3 costs, R4 routes, R5 rules, R6 Indyx and look alike services), and a general marketing study of 45 categories. Every number is marked found, derived, chosen or unknown.</p>
+  <p>The pictures of clothes on this page are drawings. No one was contacted and nothing was bought to make this plan. It describes laws and gives no legal or tax advice.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  var f=function(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+  var $=function(i){return document.getElementById(i)};
+  function calc(){
+    var pv=parseFloat($('c-pieces').value), mv=parseFloat($('c-min').value);
+    var bad=!(pv>=10)||!(mv>=1);
+    $('c-pieces').setAttribute('aria-invalid',String(!(pv>=10)));$('c-min').setAttribute('aria-invalid',String(!(mv>=1)));
+    if(bad){$('c-out').className='out';$('c-out').textContent=!(pv>=10)?'Enter at least 10 pieces.':'Enter at least 1 minute a piece.';return}
+    var pieces=pv, min=mv,
+        wage=parseFloat($('c-wage').value), base=Math.max(0,parseFloat($('c-price').value)||0);
+    var hours=(pieces*min+20)/60, labour=wage*hours*(wage<200?1.1875:1), redraw=pieces*1.871*3, taxi=70, kit=136.7;
+    var price=base+25*Math.max(0,pieces-100), left=price-labour-taxi-redraw-kit;
+    $('c-out').className=left<0?'out neg':'out';
+    $('c-out').innerHTML='Price <b>EGP '+f(price,0)+'</b>. On site <b>'+f(hours,1)+' hours</b>'+(hours>8?' (more than one working day)':'')+
+      '. Labour '+f(labour,0)+(wage<200?' with the employer’s insurance share':'')+', taxi '+f(taxi,0)+', redrawing '+f(redraw,0)+', kit '+f(kit,0)+
+      '. <strong>Left: EGP '+f(left,0)+'</strong>'+(left<0?', a loss at this price.':'.');
+  }
+  function read(){
+    var x=Math.max(0,Math.round(parseFloat($('r-x').value)||0)), n=Math.max(1,Math.round(parseFloat($('r-n').value)||0));
+    if(x>n){$('r-x').setAttribute('aria-invalid','true');$('r-out').textContent='The number who acted cannot be larger than the number you asked.';return}
+    $('r-x').removeAttribute('aria-invalid');
+    var p=(x+2)/(n+4), h=1.96*Math.sqrt(p*(1-p)/(n+4)), lo=Math.max(0,p-h)*100, hi=Math.min(1,p+h)*100;
+    var s='<b>'+x+' of '+n+'</b>: the real rate is probably between <b>'+f(lo,1)+'</b> and <b>'+f(hi,1)+' percent</b>.';
+    if(x===0) s+=' By the rule of three it is probably under <b>'+f(300/n,1)+' percent</b>.';
+    $('r-out').innerHTML=s;
+  }
+  ['c-pieces','c-min','c-wage','c-price'].forEach(function(i){$(i).addEventListener('input',calc)});
+  ['r-x','r-n'].forEach(function(i){$(i).addEventListener('input',read)});
+  calc();read();
+  $('copy').addEventListener('click',function(){
+    var t=$('brief').textContent, b=this;
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy the brief'},1800)};
+    var fallback=function(){var d=$('brief').closest('details');if(d)d.open=true;var r=document.createRange();r.selectNodeContents($('brief'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: now copy'};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+  });
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

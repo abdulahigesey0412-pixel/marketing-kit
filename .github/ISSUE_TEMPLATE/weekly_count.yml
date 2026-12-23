@@ -1,0 +1,31 @@
+name: Weekly count
+description: The week’s counts for every test and one decision.
+title: "Weekly count, week of "
+labels: ["weekly"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Counts only. **No customer name, address, phone number, email or photo goes into GitHub.**
+  - type: textarea
+    id: counts
+    attributes:
+      label: Shown and acted this week, by test
+      description: "One line a test, for example: Test 3, shown 25, acted 3."
+    validations:
+      required: true
+  - type: textarea
+    id: ledger
+    attributes:
+      label: Ledger output
+      description: Paste the output of `python3 tools/ledger.py`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: One decision
+      description: What you will do next week because of these counts. One thing.
+    validations:
+      required: true

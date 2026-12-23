@@ -1,0 +1,93 @@
+name: Test card
+description: The one page test card. Write it before any result comes in.
+title: "Test card: "
+labels: ["test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill every box before the test starts. The lines are decision rules you choose now, not findings.
+        **No customer name, address, phone number, email or photo goes into GitHub.**
+  - type: input
+    id: belief
+    attributes:
+      label: Belief tested
+      description: "One sentence: “At least X of Y [kind of person] will Z by [date].”"
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who
+      description: The kind of person, never a name.
+    validations:
+      required: true
+  - type: input
+    id: how_many
+    attributes:
+      label: How many
+      description: The number of people who will see the ask.
+    validations:
+      required: true
+  - type: input
+    id: action
+    attributes:
+      label: The action that costs something
+      description: Time, an introduction, or money (a refundable deposit, a signed pilot). A click or a “yes” is not enough.
+    validations:
+      required: true
+  - type: input
+    id: go
+    attributes:
+      label: Go count
+      description: "For example: 12 of 300."
+    validations:
+      required: true
+  - type: input
+    id: stop
+    attributes:
+      label: Stop count
+      description: "For example: 0 of 300. Write “none” if the test has no stop."
+    validations:
+      required: true
+  - type: textarea
+    id: arithmetic
+    attributes:
+      label: The arithmetic
+      description: Paste the output of `python3 tools/lines.py go N FLOOR`, `stop N FLOOR` or `interval X N`.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: date_written
+    attributes:
+      label: Date written
+      description: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: on_go
+    attributes:
+      label: What happens on go
+    validations:
+      required: true
+  - type: textarea
+    id: on_stop
+    attributes:
+      label: What happens on stop
+    validations:
+      required: true
+  - type: textarea
+    id: between
+    attributes:
+      label: What happens in between
+      description: Usually change one thing and rerun with fresh people.
+    validations:
+      required: true
+  - type: checkboxes
+    id: before
+    attributes:
+      label: Written first
+      options:
+        - label: This card was written before any result came in.
+          required: true

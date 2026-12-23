@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The marketing kit</title>
+<meta name="claude:search" content="The front page of a marketing kit for Claude: a launch prompt to copy with your idea and place, what it does in nine steps and what is inside. Under it, a digest of a study of 45 fields of marketing in which 917 claims were opened at their sources. A blue opening with famous claims struck through, then 25 laws with their numbers and grades, sixteen habits of thought, twelve famous beliefs that fell, the thirty best techniques, how to test an idea with a count reader, what bears on a studio that sells a service, and a brief to paste into Claude. A marketing summary, evidence review, reference page.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One prompt, your idea, and Claude builds the marketing plan">
+<meta property="og:description" content="A kit for any Claude: a checked marketing knowledge base, six research briefs, skills and calculators. Researched, costed, and ready to test.">
+<meta property="og:url" content="https://abdulahigesey0412-pixel.github.io/marketing-kit/">
+<meta property="og:image" content="https://abdulahigesey0412-pixel.github.io/marketing-kit/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abdulahigesey0412-pixel.github.io/marketing-kit/card.jpg">
+<link rel="apple-touch-icon" href="https://abdulahigesey0412-pixel.github.io/marketing-kit/icon180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* World: the editor's blue pencil. One field of pencil blue opens the page; inside it, famous claims are struck through and corrected.
+   Blue returns only where something was checked. Everything else is paper and ink. */
+:root{
+  --ground:#F1F2EE; --paper:#FFFFFF; --ink:#10191C; --soft:#4D5D61; --line:#D3D9D5;
+  --blue:#1F3BD6; --blue-ink:#FFFFFF; --blue-soft:#CCD6FF; --pencil:#1F3BD6;
+  --focus:#10191C;
+  --go:#1C7548; --go-bg:#DDF0E5; --stop:#AE2A20; --stop-bg:#F6DEDB; --mid:#7A5200; --mid-bg:#F6EBCD; --na:#6B7A7E;
+  --display:"Alexandria","Hanken Grotesk",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0D1417; --paper:#151E22; --ink:#ECF0ED; --soft:#A0B0B3; --line:#2A383D;
+    --blue:#1F3BD6; --blue-ink:#FFFFFF; --blue-soft:#CCD6FF; --pencil:#8FA2FF;
+    --focus:#CCD6FF;
+    --go:#6FD3A0; --go-bg:#143526; --stop:#F29A91; --stop-bg:#40201D; --mid:#EBC766; --mid-bg:#3A2F12; --na:#7F9094;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0D1417; --paper:#151E22; --ink:#ECF0ED; --soft:#A0B0B3; --line:#2A383D;
+  --blue:#1F3BD6; --blue-ink:#FFFFFF; --blue-soft:#CCD6FF; --pencil:#8FA2FF;
+  --focus:#CCD6FF;
+  --go:#6FD3A0; --go-bg:#143526; --stop:#F29A91; --stop-bg:#40201D; --mid:#EBC766; --mid-bg:#3A2F12; --na:#7F9094;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);font-variant-numeric:tabular-nums;accent-color:var(--blue)}
+::selection{background:var(--blue);color:var(--blue-ink)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);text-wrap:balance;letter-spacing:-.03em}
+h2{font-size:clamp(1.65rem,5.4vw,2.35rem);font-weight:700;line-height:1.1;max-width:22ch}
+h3{font:700 1.08rem/1.3 var(--body)}
+p,li{text-wrap:pretty}
+s{text-decoration:none}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+strong{font-weight:700}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.note{color:var(--soft);font-size:.95rem;max-width:66ch}
+main{display:flex;flex-direction:column;gap:92px;padding:40px 20px 80px}
+section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:20px}
+section>p{max-width:66ch}
+.grade{display:inline-block;font:700 .74rem/1 var(--body);border:1.5px solid currentColor;border-radius:999px;padding:4px 8px;color:var(--pencil);white-space:nowrap;vertical-align:middle}
+
+/* ---------- the opening: one field of pencil blue */
+.hero{background:var(--blue);color:var(--blue-ink);padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:36px}
+.hero .text{display:grid;gap:22px}
+.hero h1{font-size:clamp(2.5rem,10.6vw,4.9rem);font-weight:800;line-height:.98;letter-spacing:-.04em}
+.hero h1 span{display:block;font-weight:500;letter-spacing:-.03em;margin-top:.22em;color:var(--blue-soft)}
+.hero .lede{font-size:1.14rem;line-height:1.5;max-width:54ch}
+.chip{justify-self:start;color:var(--blue-soft);font-weight:600;font-size:.95rem;line-height:1.4;max-width:44ch}
+.go{justify-self:start;display:inline-flex;align-items:center;min-height:52px;background:var(--blue-ink);color:var(--blue);border-radius:999px;padding:13px 26px;font:700 1.05rem var(--body);text-decoration:none;box-shadow:0 14px 26px -16px rgba(0,0,0,.6)}
+.hero .go:focus-visible{outline-color:#FFFFFF}
+@media (prefers-reduced-motion:no-preference){.go{transition:transform .25s var(--ease)}.go:hover{transform:translateY(-2px)}}
+@media (min-width:900px){
+  .hero .wrap{grid-template-columns:1.35fr .65fr;align-items:end;column-gap:44px}
+  .hero h1{font-size:clamp(3rem,5.3vw,4.1rem)}
+  .hero .text{gap:26px;padding-bottom:64px}
+  .hero .sheet{justify-self:end}
+}
+/* the sheet: five famous claims under the pencil */
+.sheet{width:min(360px,100%);justify-self:center;background:#FFFFFF;color:#10191C;border-radius:18px 18px 0 0;padding:22px 20px 26px;box-shadow:0 30px 60px -28px rgba(0,0,0,.45);list-style:none;margin:0;display:grid;gap:16px}
+.sheet li{display:grid;gap:3px}
+.sheet .was{font:600 1rem/1.35 var(--body);color:#4D5D61}
+.sheet .was s{background:linear-gradient(#1F3BD6,#1F3BD6) no-repeat 0 55%/100% 2.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sheet .now{font:700 .98rem/1.35 var(--body);color:#1F3BD6}
+@media (prefers-reduced-motion:no-preference){
+  .sheet .was s{animation:strike .9s var(--ease) backwards;animation-delay:calc(var(--i)*380ms + 500ms)}
+  .sheet .now{animation:write .8s var(--ease) backwards;animation-delay:calc(var(--i)*380ms + 900ms)}
+  @keyframes strike{from{background-size:0 2.5px}}
+  @keyframes write{from{opacity:0;transform:translateY(6px);filter:blur(2px)}}
+}
+
+/* ---------- wayfinding */
+.toc{display:flex;flex-wrap:wrap;gap:0 20px;font-weight:600;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:-40px}
+.toc a{padding:12px 0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+/* ---------- ruled rows, figure first */
+.group{font:700 1.2rem/1.32 var(--display);letter-spacing:-.02em;margin-top:18px;color:var(--pencil)}
+.ledger{display:grid;border-top:2px solid var(--ink)}
+.ledger>div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ledger .fig{font:700 1.12rem/1.32 var(--display);letter-spacing:-.02em}
+.ledger p{max-width:62ch}
+.ledger p+p{margin-top:6px}
+.ledger .src{color:var(--soft);font-size:.86rem}
+.ledger .claim{font:600 1.08rem/1.35 var(--body);color:var(--soft)}
+.ledger .claim s{background:linear-gradient(var(--pencil),var(--pencil)) no-repeat 0 55%/100% 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (max-width:620px){.ledger>div{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:.88rem;font-weight:700;border-radius:8px;padding:4px 10px}
+.pill.stop{background:var(--stop-bg);color:var(--stop)}
+.pill.mid{background:var(--mid-bg);color:var(--mid)}
+
+ol.rows{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;border-top:2px solid var(--ink)}
+ol.rows li{counter-increment:r;display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+ol.rows li::before{content:counter(r);font:800 1.5rem/1.1 var(--display);letter-spacing:-.04em;color:var(--soft);grid-row:span 2}
+ol.rows p{max-width:62ch;grid-column:2}
+ol.rows .one{color:var(--soft);font-size:.97rem}
+@media (min-width:900px){ol.rows.two{grid-template-columns:1fr 1fr;column-gap:36px}}
+
+.trows{display:grid;border-top:2px solid var(--ink)}
+.trow{display:grid;gap:6px;padding:18px 0;border-bottom:1px solid var(--line)}
+.trow p{max-width:66ch}
+.trow b{font-weight:700}
+.trow .src{color:var(--soft);font-size:.9rem}
+
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px;max-width:760px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.fields.wide{grid-template-columns:1fr}
+input::placeholder{color:var(--soft);opacity:1;font-weight:500}
+label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600;color:var(--soft)}
+input{font:600 1.02rem var(--body);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
+input[aria-invalid="true"]{border-color:var(--stop)}
+.out{font-size:1.05rem}
+.out b{font-weight:700}
+ul.plain{margin:0;padding-inline-start:1.2em;display:grid;gap:8px;max-width:66ch}
+ul.examples{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 24px;color:var(--soft);font-size:.95rem}
+ul.examples b{color:var(--ink)}
+
+.bar{display:flex;height:36px;border-radius:8px;overflow:hidden;max-width:760px}
+.bar span{display:block}
+.bar span+span{border-inline-start:2px solid var(--ground)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;max-width:760px}
+.legend div{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:baseline;font-size:.95rem}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;transform:translateY(2px)}
+
+.brief{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;font:400 .86rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+details summary{cursor:pointer;padding:12px 0;color:var(--soft);font-weight:600}
+button{font:700 1rem var(--body);background:var(--blue);color:var(--blue-ink);border:0;border-radius:999px;padding:13px 24px;min-height:48px;cursor:pointer;align-self:flex-start;box-shadow:0 10px 22px -14px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}button:hover{transform:translateY(-2px);box-shadow:0 16px 26px -14px rgba(0,0,0,.55)}button:active{transform:none}}
+footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);padding:22px 0 0;display:grid;gap:10px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="text">
+      <h1>One prompt, your idea, and Claude builds the marketing plan.<span>Researched, costed, and ready to test.</span></h1>
+      <p class="lede">Paste the launch prompt into any Claude with your idea and your place. It loads a kit built on a study of 45 fields of marketing, in which 917 claims were opened at their sources, and runs it for your business.</p>
+      <a class="go" href="#s-take">Get the launch prompt</a>
+      <p class="chip">A plan to test, not a promise. Every number in it is marked with where it came from.</p>
+    </div>
+    <ul class="sheet" aria-label="Five famous claims, each struck through and followed by what the evidence shows"><li style="--i:0"><span class="was"><s>Every £1 spent on design returns £20.</s></span><span class="now">A survey with no comparison group.</span></li><li style="--i:1"><span class="was"><s>Blue means trust; red converts.</s></span><span class="now">No colour has a shown effect on sales.</span></li><li style="--i:2"><span class="was"><s>It takes 21 days to form a habit.</s></span><span class="now">A median of roughly 122 to 226 days.</span></li><li style="--i:3"><span class="was"><s>A fifth of buyers bring 80 percent of sales.</s></span><span class="now">About 40 percent of sales in a quarter.</span></li><li style="--i:4"><span class="was"><s>Aim for a viral coefficient above 1.</s></span><span class="now">Sharing chains average 1.1 to 1.4 people.</span></li></ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+<nav class="toc" aria-label="On this page"><a href="#s-take">The prompt</a><a href="#s-does">What it does</a><a href="#s-inside">What is inside</a><a href="#s-laws">The laws</a><a href="#s-myths">Beliefs that fell</a><a href="#s-best">The best thirty</a><a href="#s-test">Testing an idea</a><a href="#s-studio">For a studio</a></nav>
+
+<section aria-labelledby="s-take">
+  <h2 id="s-take">Put in your idea, copy the prompt, paste it into Claude.</h2>
+  <div class="tool">
+    <div class="fields wide">
+      <label for="f-idea">Your idea, in one sentence<input id="f-idea" type="text" autocomplete="off" placeholder="What you sell, and to whom"></label>
+      <label for="f-place">The place it starts in<input id="f-place" type="text" autocomplete="off" placeholder="City and country"></label>
+      <label for="f-limit">What you can afford to lose finding out (optional)<input id="f-limit" type="text" autocomplete="off" placeholder="An amount, or leave empty"></label>
+    </div>
+    <button type="button" id="copy">Copy the launch prompt</button>
+    <p class="note" id="copy-note">Leave the boxes empty to copy the prompt with blanks to fill in later.</p>
+    <details><summary>Read the prompt first</summary><div class="brief" id="brief">MY IDEA: [one sentence: what you sell, and to whom]
+MY PLACE: [the city and country it starts in]
+MY LIMIT (optional): [what I can afford to lose finding out]
+
+Run the marketing kit for this idea.
+
+1. LOAD THE KIT. It lives at https://github.com/abdulahigesey0412-pixel/marketing-kit
+   - If you can run commands (Claude Code, Cowork): make a new folder named after my idea, download and unpack the kit into it
+     (git clone https://github.com/abdulahigesey0412-pixel/marketing-kit.git , or the zip at
+     https://github.com/abdulahigesey0412-pixel/marketing-kit/archive/refs/heads/main.zip ), then read CLAUDE.md and PIPELINE.md and work inside that folder.
+     The kit is text and three small Python calculators; read anything before you run it.
+     Then cut the folder loose from the public kit, so that my work can never be pushed to it: delete its .git folder
+     and start a fresh one. If the kit’s skills are not listed, read .claude/skills/*/SKILL.md yourself and follow them.
+   - If you cannot run commands but can read web pages, read these in order, and open the others when a step needs them:
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/PIPELINE.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/knowledge/KNOWLEDGE.md (sections 1 to 3, 5 and 7 whole; an angle’s block in section 4 when a step touches it)
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/web/BRIEFS.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/web/TEMPLATES.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/knowledge/TEST_PROTOCOL.md
+     Open these when a step needs them:
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/web/SKILLS.md (how each step is done)
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/web/EXAMPLE.md (a finished run)
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/knowledge/HANDBOOK.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/web/WORKSHEETS.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/knowledge/INDEX.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/knowledge/THE_BEST.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/knowledge/MYTHS.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/knowledge/BENCHMARKS.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/knowledge/AUDIT_LENS.md
+     https://raw.githubusercontent.com/abdulahigesey0412-pixel/marketing-kit/main/tools/lines.py (the arithmetic for go and stop counts; do it step by step and show it)
+   - If you can do neither, tell me in one line and ask me to upload marketing-kit-main.zip or to add the marketing-plan skill. Then go on.
+
+2. RUN THE PIPELINE, steps 0 to 9, for my idea and my place, without stopping between steps.
+   Show me the work at each step, go on without waiting, and take my corrections whenever I give them.
+   (If my business is already running, say so and audit it first, as PIPELINE.md describes.)
+   Use everything you have: web search and reading for the six studies, in the language of my place as well as English;
+   helpers in parallel if you can start them; files and Python for the variables, the sums and the test lines;
+   GitHub for a private repository with one issue for each test; a page I can open on my phone.
+   Where you lack a tool, say in one line what will be weaker, and go on.
+
+3. KEEP THE FIVE RULES. Counts, not opinions. Every number found, derived, chosen or unknown, with its source.
+   A chosen number names its anchors or is marked an allowance, to be measured in the first deliveries; never call it found.
+   What one sale leaves shows sales tax as a line, or says SALES TAX NOT COUNTED.
+   Go and stop counts written before any result. No pressure and no customer’s private data anywhere.
+   Describe the law and list questions for a lawyer; never rule on it.
+
+4. ASK ME FIRST only for these: if my idea or place is unclear (once, at the start); before anything is sent, posted,
+   bought or made public; before any customer detail is stored.
+
+5. HAND BACK: the sentence; the verdict in three lines; the price and what one sale leaves; the three things to do this
+   week; the scale plan’s first gate; what was not found; what needs a lawyer or an accountant. Then wait for my counts.</div></details>
+  </div>
+  <div class="ledger"><div><p class="fig">Claude Code or Cowork</p><div><p>Paste the prompt. Claude downloads the kit, unpacks it and works inside it, with every skill and calculator loaded.</p></div></div><div><p class="fig">A Claude chat with web access</p><div><p>Paste the prompt. Claude reads the kit’s files by link and runs the pipeline in the chat.</p></div></div><div><p class="fig">A Claude Project or the skills page</p><div><p>For a Project, download the kit, unpack it and add its files as project knowledge. For skills, upload the one skill file on your skills page, with code execution switched on so its calculators can run. Then say: run the marketing plan skill, with your idea and your place.</p></div></div></div>
+  <p>The kit is on GitHub at <a href="https://github.com/abdulahigesey0412-pixel/marketing-kit">github.com/abdulahigesey0412-pixel/marketing-kit</a>. You can read every file there before you run anything, <a href="https://github.com/abdulahigesey0412-pixel/marketing-kit/archive/refs/heads/main.zip">download all of it as one zip</a>, or take <a href="https://github.com/abdulahigesey0412-pixel/marketing-kit/raw/main/dist/marketing-plan-skill.zip">the skill file alone</a>.</p>
+</section>
+
+<section aria-labelledby="s-does">
+  <h2 id="s-does">What happens when you paste it, in nine steps.</h2>
+  <ol class="rows"><li><p><strong>It says what it can do in your setup.</strong> Three lines: can it search the web, start helpers, write files, use GitHub. Where something is missing it says what will be weaker.</p></li><li><p><strong>It writes the idea as one sentence.</strong> And the three beliefs most likely to be wrong, each as a count: at least so many of so many people will do this by this date.</p></li><li><p><strong>It runs six studies of your market.</strong> Rivals and their prices, buyers and where they are, what one sale costs to deliver, the routes to first customers, the rules, and the best version anywhere. Every fact is marked by how it was read.</p></li><li><p><strong>It puts every number in one file.</strong> Each marked found, derived, chosen or unknown, with its source. A chosen number, such as your price, names the found prices it was chosen from.</p></li><li><p><strong>It writes the plan.</strong> The offer on one screen, the sums for one sale, the first thirty days, how customers are found, and a list of what was left out on purpose.</p></li><li><p><strong>It writes the tests.</strong> Each with the count that means go and the count that means stop, worked out before anyone is asked anything.</p></li><li><p><strong>It writes the words and the questions.</strong> What a customer sees, how one sale is delivered, and the questions for a lawyer and an accountant in the order they must be answered.</p></li><li><p><strong>It builds the page and the repository.</strong> Where it can: a page for your phone, and a private GitHub repository with one issue for each test.</p></li><li><p><strong>It writes the scale plan.</strong> What the business does after a test passes: channels, the price ladder, keeping customers, referral, measuring and a twelve month budget, each move behind its own gate. Then it hands back and waits for your counts.</p></li></ol>
+  <p class="note">With web access and helpers the research takes about fifteen minutes and the plan about thirty more. One Claude working alone takes about two hours.</p>
+</section>
+
+<section aria-labelledby="s-inside">
+  <h2 id="s-inside">What is inside the kit, and what it cannot do.</h2>
+  <div class="ledger"><div><p class="fig">A checked knowledge base</p><div><p>45 fields of marketing. 25 laws, the 30 best techniques, 49 problems with what to try first, a handbook with worksheets, a test protocol, an audit lens, an idea engine, famous beliefs checked, benchmarks, a glossary, and an index of the studies behind each field.</p></div></div><div><p class="fig">Six research briefs</p><div><p>Complete instructions for each study, with rules of evidence: written sources only, every fact marked, nothing guessed, and a list of what could not be found.</p></div></div><div><p class="fig">Thirteen skills</p><div><p>The pipeline itself, the research, the variables, test cards, the count, the customer wording, the plan page, the scale plan, an audit for a business already running, an idea generator, an identity brief for name and logo work, the marketing lens for any question, and an editing lens that cuts a plan to one person, one sentence and one screen.</p></div></div><div><p class="fig">Three calculators</p><div><p>One sets go and stop counts and reads a result as a range. One works out what a sale leaves. One keeps the ledger of counts and refuses a note that holds a phone number or an email address.</p></div></div><div><p class="fig">Templates and forms</p><div><p>The plan, the variables, the tests, the scale plan, the documents, the page, and GitHub forms for test cards, delivery reports and the weekly count.</p></div></div><div><p class="fig">A worked example</p><div><p>The first plan the pipeline produced, for a home service in Cairo, with its sourced variables, its seven tests and its scale plan.</p></div></div></div>
+  <ul class="plain"><li>It cannot bring connectors with it. Web search, GitHub, Drive and calendar belong to your own Claude account; the kit uses what you have connected and says what was weaker without it.</li><li>It cannot test the idea for you. It writes the tests and reads your counts; the conversations, the offers and the deliveries are yours.</li><li>It is not a lawyer or an accountant. It describes rules and writes the questions.</li><li>Without web access it can shape a plan in about twenty minutes, but every market number waits on you.</li></ul>
+</section>
+
+<section aria-labelledby="s-grades">
+  <h2 id="s-grades">How to read a grade.</h2>
+  <p><strong>Grade A</strong> means the claim was tested and the study behind it was read in full. <strong>Grade B</strong> means it was tested but is known only in part: an abstract, a summary, a single study. <strong>Grade C</strong> is a practitioner’s report with numbers, <strong>D</strong> a repeated opinion, <strong>E</strong> one person’s claim. Most effects in marketing are small, so each line keeps its number and says how far it travels.</p>
+</section>
+
+<section aria-labelledby="s-laws">
+  <h2 id="s-laws">What the kit knows: twenty five laws with the strongest evidence.</h2>
+  <h3 class="group">How brands grow</h3><div class="ledger"><div><p class="fig">About three parts new buyers to one part loyalty</p><div><p><strong>Brands grow mainly by gaining buyers, not by deepening loyalty.</strong></p><p>Found in 1,093 share changes across 63 UK packaged goods categories, 2003 to 2007; not proven for every market, and the model’s mathematics links the two, so part follows by construction.</p><p class="src"><span class="grade">grade B</span> Law 1 (01 T3, B; 42 I2, B)</p></div></div><div><p class="fig">Top fifth: about 40 percent of sales a quarter, just over 50 percent a year</p><div><p><strong>Buyers are not 80/20: the heaviest fifth gives far less than 80 percent.</strong></p><p>Kantar UK panels, 40 categories, nearly 600 brands; just over 60 percent over five years, and 62 to 79 percent in single retailer data, highest for small brands.</p><p class="src"><span class="grade">grade B</span> Law 2 (01 T3, B)</p></div></div><div><p class="fig">Fewer buyers, who are also slightly less loyal</p><div><p><strong>Small brands are punished twice, which is called double jeopardy.</strong></p><p>Seen in business banking, insurance, concrete and aircraft too; reports from firms that sell to firms agree in direction only, and it is a snapshot, not a test of whether retention work pays.</p><p class="src"><span class="grade">grade B</span> Law 3 (01 T3, B; 42 I2, B)</p></div></div><div><p class="fig">47 percent of pioneers failed; they led only 11 percent of 36 categories</p><div><p><strong>Being first to market rarely wins.</strong></p><p>Early leaders failed 8 percent of the time and led 53 percent, but part of that success is built into how early leaders were picked; mostly older consumer goods.</p><p class="src"><span class="grade">grade A</span> Law 20 (01 T9, A)</p></div></div><div><p class="fig">Mean time to takeoff 6.0 years</p><div><p><strong>Forecasts for new things miss widely, and a slow start is normal.</strong></p><p>In 117 of 137 European durable product cases that took off; firms say forecasts for products new to the world were about 40 percent accurate, a self report graded C.</p><p class="src"><span class="grade">grade A and C</span> Law 25 (32 T4, C; 32 T5, A; 32 T6, A)</p></div></div></div><h3 class="group">Advertising and price</h3><div class="ledger"><div><p class="fig">Mean elasticity 0.12 short run, 0.24 long run; median 0.05</p><div><p><strong>Advertising works small and slow.</strong></p><p>Elasticity: percent sales change per 1 percent more spend; only 57 percent of estimates significantly above zero; a sustained 10 percent rise adds about half a percent to the median brand’s short run sales.</p><p class="src"><span class="grade">grade A</span> Law 4 (42 I3, A; 17 T1, A)</p></div></div><div><p class="fig">Median TV elasticity 0.014 across 288 brands</p><div><p><strong>Measured brand by brand, with no selection, advertising is smaller still.</strong></p><p>Established packaged goods brands, two thirds with no detectable effect; published averages above 0.15 run roughly six to ten times larger, which the authors blame on selection and confounded methods.</p><p class="src"><span class="grade">grade A</span> Law 5 (09, check; 17 T1, A)</p></div></div><div><p class="fig">Price elasticity minus 2.62, “more than 20 times larger” than advertising’s</p><div><p><strong>Price works large and fast.</strong></p><p>A sales response to price far larger than to advertising; the check could not say which paper the minus 2.62 comes from, because no final ranking names it.</p><p class="src"><span class="grade">grade A</span> Law 6 (42 I3, A)</p></div></div><div><p class="fig">No permanent monetary effects across mature grocery brands</p><div><p><strong>Price promotions leave no lasting money.</strong></p><p>One Chicago chain, 1989 to 1997; retailer category margin fell for 41 of 75 brands, and promotion buyers are almost the same people as full price buyers.</p><p class="src"><span class="grade">grade A and B</span> Law 7 (37 T4, A; 15 T6, B)</p></div></div><div><p class="fig">99.5 percent of lost clicks came back through the free link</p><div><p><strong>Paying for your own brand name rarely adds clicks unless a rival bids.</strong></p><p>Found when eBay switched its brand search ads off; on Bing with no rival bidding, brand ads added 1 to 4 percent of clicks.</p><p class="src"><span class="grade">grade A and B</span> Law 9 (04 T1, A; B)</p></div></div><div><p class="fig">Share rose from 27 to 69 percent when 1¢ became 0¢</p><div><p><strong>Zero is a special price.</strong></p><p>Hershey’s chocolate in a laboratory; in the field a token price cut take up by 27 to 60 points, but those were health goods for poor households and sizes do not transfer.</p><p class="src"><span class="grade">grade A</span> Law 21 (23 T1, A)</p></div></div></div><h3 class="group">Knowing what works</h3><div class="ledger"><div><p class="fig">About three to five times the true lift across 663 Facebook experiments</p><div><p><strong>Attribution, crediting sales by tracking, overstates without a control group, often several times.</strong></p><p>Another reading says two to five; both say several times, from the paper’s abstract. For eBay non brand search ads a naive regression showed over 4,100 percent return; a randomised test, minus 63 percent.</p><p class="src"><span class="grade">grade A and B</span> Law 8 (09 T3, A; 17 T2, A and B; 04 T1, A)</p></div></div><div><p class="fig">8 to 33 percent of ideas succeed at large firms</p><div><p><strong>Most ideas fail when tested.</strong></p><p>Ballpark figures from testing leaders, partly from books; on one commercial testing platform about 70 percent of 2,766 tested effects were truly null.</p><p class="src"><span class="grade">grade A and B</span> Law 10 (41 T1, B; 15 T9, A)</p></div></div><div><p class="fig">15.3 percent said yes, 5.7 percent bought</p><div><p><strong>What people say they will do overstates what they do.</strong></p><p>One 1987 panel on buying a computer within a year (A); across 77 studies, hypothetical willingness to pay ran 21 percent above real (B).</p><p class="src"><span class="grade">grade A and B</span> Law 14 (22 T2, A and B)</p></div></div><div><p class="fig">Average r = .101 across 96 studies</p><div><p><strong>Customer satisfaction links to firm performance only modestly.</strong></p><p>251 correlations, r = .349 under the most favourable conditions; correlational, and the direction may run from success to satisfaction.</p><p class="src"><span class="grade">grade B</span> Law 17 (36 T10, B)</p></div></div><div><p class="fig">r = .32 across 114 studies</p><div><p><strong>Firms that track customers and rivals, called market orientation, tend to perform better.</strong></p><p>Objective profit r = .27; correlational and partly self graded, so performing firms may simply be able to afford to look outward.</p><p class="src"><span class="grade">grade A</span> Law 18 (42 I1, A)</p></div></div></div><h3 class="group">Words and choices</h3><div class="ledger"><div><p class="fig">1.4 points on a 17.3 percent base</p><div><p><strong>Message nudges, small prompts in letters or emails, move action only slightly.</strong></p><p>Every trial two government nudge units ran and kept (126, defaults excluded), about a sixth of what journals report; the data cannot settle whether the true average is zero or small.</p><p class="src"><span class="grade">grade A</span> Law 11 (02 T2, A; 02 ruled out)</p></div></div><div><p class="fig">Defaults d = 0.62 against reminders 0.30</p><div><p><strong>Changing the choice beats changing the words.</strong></p><p>d is a standard measure of effect size; decision structure d = 0.55, reframing 0.31, all before correction for publication bias, after which the order is likely, not proven.</p><p class="src"><span class="grade">grade A</span> Law 12 (02 T1, A)</p></div></div><div><p class="fig">Mean r = .01 across 219 studies</p><div><p><strong>Saying what people could lose works no better than saying what they gain.</strong></p><p>r is a correlation, where 0 means no link at all; 62,836 people in total, comparing loss framing with gain framing of the same message.</p><p class="src"><span class="grade">grade B</span> Law 13 (02 T7, B)</p></div></div><div><p class="fig">Acceptance rose from 11.3 to 25.8 percent</p><div><p><strong>Dark patterns, screens built to trick or pressure, work, and regulators name them.</strong></p><p>1,963 US adults in a hypothetical enrolment with no money charged, never retested as such; the study refuses them anyway.</p><p class="src"><span class="grade">grade A</span> Law 22 (11 T1, A)</p></div></div></div><h3 class="group">People, spread and time</h3><div class="ledger"><div><p class="fig">Mean cascade of 1.1 to 1.4 people</p><div><p><strong>Almost nothing spreads by itself where spread can be seen.</strong></p><p>A cascade is the chain of people one share reaches; seven domains; about 0.1 extra adopter per seeded user in one trial; talk and private messages were not observed, so this is a floor.</p><p class="src"><span class="grade">grade A</span> Law 15 (03 T5, A)</p></div></div><div><p class="fig">5 to 9 percent revenue per displayed star for independent restaurants</p><div><p><strong>Reviews move sales modestly, and most for the unknown.</strong></p><p>None for chains (Seattle, 2003 to 2009); the two largest meta analyses disagree on whether volume or favourability matters more, and are known from abstracts, publication bias not corrected.</p><p class="src"><span class="grade">grade A and B</span> Law 16 (19 T5, B; 16 T9, B; 45 T2, A)</p></div></div><div><p class="fig">r = .36 in business markets against .25 in consumer markets</p><div><p><strong>Relationships matter most where buying is risky, long and personal.</strong></p><p>Correlations with objective performance; how often and how long you have been in contact correlate only weakly with the relationship (r = .16 and .13); correlational throughout.</p><p class="src"><span class="grade">grade A</span> Law 19 (42 I4, A)</p></div></div><div><p class="fig">10 percent gone after a mailing, against 6 percent not contacted</p><div><p><strong>Contacting customers can cause them to leave.</strong></p><p>One randomised test at one mobile phone company, about 65,000 customers, the mailing suggesting a better priced plan; two months or three by different readings; never retested outside telecom.</p><p class="src"><span class="grade">grade B</span> Law 23 (19 T3, B; 18 T10, B)</p></div></div><div><p class="fig">Median of roughly 122 to 226 days for gym habits</p><div><p><strong>Habits take months, not 21 days.</strong></p><p>Observational, one very large dataset of 30,110 members, where a gap since the last visit lowered attendance for 76 percent; handwashing took about 9 to 10 shifts.</p><p class="src"><span class="grade">grade A to B</span> Law 24 (15 T1, A to B)</p></div></div></div>
+</section>
+
+<section aria-labelledby="s-habits">
+  <h2 id="s-habits">Sixteen habits: how someone who knows this decides.</h2>
+  <ol class="rows two"><li><p><strong>Write the test down before running it.</strong> In a randomised trial of 116 Italian startups, founders taught the routine changed course more (19 firms against 11); it shows changed decisions, not proven sales.</p></li><li><p><strong>Judge by behaviour, never by stated intention.</strong> A stated “yes” is at most about a third of a buyer (5.7 ÷ 15.3 in one 1987 panel), and less for something new; ask for a deposit or introduction.</p></li><li><p><strong>Expect small effects and size the sample first.</strong> A message change moves action by about one or two points; detecting 10 against 20 percent needs about 200 per group, 17.3 against 18.7 about 11,800.</p></li><li><p><strong>Measure what a channel adds, not what it claims.</strong> A cause needs something switched off or a group held back (a holdout); on small lists hold back a third to a half, one in ten only on many thousands.</p></li><li><p><strong>Aim for more buyers before more loyalty.</strong> Aim at everyone who buys the category; expect many light, forgetful buyers, and judge loyalty against what a brand of your size should have.</p></li><li><p><strong>Change the choice before the words.</strong> Remove a decision, set a sensible default that serves the buyer, cut to one obvious step, remove waiting; only then edit the copy.</p></li><li><p><strong>Assume most ideas will fail.</strong> Run growth as a portfolio of cheap tests, each with a success line written first; stop flat results, retest surprises, log every test.</p></li><li><p><strong>Read small numbers as counts with ranges.</strong> Under about a hundred, write “x of n” with its interval; a zero means the true rate is probably under 3 ÷ n. Distrust every surprising winner.</p></li><li><p><strong>Take the outside view before your own forecast.</strong> Name three to ten comparable launches and what each reached; size from buyers you can count; label any top down figure a ceiling.</p></li><li><p><strong>Run two clocks: memory and decision.</strong> Memory work is always on and judged in quarters; decision work meets buyers in the buying window and is judged in weeks.</p></li><li><p><strong>Fix the product and first use before buying reach.</strong> Advertising multiplies a working funnel, the steps from first look to purchase; it does not repair a broken one.</p></li><li><p><strong>Let people carry it: personal asks beat broadcasts.</strong> In giving, word of mouth, events and closed groups the route runs through a person the buyer already trusts; seed the people others name, not the famous.</p></li><li><p><strong>Use every benchmark as a ruler, never a target.</strong> Quote its source, base and definition; a published day 30 app retention of about 2 to 8 percent shows where you stand, not what you will get.</p></li><li><p><strong>Put “do nothing” first among competitors.</strong> About 40 to 60 percent of lost deals between firms end in no decision, by one firm’s data.</p></li><li><p><strong>Test every framework and book with four questions.</strong> Were only winners studied? Behaviour or intention? Retested independently? Did the test measure the claim the author actually made?</p></li><li><p><strong>Refuse devices that work only by deceit or pressure.</strong> They work; refuse them anyway and count the sign ups given up as the price of trust.</p></li></ol>
+</section>
+
+<section aria-labelledby="s-myths">
+  <h2 id="s-myths">Twelve famous beliefs that fell when checked.</h2>
+  <div class="ledger"><div><p class="claim"><s>80/20: a fifth of your buyers bring 80 percent of sales.</s></p><div><p><span class="pill mid">Overstated</span></p><p>In UK panels the top fifth gave about 40 percent of sales a quarter, just over 50 percent a year, just over 60 percent over five years.</p></div></div><div><p class="claim"><s>Every £1 spent on design returns £20.</s></p><div><p><span class="pill mid">Overstated</span></p><p>A survey of participating firms (130 plus 119) with no comparison group; the firms reported gains, but nothing shows the design caused them.</p></div></div><div><p class="claim"><s>Blue means trust; red converts.</s></p><div><p><span class="pill mid">Untested</span></p><p>Only rating studies exist and the best known colour effect failed replication; no colour has a shown sales effect.</p></div></div><div><p class="claim"><s>Build virality in: aim for a viral coefficient above 1.</s></p><div><p><span class="pill stop">False</span></p><p>No measured product showed each user bringing more than one new user; observed cascades average 1.1 to 1.4 people. Plan for about 0.1 to 0.4.</p></div></div><div><p class="claim"><s>It takes 21 days to form a habit.</s></p><div><p><span class="pill stop">False</span></p><p>Gym habits took a median of roughly 122 to 226 days, handwashing about 9 to 10 shifts. Habits take months and form around stable cues.</p></div></div><div><p class="claim"><s>5 percent more retention gives 25 to 95 percent more profit.</s></p><div><p><span class="pill mid">Overstated</span></p><p>Stated for online firms with no method behind it. In five public firms, 1 percent more retention went with 2.45 to 6.75 percent more customer value.</p></div></div><div><p class="claim"><s>NPS is the one number you need to grow.</s></p><div><p><span class="pill stop">False</span></p><p>Net Promoter Score, the “would you recommend us” question, failed an independent test and matched simple satisfaction at predicting two year retention (model weights 49.1 against 49.6 percent).</p></div></div><div><p class="claim"><s>Be first to market and you win.</s></p><div><p><span class="pill stop">False for market entry</span></p><p>47 percent of market pioneers failed and pioneers led only 11 percent of 36 categories; later entrants who committed heavily did better.</p></div></div><div><p class="claim"><s>A fresh logo will refresh sales.</s></p><div><p><span class="pill mid">Overstated</span></p><p>Tropicana’s sales fell 20 percent in two months after its 2009 redesign; across 215 rebrand announcements the average return was a small 2.46 percent.</p></div></div><div><p class="claim"><s>Publish more content and traffic will come.</s></p><div><p><span class="pill stop">False</span></p><p>96.55 percent of pages get no Google visits, by a vendor estimate; one page per real question, written to be cited, has a chance.</p></div></div><div><p class="claim"><s>Losses loom twice as large, so frame your message as a loss.</s></p><div><p><span class="pill stop">False for message framing</span></p><p>Across 219 studies and 62,836 people, loss against gain wording averaged r = .01, essentially no difference; say what the reader gains.</p></div></div><div><p class="claim"><s>Most A/B tests find a winner; test the button colour.</s></p><div><p><span class="pill stop">False</span></p><p>In tests comparing two versions, large firms report 8 to 33 percent of ideas succeeding; in vendor data colour changes averaged 0.0 percent, buttons minus 0.2.</p></div></div></div>
+</section>
+
+<section aria-labelledby="s-best">
+  <h2 id="s-best">The thirty best techniques, ranked by the strength of their evidence.</h2>
+  <ol class="rows two"><li><p><strong>Learn what works only by switching it off or holding a group back</strong> <span class="grade">grade A</span></p><p class="one">For eBay non brand search ads a naive estimate showed a 4,173 percent return; switching ads off in random areas showed minus 63 percent.</p></li><li><p><strong>Keep the first use at exactly zero when reach is the goal</strong> <span class="grade">grade A</span></p><p class="one">In field trials a token price cut take up by 27 to 60 points; health goods for poor households, so the direction transfers, not the size.</p></li><li><p><strong>Change what people are asked to do before changing how you ask</strong> <span class="grade">grade A</span></p><p class="one">Defaults d = 0.62 and decision structure 0.55 against reminders 0.30, before bias correction; automatic enrolment reached 95 percent against about 1 percent.</p></li><li><p><strong>Ask for a behaviour, never an intention; price with an offer that binds</strong> <span class="grade">grade A</span></p><p class="one">15.3 percent said they would buy a computer within a year and 5.7 percent did; hypothetical willingness to pay ran 21 percent above real.</p></li><li><p><strong>Nobody can pick the winning words: set the line first, key everything</strong> <span class="grade">grade A</span></p><p class="one">126 nudge unit trials averaged 1.4 points on a 17.3 percent base, and neither experts nor lay people picked the winner of one pharmacy trial.</p></li><li><p><strong>Ask one person to send one personal message to one named person</strong> <span class="grade">grade A</span></p><p class="one">One trial: personal invitations converted about 10 percent per message, automatic notices about 0.1 percent; a share ask at first contact cut the sharer’s own buying.</p></li><li><p><strong>Plan growth as seeds times your own conversion; count spread as a bonus</strong> <span class="grade">grade A</span></p><p class="one">Observed cascades average 1.1 to 1.4 people and no measured product showed each user bringing more than one; plan for 0.1 to 0.4.</p></li><li><p><strong>Frame the new against what buyers know; do not race to be first</strong> <span class="grade">grade A</span></p><p class="one">With a camera frame first 74 percent called a new device a camera, against 32 percent with a scanner frame first, in one laboratory study.</p></li><li><p><strong>Give something real first, with nothing asked; ask later, once</strong> <span class="grade">grade A</span></p><p class="one">In 9,846 charity letters 12 percent gave with no gift, 14 percent with a small gift and 21 percent with a large gift.</p></li><li><p><strong>Read small counts with intervals and zeros with the rule of three</strong> <span class="grade">grade A</span></p><p class="one">At 5 to 15 users the adjusted Wald interval held the true rate 96.69 percent of the time; the ordinary method only 72.06 percent.</p></li><li><p><strong>Send about three useful messages a week at most; say the rhythm</strong> <span class="grade">grade A</span></p><p class="one">Five texts a week against three raised opt outs 58 percent and “no group benefited”; announcing fewer emails cut unsubscribes from 0.49 to 0.30 percent.</p></li><li><p><strong>Refuse dark patterns, knowing they work</strong> <span class="grade">grade A</span></p><p class="one">Mild dark patterns raised acceptance from 11.3 to 25.8 percent in a hypothetical enrolment; a countdown timer did nothing (14.3 against 14.8 percent).</p></li><li><p><strong>When you are unknown, third party voices are worth most</strong> <span class="grade">grade A</span></p><p class="one">For unknown authors even a negative New York Times review raised sales 45 percent; each displayed star added 5 to 9 percent for independent restaurants.</p></li><li><p><strong>Pair any broadcast with a weekly human contact</strong> <span class="grade">grade A</span></p><p class="one">Texts alone did not raise children’s learning; adding a weekly 15 to 20 minute call raised numeracy 0.121 standard deviations, in 4,500 households.</p></li><li><p><strong>Seed the people a community names, not the famous or self declared</strong> <span class="grade">grade A</span></p><p class="one">Nominated seeds brought 74.3 percent multivitamin redemption against 66.2 for random seeds and 61.0 for the most connected; replication mixed.</p></li><li><p><strong>Make trials short, filled, ending in a fresh ask, never a silent charge</strong> <span class="grade">grade A</span></p><p class="one">7 day trials converted 15.36 percent against 14.67 for 30 days in one firm; automatic renewal cut take up 35 percent.</p></li><li><p><strong>Build branded memory: keep a working ad running, choose the enjoyed execution</strong> <span class="grade">grade A</span></p><p class="one">The more often shown brand was chosen at adjusted odds of 2.07 two weeks later, while annoyance faded.</p></li><li><p><strong>Write concretely: one true person, one checkable proof, one ask, in gain terms</strong> <span class="grade">grade A</span></p><p class="one">Each negative word in a headline raised clicks 2.3 percent relative across 12,448 headline tests; loss against gain framing averaged r = .01.</p></li><li><p><strong>Count your own retention by start cohort before spending to keep anyone</strong> <span class="grade">grade A</span></p><p class="one">Group customers by start week or month; in five firms 1 percent more retention went with 2.45 to 6.75 percent more customer value.</p></li><li><p><strong>Interview real buyers about their last real choice; never synthetic respondents</strong> <span class="grade">grade A</span></p><p class="one">Code saturation came at 9 interviews (91 percent of codes); AI synthetic answers erred 12 points on average across nearly 300 questions.</p></li><li><p><strong>Forecast from the outside view, as named rates shown as a range</strong> <span class="grade">grade A</span></p><p class="one">Comparing with similar launches cut forecast error 57 percent (3 papers); breaking a forecast into named rates cut it 35 percent.</p></li><li><p><strong>Judge every promotion on its full net effect; never discount for loyalty</strong> <span class="grade">grade A</span></p><p class="one">Across 75 brands at one chain, 1989 to 1997, promotions left no permanent monetary effect; retailer category margin fell for 41.</p></li><li><p><strong>Meet people face to face through a host who already gathers them</strong> <span class="grade">grade B</span></p><p class="one">About 4.3 points of turnout per canvasser contact against under half a point per mailed piece; voting evidence, no sales evidence.</p></li><li><p><strong>Tie repeat use to a routine and fixed weekday; act on gaps</strong> <span class="grade">grade B</span></p><p class="one">In 30,110 gym members a gap since the last visit predicted lower attendance for 76 percent; observational, read in part.</p></li><li><p><strong>Get range, availability and first use right before buying reach</strong> <span class="grade">grade B</span></p><p class="one">In mature French grocery brands, product range elasticity was 1.37 and distribution 0.74 against advertising 0.13 and discounting 0.04.</p></li><li><p><strong>Plan the second year on the first day; answer falling use with help</strong> <span class="grade">grade B</span></p><p class="one">Use fell before leaving for 70 percent of leavers, yet on single accounts the best model scored 78 percent against 86 for “everyone renews”.</p></li><li><p><strong>Hire sellers for learning and adapting, train knowledge, write each role</strong> <span class="grade">grade B</span></p><p class="one">Knowledge r = .28 and adaptiveness .27 went with sales, role ambiguity minus .25; personality did not predict sales; correlational.</p></li><li><p><strong>Grow by reaching more of the category’s buyers; judge loyalty against size</strong> <span class="grade">grade B</span></p><p class="one">In 1,093 UK share changes, penetration, the share of people buying at all, moved about three times as much as loyalty.</p></li><li><p><strong>Answer every enquiry within the working day, with the thing attached</strong> <span class="grade">grade B</span></p><p class="one">Firms answering within an hour were “nearly seven times” as likely to qualify the lead; an association, never tested.</p></li><li><p><strong>Leave a random group alone from every retention or win back message</strong> <span class="grade">grade B</span></p><p class="one">A randomised mailing left 10 percent of contacted mobile customers gone against 6 percent of those not contacted; one telecom test.</p></li></ol>
+</section>
+
+<section aria-labelledby="s-test">
+  <h2 id="s-test">How to test an idea before spending on it.</h2>
+  <p>Run the tests in this order, with fresh people at each step, and write down the count that means go and the count that means stop before any result comes in.</p>
+  <div class="trows"><div class="trow"><h3>Decision sheet and dark pattern walk through</h3><p><b>Shows</b> The bets are written; no screen or email relies on pressure</p><p><b>Cannot show</b> Anything about demand</p><p class="src">With consumers: 5 strangers. With firms: 5 strangers. Time: A day.</p></div><div class="trow"><h3>Problem interviews</h3><p><b>Shows</b> Reasons, recent costly episodes, alternatives, the buyer’s words, whether a commitment rung is taken</p><p><b>Cannot show</b> Frequencies, market size or price</p><p class="src">With consumers: 12 recent switchers. With firms: 8 to 12 per role. Time: 1 to 3 weeks.</p></div><div class="trow"><h3>Count check (desk)</h3><p><b>Shows</b> Whether the serviceable list is real and reachable</p><p><b>Cannot show</b> Demand</p><p class="src">With consumers: 30 people or places. With firms: 30 named institutions. Time: 2 to 4 hours.</p></div><div class="trow"><h3>Message check</h3><p><b>Shows</b> Whether a stranger can say what it is and who it is for</p><p><b>Cannot show</b> Whether they buy</p><p class="src">With consumers: 10 per buyer type. With firms: 10 per role. Time: A week.</p></div><div class="trow"><h3>Honest smoke test</h3><p><b>Shows</b> Whether targeted strangers take a costly action through a real channel</p><p><b>Cannot show</b> Whether they pay or stay; clicks and sign ups overstate</p><p class="src">With consumers: 200 to 300 per version. With firms: 100 to 150 named accounts. Time: 2 to 4 weeks.</p></div><div class="trow"><h3>Disclosed fake door</h3><p><b>Shows</b> Interest at the click, for an option not yet built</p><p><b>Cannot show</b> Payment; the weakest signal here</p><p class="src">With consumers: 200 per version. With firms: Rarely fits. Time: 2 weeks.</p></div><div class="trow"><h3>Pre sale: the binding offer</h3><p><b>Shows</b> That money moves at the planned price</p><p><b>Cannot show</b> Repeat use; price elasticity across many prices</p><p class="src">With consumers: 300 per price. With firms: 10 written proposals. Time: 4 weeks; 45 days when selling to firms.</p></div><div class="trow"><h3>Watched use</h3><p><b>Shows</b> Where the first use breaks</p><p><b>Cannot show</b> How often; what the buyer decides</p><p class="src">With consumers: 5 + 5. With firms: 5 + 5 per role. Time: 2 weeks.</p></div><div class="trow"><h3>Pilot and retention checks</h3><p><b>Shows</b> Early pull with consumers; that conversion on written terms can happen with firms</p><p><b>Cannot show</b> Renewal, which needs its own check; a conversion rate for firms</p><p class="src">With consumers: 20 to 40 users, 2 to 5 weeks. With firms: 1 to 3 written pilots. Time: 4 to 12 weeks.</p></div><div class="trow"><h3>A/B test</h3><p><b>Shows</b> A causal difference between versions</p><p><b>Cannot show</b> Anything, below the count it needs</p><p class="src">With consumers: Hundreds to thousands per arm. With firms: Almost never possible. Time: Varies.</p></div><div class="trow"><h3>Holdouts and incrementality</h3><p><b>Shows</b> What a message, channel, partner or event adds over doing without it</p><p><b>Cannot show</b> Small differences on small lists</p><p class="src">With consumers: A third to a half held back on small lists. With firms: Matched accounts or regions. Time: A full buying cycle.</p></div></div>
+  <div class="tool" aria-labelledby="read-h">
+    <h3 id="read-h">Read a count</h3>
+    <p>A small count is read as a range, never a bare percentage: the adjusted Wald interval adds two successes and two failures to the count, then works out the range in which the true rate probably lies, 95 times in 100. Go when the bottom of that range clears the rate your costs require, stop when the top falls below it, and otherwise change one thing and try fresh people. When nothing happens at all, the rule of three says the true rate is probably under 3 divided by the number of people tried.</p>
+    <div class="fields">
+      <label for="r-x">How many acted<input id="r-x" type="number" min="0" step="1" value="12" inputmode="numeric"></label>
+      <label for="r-n">How many you asked<input id="r-n" type="number" min="1" step="1" value="300" inputmode="numeric"></label>
+    </div>
+    <p class="out" id="r-out" aria-live="polite"></p>
+    <ul class="examples"><li><b>6 of 12</b> probably between 25.5 and 74.5 percent</li><li><b>12 of 300</b> probably between 2.2 and 7.0 percent</li><li><b>6 of 300</b> probably between 0.8 and 4.4 percent</li><li><b>2 of 10</b> probably between 4.9 and 52.2 percent</li><li><b>8 of 40</b> probably between 10.3 and 35.1 percent</li><li><b>0 of 12</b> probably under 25 percent, by the rule of three</li></ul>
+    <p class="note">These lines are decision rules chosen by the study, not findings.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s-studio">
+  <h2 id="s-studio">For a studio that sells a service and a look.</h2>
+  <p>General evidence about small firms that sell design, identity or any done for you service. It is not advice to any one firm.</p>
+  <h3 class="group">What holds</h3>
+  <div class="ledger"><div><p class="fig">Productise the service</p><div><p>Specify, name and price it on one screen: 51.9 percent of buyers had ruled out a referred firm before speaking, 43.6 percent of them for lack of clarity.</p><p class="src"><span class="grade">grade D and C</span> (31 T1, D and C)</p></div></div><div><p class="fig">Show work that works</p><div><p>62 percent chose a slower site that showed its work against 42 percent, but showing the work hurt when the outcome was poor; one research group.</p><p class="src"><span class="grade">grade A</span> (31 T7, A)</p></div></div><div><p class="fig">Evolve, do not replace</p><div><p>Redesign by evolution, protecting the cues buyers find you by: Tropicana’s 2009 pack change cut sales 20 percent in two months and was reversed.</p><p class="src"><span class="grade">grade B and C</span> (38 T5, B and C)</p></div></div><div><p class="fig">Fit shape to message</p><div><p>Match shape and type to the attribute the message stresses: round shapes raised rated comfort 6.50 against 5.35, a fitted headline raised liking 6.50 against 5.82.</p><p class="src"><span class="grade">grade A</span> (38 T4, A)</p></div></div><div><p class="fig">Same day replies</p><div><p>Answer every enquiry within the working day with the thing asked for attached; being “nearly seven times” likelier to qualify the lead is an association, never tested.</p><p class="src"><span class="grade">grade B</span> (14 T1, B)</p></div></div><div><p class="fig">Proof buyers check alone</p><div><p>Put checkable proof where buyers look and offer a peer user: 56 percent of business buyers talk to a user, 27 percent to vendor references; survey shares.</p><p class="src"><span class="grade">grade B</span> (14 T3, B)</p></div></div><div><p class="fig">Making the first offer</p><div><p>In a simple price negotiation, open first, ambitious but justifiable: first movers gained (effect size g = 0.42); ambitious openings won more value but caused more impasses.</p><p class="src"><span class="grade">grade B and A</span> (35 T1, B and A)</p></div></div><div><p class="fig">Round numbers to start</p><div><p>Where the other side can still walk away, use round numbers: 81.6 percent chose to negotiate with the person making a round offer.</p><p class="src"><span class="grade">grade A</span> (35 T1, A)</p></div></div><div><p class="fig">First ten clients</p><div><p>Of 23 firms selling to firms, 12 began through personal networks and 9 by going where customers were; press alone started 2. Survivors only.</p><p class="src"><span class="grade">grade C</span> (41 T4, C)</p></div></div><div><p class="fig">Honest reviews, steadily</p><div><p>Ask every real customer, never rewarded or filtered: a displayed star was worth 5 to 9 percent of revenue for independent restaurants, nothing for chains.</p><p class="src"><span class="grade">grade A</span> (45 T2, A)</p></div></div></div>
+  <h3 class="group">What does not</h3>
+  <div class="ledger"><div><p class="fig">Colour as a lever</p><div><p>Choose colour for fit, never for a promised lift: the best known colour effect failed replication, and no colour has a shown sales effect.</p><p class="src"><span class="grade">grade B</span> (38 T6, T7, B)</p></div></div><div><p class="fig">Deep discounts and deals</p><div><p>Daily deals do not build loyalty: full price return was 13 to 31 percent and a third of firms lost money; discount only with idle capacity.</p><p class="src"><span class="grade">grade C and B</span> (45 T5, C and B)</p></div></div></div>
+</section>
+
+<section aria-labelledby="s-good">
+  <h2 id="s-good">How good this is, and where it is thin.</h2>
+  <div class="bar" role="img" aria-label="Of 917 claims opened at their sources: 639 confirmed, 198 overstated, 35 wrong, 45 could not be checked">
+    <span style="width:69.7%;background:var(--go)"></span><span style="width:21.6%;background:var(--mid)"></span><span style="width:3.8%;background:var(--stop)"></span><span style="width:4.9%;background:var(--na)"></span>
+  </div>
+  <div class="legend">
+    <div><span class="sw" style="background:var(--go)"></span><span><strong>639</strong> confirmed</span></div>
+    <div><span class="sw" style="background:var(--mid)"></span><span><strong>198</strong> overstated</span></div>
+    <div><span class="sw" style="background:var(--stop)"></span><span><strong>35</strong> wrong</span></div>
+    <div><span class="sw" style="background:var(--na)"></span><span><strong>45</strong> could not be checked</span></div>
+  </div>
+  <p>Every correction was folded in before anything here was written. The finished knowledge base was then checked again: about 3,200 claims, 285 fixes.</p>
+  <ul class="plain"><li>The commonest fault was a claim stronger than its source: a correlation written as cause, one study written as “studies show”; fourteen myth verdicts and five grades were lowered.</li><li>Some corrections had slipped back out, so a finding’s first, wrong version reappeared after its check had fixed it.</li><li>No go or stop count was wrong anywhere, but about two dozen decision lines lacked a stated floor or stop line, and some techniques lacked their risk lines.</li></ul>
+  <h3 class="group">What is not known</h3>
+  <ul class="plain"><li>Whether any logo, colour or typeface choice moves sales in the field is not known.</li><li>No dataset lets anyone predict a winning headline; the rule is to test, not predict.</li><li>Whether journey maps or personas improve results, and whether any named sales method beats a firm’s trained judgement, is untested.</li><li>Whether big budget findings, such as share of voice or the 60 to 40 split between brand and sales advertising, apply to tiny budgets is unknown.</li><li>How much of any seeding effect is people who would have come anyway is unknown.</li><li>Whether the laws of brand growth hold for new digital, subscription and business to business markets in their first years is still open.</li><li>Small firms, business buying committees and free products are thin everywhere; the best evidence sits on large consumer brands, health and policy settings, and vast digital platforms.</li></ul>
+  <h3 class="group">The line the study draws</h3>
+  <ul class="plain"><li>Dark patterns more than doubled acceptance, from 11.3 to 25.8 percent in a hypothetical enrolment; the study refuses them anyway and counts the sign ups given up as the price of trust (11 T1, A).</li><li>Reviews are never bought, rewarded, gated or filtered: the FTC’s 2024 rule bans fake or bought reviews and incentives tied to a positive or negative review, and Google forbids any incentive, free goods included, and selective asking (45 check; 11 T4; 45 T2, A as the platform’s rule).</li><li>Every paid recommendation is disclosed: a gift, payment or commission is stated beside it in plain words, and “affiliate link” alone is not enough (FTC Endorsement Guides, revised 2023; 40 T10; 16 T6; 11 T4).</li><li>Marketing messages need consent where the law asks for it: EU and UK consumer email needs prior consent with narrow exceptions, US law makes no exception for email between businesses, and consent is never bundled (11 T5, T7; 18 T8).</li><li>No invented scarcity or urgency: a deadline or limit is stated only when true, and falsely claiming a product is available only for a very limited time is banned in all circumstances in the EU (UCPD Annex I point 7; 11 T1, T2).</li></ul>
+</section>
+
+
+
+<footer>
+  <p>Made on 22 December 2026 from written studies and public data. The study is general: it gives no advice to any one organisation, and no ruling on law.</p>
+  <p>A number here is only as good as its grade. Before you rely on one, test it in your own business with a count you wrote down first.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  var f=function(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+  var $=function(i){return document.getElementById(i)};
+  function read(){
+    var x=Math.max(0,Math.round(parseFloat($('r-x').value)||0)), n=Math.max(1,Math.round(parseFloat($('r-n').value)||0));
+    if(x>n){$('r-x').setAttribute('aria-invalid','true');$('r-out').textContent='The number who acted cannot be larger than the number you asked.';return}
+    $('r-x').removeAttribute('aria-invalid');
+    var p=(x+2)/(n+4), h=1.96*Math.sqrt(p*(1-p)/(n+4)), lo=Math.max(0,p-h)*100, hi=Math.min(1,p+h)*100;
+    var s='<b>'+x+' of '+n+'</b>: the real rate is probably between <b>'+f(lo,1)+'</b> and <b>'+f(hi,1)+' percent</b>.';
+    if(x===0) s+=' By the rule of three it is probably under <b>'+f(300/n,1)+' percent</b>.';
+    $('r-out').innerHTML=s;
+  }
+  ['r-x','r-n'].forEach(function(i){$(i).addEventListener('input',read)});
+  read();
+  var base=$('brief').textContent;
+  function prompt(){
+    var idea=$('f-idea').value.trim(), place=$('f-place').value.trim(), limit=$('f-limit').value.trim(), lines=base.split('\n');
+    if(idea) lines[0]='MY IDEA: '+idea;
+    if(place) lines[1]='MY PLACE: '+place;
+    if(lines[2]&&lines[2].indexOf('MY LIMIT')===0){ if(limit) lines[2]='MY LIMIT: '+limit; else if(idea||place) lines.splice(2,1); }
+    return lines.join('\n');
+  }
+  function show(){$('brief').textContent=prompt();$('copy-note').textContent=($('f-idea').value.trim()&&$('f-place').value.trim())?'Your idea and place are in the prompt.':'Leave the boxes empty to copy the prompt with blanks to fill in later.'}
+  ['f-idea','f-place','f-limit'].forEach(function(i){$(i).addEventListener('input',show)});
+  $('copy').addEventListener('click',function(){
+    var t=prompt(), b=this;
+    var done=function(){b.textContent='Copied. Now paste it into Claude';setTimeout(function(){b.textContent='Copy the launch prompt'},2600)};
+    var fallback=function(){var d=$('brief').closest('details');if(d)d.open=true;var r=document.createRange();r.selectNodeContents($('brief'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: now copy'};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+  });
+})();
+</script>
+</body>
+</html>
